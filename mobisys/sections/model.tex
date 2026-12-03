@@ -1,7 +1,7 @@
 \section{Formalizing Handles and Their Guarantees}
 \label{sec:model}
 
-This section gives a compact formal model of the handle lifecycle and states the four guarantees. The theorems are conditional on explicit reference-monitor assumptions: these hold unconditionally under the upstream AOSP \texttt{system\_server} architecture, whereas our stock Android~14 prototype (\texttt{b3secrethandle.apk}) enforces them at the IPC boundary between the elevated broker/SDK bridge and the unprivileged agent UID subject to the stock-OS caveats in \S\ref{sec:algorithm} and \S\ref{sec:limitations}.
+This section formalizes handle lifecycles and four security properties. Conditional Guarantees~1--4 hold strictly under the upstream AOSP \texttt{system\_server} model; in our stock Android~14 APK (\texttt{b3secrethandle.apk}), Assumptions~\ref{ass:source}, \ref{ass:identity}, and~\ref{ass:redaction} are approximated at the broker/SDK-bridge IPC boundary---where \texttt{b3secrethandle.apk} uses contextual regex minting, anchors $D_T$ from the active task's foreground package rather than a launcher chip, and incurs accessibility scroll-commit lag (\S\ref{sec:algorithm}, \S\ref{sec:limitations}).
 
 \paragraph{Records and handles.} The store maps each identifier $n$ to $\Omega[n]=(s,H,a,z,r,u,k)$ with
 \begin{equation}
@@ -109,5 +109,5 @@ In a hybrid argument, visible identifiers are uniform and independent of $s$, pu
 \end{proof}
 
 \begin{remark}[In-scope misuse]
-Theorem~\ref{thm:confinement} does not cover a target inside $d$. An injection may still induce an unwanted action within the same authorized package or origin, such as logging into an attacker's account. Task semantics, transaction confirmation, and richer form binding are separate defenses; we quantify this residual risk rather than claim it eliminated.
+Theorem~\ref{thm:confinement} does not cover a target inside $d$. An injection may still induce an unwanted action within the same authorized package or origin, such as logging into an attacker's account. Task semantics, transaction confirmation, and richer form binding are complementary defenses; quantifying such in-scope semantic misuse remains outside our evaluation scope.
 \end{remark}

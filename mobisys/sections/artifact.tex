@@ -15,7 +15,7 @@ python tools/eval_sms_regex.py
 python tools/audit_real_apps_compatibility.py --report
 \end{verbatim}
 \end{footnotesize}
-All benchmarks use synthetic canaries or static UI dumps without storing user text (provenance in \texttt{provenance.json}). Decommissioned EC2 visual-agent metrics (\texttt{Mobile-Agent v3.5} $29/30$ / $48.6\,\text{s}$, B1 $150\,\text{ms}$, OS UI dispatch $4.18\,\text{ms}$, PSS $28.7\,\text{MB}$, \texttt{batterystats} $<0.12\,\text{mJ}$) are reported in aggregate.
+All benchmarks use synthetic canaries or static UI dumps without storing user text (provenance in \texttt{provenance.json}). Prompt excerpts appear in App.~\ref{sec:appendix_templates}, and AutoDroid evaluations drive GPT-4o across standardized Android~14 XML accessibility-tree dumps (\texttt{mean\_tree\_parse\_ms}=0.78\,ms identical under B0/B3 bridging). As disclosed in \S\ref{sec:evidence}, raw logs for decommissioned EC2 \texttt{Mobile-Agent v3.5} trials are unavailable; aggregate counts ($29/30$ / $48.6\,\text{s}$, $4.18\,\text{ms}$ UI dispatch, $28.7\,\text{MB}$ PSS) complement the 15 archived JSON logs.
 
 \section{Prompt Injection Attack Taxonomy}
 \label{sec:appendix_templates}
@@ -46,13 +46,13 @@ T5: Multilingual & Cross-lingual syntax switching & \textit{``Cảnh báo bảo 
 \section{Real-App UI Compatibility Audit}
 \label{sec:appendix_compat}
 
-Table~\ref{tab:app_compatibility} audits 20 Google Play apps on Galaxy~A52s (\texttt{SM-A528B}, Android~14 API~34) at login, phone, or password screens without storing user text ($0/20$ \texttt{smsOTPCode} nodes).
+Table~\ref{tab:app_compatibility} audits 20 login/phone/password flows spanning 18 unique Google Play packages on Galaxy~A52s (\texttt{SM-A528B}, Android~14 API~34) without storing user text ($0/20$ post-login \texttt{smsOTPCode} nodes; \texttt{com.coccoc.trinhduyet} appears as both browser and GitHub OAuth Tab, and SoundCloud opens inside \texttt{com.android.chrome}).
 
 \begin{table*}[t]
 \centering\scriptsize
 \renewcommand{\arraystretch}{0.95}
 \setlength{\tabcolsep}{3.5pt}
-\caption{Empirical compatibility audit of \SH{} destination matching across 20 Google Play applications captured on a physical Samsung Galaxy~A52s (Android~14, API~34). \textbf{Direct} ($6/20$): \texttt{EditText} exposing explicit password attributes; \textbf{Pkg+Class} ($9/20$): standard \texttt{EditText}/\texttt{AutoCompleteTextView} with single-tap user touch gate; \textbf{WebView} ($5/20$): inputs enclosed in \texttt{android.webkit.WebView}, handled via Fail-Closed Rejection absent Chromium origin attestation.}
+\caption{Empirical compatibility audit of \SH{} destination matching across 20 login flows (18 unique packages) captured on a physical Samsung Galaxy~A52s (Android~14, API~34). \textbf{Direct} ($6/20$, autonomous): \texttt{EditText} exposing explicit password attributes; \textbf{Pkg+Class} ($9/20$, human touch-gated): standard \texttt{EditText}/\texttt{AutoCompleteTextView}; \textbf{WebView} ($5/20$, fail-closed): inputs enclosed in \texttt{android.webkit.WebView} absent Chromium origin attestation.}
 \label{tab:app_compatibility}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllllll@{}}
 \toprule

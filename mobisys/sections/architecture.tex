@@ -3,7 +3,7 @@
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[x=1cm,y=1cm]
 % ---- Row 0: attacker input (top right) ----
-\path (13.2, 7.15); % extra top margin for tight viewers
+\path (13.2, 7.45); % extra top margin for tight viewers
 \node[sh/attack]   (inj)   at (13.2, 6.3) {Injected content};
 % ---- Row 1: untrusted agent (wide bar) ----
 \node[sh/component, text width=13.6cm, minimum height=1.0cm] (agent) at (6.6, 4.3)
@@ -46,6 +46,6 @@
 \end{scope}
 \end{tikzpicture}%
 }
-\caption{SecretHandle architecture. The raw value travels only from an authoritative source through the trusted mint/resolver path to an accepted destination. The agent receives an opaque handle and a redacted post-entry view. Line styles distinguish ordinary, protected, control, and adversarial flows.}
+\caption{Upstream \SH{} AOSP reference-monitor target architecture (realized for zero-root deployment on stock Android~14 via \texttt{b3secrethandle.apk}; Table~\ref{tab:aosp_vs_stock}). The raw value travels only from an authoritative source through the trusted mint/resolver path to an accepted destination, while the agent receives an opaque handle and redacted views.}
 \label{fig:architecture}
 \end{figure*}

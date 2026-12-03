@@ -2,7 +2,7 @@
 %%% Do NOT edit. File created by BibTeX with style
 %%% ACM-Reference-Format-Journals [18-Jan-2012].
 
-\begin{thebibliography}{56}
+\begin{thebibliography}{57}
 
 %%% ====================================================================
 %%% NOTE TO THE USER: you can override these defaults by providing
@@ -290,12 +290,9 @@
 \newblock \showarticletitle{{AgentDojo}: A Dynamic Environment to Evaluate
   Prompt Injection Attacks and Defenses for {LLM} Agents}. In
   \bibinfo{booktitle}{\emph{Advances in Neural Information Processing Systems
-  (NeurIPS) Datasets and Benchmarks Track}}.
+  (NeurIPS) Datasets and Benchmarks Track}}. \bibinfo{pages}{82895--82920}.
 \newblock
-\urldef\tempurl%
-\url{https://openreview.net/forum?id=s80yaEXev6}
-\showURL{%
-\tempurl}
+\href{https://doi.org/10.52202/079017-2636}{doi:\nolinkurl{10.52202/079017-2636}}
 
 
 \bibitem[Dennis and Horn(1966)]%
@@ -333,7 +330,7 @@
 \newblock \showarticletitle{{TaintDroid}: An Information-Flow Tracking System
   for Realtime Privacy Monitoring on Smartphones}. In
   \bibinfo{booktitle}{\emph{9th USENIX Symposium on Operating Systems Design
-  and Implementation}}.
+  and Implementation}}. \bibinfo{pages}{393--407}.
 \newblock
 \urldef\tempurl%
 \url{https://www.usenix.org/conference/osdi10/taintdroid-information-flow-tracking-system-realtime-privacy-monitoring}
@@ -440,6 +437,7 @@
   Autonomous Agents in Mobile Device Control}. In
   \bibinfo{booktitle}{\emph{Proceedings of the AAAI Conference on Artificial
   Intelligence (AAAI)}}, Vol.~\bibinfo{volume}{40}.
+  \bibinfo{pages}{37565--37573}.
 \newblock
 
 
@@ -451,7 +449,7 @@
   \bibinfo{person}{Tieyan Li}.} \bibinfo{year}{2014}\natexlab{}.
 \newblock \showarticletitle{{TrustUI}: Building Trusted Path on Untrusted
   Device Drivers for Mobile Devices}. In \bibinfo{booktitle}{\emph{Proceedings
-  of the 5th Asia-Pacific Workshop on Systems (APSys)}}.
+  of the 5th Asia-Pacific Workshop on Systems (APSys)}}. \bibinfo{pages}{1--7}.
 \newblock
 
 
@@ -466,6 +464,21 @@
   Web Agents for Privacy Leakage}. In \bibinfo{booktitle}{\emph{Proceedings of
   the International Conference on Learning Representations (ICLR)}}.
 \newblock
+
+
+\bibitem[Liu et~al\mbox{.}(2026)]%
+        {liu2026agenthazard}
+\bibfield{author}{\bibinfo{person}{Guohong Liu}, \bibinfo{person}{Jialei Ye},
+  \bibinfo{person}{Jiacheng Liu}, \bibinfo{person}{Wei Liu},
+  \bibinfo{person}{Pengzhi Gao}, \bibinfo{person}{Jian Luan},
+  \bibinfo{person}{Yuanchun Li}, {and} \bibinfo{person}{Yunxin Liu}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{Mobile {GUI} Agents under Real-world Threats: Are
+  We There Yet?}. In \bibinfo{booktitle}{\emph{Proceedings of the 24th Annual
+  International Conference on Mobile Systems, Applications and Services
+  (MobiSys)}}. \bibinfo{pages}{960--978}.
+\newblock
+\href{https://doi.org/10.1145/3745756.3809249}{doi:\nolinkurl{10.1145/3745756.3809249}}
 
 
 \bibitem[Liu and Huang(2026)]%
@@ -659,6 +672,7 @@
   \bibinfo{person}{Kris Kennaway}.} \bibinfo{year}{2010}\natexlab{}.
 \newblock \showarticletitle{{Capsicum}: Practical Capabilities for {UNIX}}. In
   \bibinfo{booktitle}{\emph{19th USENIX Security Symposium}}.
+  \bibinfo{pages}{29--45}.
 \newblock
 \urldef\tempurl%
 \url{https://www.usenix.org/conference/usenixsecurity10/capsicum-practical-capabilities-unix}
@@ -758,7 +772,7 @@
 \newblock \showarticletitle{{TruZ-Droid}: Integrating {TrustZone} with Mobile
   Operating System}. In \bibinfo{booktitle}{\emph{Proceedings of the 16th
   Annual International Conference on Mobile Systems, Applications, and Services
-  (MobiSys)}}.
+  (MobiSys)}}. \bibinfo{pages}{14--27}.
 \newblock
 
 

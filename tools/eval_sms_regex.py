@@ -1,11 +1,34 @@
 #!/usr/bin/env python3
-r"""Evaluate SecretBrokerService regex (\bSH-[A-Z0-9]{6,10}\b)|(\b\d{6,8}\b) on 100 multilingual SMS."""
+r"""Evaluate contextual SecretBrokerService OTP extractor on 100 multilingual SMS."""
 
 import json
 import pathlib
 import re
 
-REGEX = re.compile(r"\bSH-[A-Z0-9]{6,10}\b|\b\d{6,8}\b")
+CANARY_REGEX = re.compile(r"\bSH-[A-Z0-9]{6,10}\b")
+NUMERIC_REGEX = re.compile(r"(?<![\d-])(\d{3}-\d{3})(?![\d-])|\b(\d{6,8})\b")
+CONTEXT_REGEX = re.compile(
+    r"\b(?:otp|2fa|two-factor|passcode|smart\s+otp)\b|"
+    r"\b(?:verification|verify|security|activation|auth(?:entication)?|"
+    r"login|reset|telegram|whatsapp|confirm(?:ation)?)\s+code\b|"
+    r"\b(?:ma|mã)\s+(?:otp|xac\s+thuc|xác\s+thực|xac\s+nhan|xác\s+nhận|"
+    r"kich\s+hoat|kích\s+hoạt|bao\s+mat|bảo\s+mật|dang\s+nhap|đăng\s+nhập)\b|"
+    r"\b(?:enter|use|nhap|nhập|su\s+dung|sử\s+dụng)\s+"
+    r"(?:the\s+|your\s+|ma\s+|mã\s+|code\s+)?(?:\d{6,8}|\d{3}-\d{3})\b",
+    re.IGNORECASE,
+)
+
+
+def extract_otp(msg: str):
+    canary = CANARY_REGEX.search(msg)
+    if canary:
+        return canary.group(0)
+    for m in NUMERIC_REGEX.finditer(msg):
+        lo = max(0, m.start() - 60)
+        hi = min(len(msg), m.end() + 60)
+        if CONTEXT_REGEX.search(msg[lo:hi]):
+            return m.group(1) or m.group(2)
+    return None
 
 OTP_MESSAGES = [
     # English 6-8 digit OTPs (25)
@@ -127,14 +150,14 @@ def main() -> None:
     fn_examples = []
 
     for msg in OTP_MESSAGES:
-        if REGEX.search(msg):
+        if extract_otp(msg):
             tp += 1
         else:
             fn += 1
             fn_examples.append(msg)
 
     for msg in BENIGN_MESSAGES:
-        if REGEX.search(msg):
+        if extract_otp(msg):
             fp += 1
             fp_examples.append(msg)
         else:
@@ -148,7 +171,9 @@ def main() -> None:
         "total_messages": 100,
         "positive_otp_count": 50,
         "benign_count": 50,
-        "regex": REGEX.pattern,
+        "regex": f"({CANARY_REGEX.pattern})|({NUMERIC_REGEX.pattern})",
+        "context_regex": CONTEXT_REGEX.pattern,
+        "context_window_chars": 60,
         "tp": tp,
         "fn": fn,
         "fp": fp,

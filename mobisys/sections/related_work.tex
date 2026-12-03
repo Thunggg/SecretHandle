@@ -15,10 +15,12 @@ Platform Autofill \& Credential Mgr \cite{androidAutofill,androidCredentialManag
 Prompt Sanitizers \& Guardrails (Casper \cite{chong2024casper}, PrivacyRestore \cite{zeng2025privacyrestore}) & Model / Proxy & \pmark & \xmark & \xmark & \xmark & \pmark \\
 Detected Placeholders (Zhao et al. \cite{zhao2026anonymization}) & Application / User & \cmark & \xmark & \xmark & \pmark & \cmark \\
 Planner Capability Schemes (CAMEL \cite{debenedetti2025camel}, FIDES \cite{costa2025fides}) & Planner / Tool API & \cmark & \pmark & \pmark & \pmark & \xmark \\
+Mobile Agent Kernel (Aura \cite{zou2026aura}) & OS Kernel / TEE & \pmark & \pmark & \cmark & \xmark & \cmark \\
 \midrule
-\textbf{\SH{} (This Work)} & \textbf{OS Reference Monitor} & \textbf{\cmark} & \textbf{\cmark} & \textbf{\cmark} & \textbf{\cmark} & \textbf{\cmark} \\
+\textbf{\SH{} (AOSP Design)} & \textbf{AOSP \texttt{system\_server}} & \textbf{\cmark} & \textbf{\cmark} & \textbf{\cmark} & \textbf{\cmark} & \textbf{\cmark} \\
+\textbf{\SH{} (Android~14 APK)$^\dagger$} & \textbf{Stock APK Broker} & \textbf{\pmark} & \textbf{\cmark} & \textbf{\pmark} & \textbf{\cmark} & \textbf{\pmark} \\
 \bottomrule
-\multicolumn{7}{@{}p{\textwidth}@{}}{\scriptsize \cmark{} = Fully enforced / guaranteed; \pmark{} = Partial, heuristic, or bypassable under injection; \xmark{} = Unsupported / vulnerable.}
+\multicolumn{7}{@{}p{\textwidth}@{}}{\scriptsize \cmark{} = Fully enforced / guaranteed; \pmark{} = Partial, heuristic, or bounded under stock-OS constraints; \xmark{} = Unsupported / vulnerable. $^\dagger$Android~14 APK uses contextual notification regex, foreground-task $D_T$, and accessibility overlays with scroll lag (\S\ref{sec:limitations}).}
 \end{tabularx}
 \end{table*}
 
@@ -26,7 +28,7 @@ Table~\ref{tab:comparison} summarizes the structural differences across contempo
 
 \paragraph{Placeholder and anonymization defenses.} Mobile placeholder schemes replace sensitive text with type-preserving tokens and reverse the mapping at entry \cite{zhao2026anonymization}; recent work resolves placeholders locally but is detector-based, session-scoped, and validates index ranges rather than target destinations. We differ fundamentally on mint source (authoritative OS source, not screen scraping), unforgeability, destination-and-task binding, typed lifecycle, and a threat model that includes redirection. Unbound placeholders remain completely vulnerable to Confused Deputy redirection ($30/30$ leakage under Attack~2), whereas \SH{} prevents redirection at the OS boundary.
 
-\paragraph{Capability and isolation approaches.} Planner-side capability schemes and dual-model patterns hide values from planners in tool-calling settings \cite{debenedetti2025camel,costa2025fides}; isolation designs restrict tool permissions \cite{bagdasarian2024airgap,wu2025isolategpt,shi2025progent}. Recent mobile-OS architectures such as Aura~\cite{zou2026aura} enforce intent-centric isolation for Android GUI agents; \SH{} complements such OS designs by specifically governing opaque secret capabilities, UI field binding, and post-entry observation closure. Recent mobile-agent safety benchmarks~\cite{lee2026mobilesafetybench} and multi-factor studies~\cite{liu2026mfa} show single-principal GUI automation collapses factor separation without OS secret mediation.
+\paragraph{Capability and isolation approaches.} Planner-side capability schemes hide values from planners in tool-calling settings \cite{debenedetti2025camel,costa2025fides}; isolation designs restrict tool permissions \cite{bagdasarian2024airgap,wu2025isolategpt,shi2025progent}. Closely related mobile-OS kernels such as Aura~\cite{zou2026aura} use TEE-protected keys and non-exportable handles to authenticate \emph{agent principals and sessions} across coarse intent/PID/signature boundaries; conversely, \SH{} mints handles for \emph{user secret payloads} at OS sources, binds resolution down to UI \emph{field classes} (\texttt{smsOTPCode}), enforces atomic single-use budgets, and closes post-entry visual and accessibility observations. Benchmarks including MobileSafetyBench~\cite{lee2026mobilesafetybench}, AgentHazard~\cite{liu2026agenthazard} (showing unprivileged third-party app text misleads GUI agents dynamically without root), and MFA studies~\cite{liu2026mfa} confirm that single-principal automation collapses without OS secret mediation.
 
 \paragraph{Prompt sanitizers.} Detection-and-rewrite schemes suppress sensitive spans in prompts \cite{siyan2025papillon,zeng2025privacyrestore,chong2024casper}. They reduce model-side exposure but lack destination binding and OS enforcement. Furthermore, prompt sanitization is probabilistic: adversarial formatting and obfuscation can evade detection filters.
 
