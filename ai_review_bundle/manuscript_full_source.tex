@@ -78,21 +78,45 @@
 
 \title[SecretHandle]{SecretHandle: OS-Minted, Destination- and Task-Bound Opaque Secrets\\ for Android Mobile AI Agents}
 
-\author{Nguyễn Tiến Thuận}
+\author{Nguyen Tien Thuan}
 \email{thuanntce181024@fpt.edu.vn}
 \affiliation{%
   \institution{FPT University}
   \city{Can Tho}
   \country{Vietnam}}
 
-\author{Trần Phát Tài}
+\author{Tran Phat Tai}
 \email{taitpce181632@fpt.edu.vn}
 \affiliation{%
   \institution{FPT University}
   \city{Can Tho}
   \country{Vietnam}}
 
-\renewcommand{\shortauthors}{Nguyễn and Trần}
+\author{Son Ha}
+\email{ha.son@rmit.edu.vn}
+\affiliation{%
+  \institution{RMIT University}
+  \country{Vietnam}}
+
+\author{Chi Thanh Pham}
+\email{thanh.pham@rmit.edu.vn}
+\affiliation{%
+  \institution{RMIT University}
+  \country{Vietnam}}
+
+\author{Phat T. Tran-Truong}
+\email{phatttt@hcmut.edu.vn}
+\affiliation{%
+  \institution{Ho Chi Minh City University of Technology (HCMUT), Vietnam National University Ho Chi Minh City}
+  \country{Vietnam}}
+
+\author{Xuan-Bach Le}
+\email{lexuanbach@hcmut.edu.vn}
+\affiliation{%
+  \institution{Ho Chi Minh City University of Technology}
+  \country{Vietnam}}
+
+\renewcommand{\shortauthors}{Nguyen et al.}
 
 \begin{abstract}
 % === BEGIN sections/abstract ===
@@ -622,6 +646,7 @@ WebView & 5/20 & 25.0\% & Fail-closed (Gmail, GitHub, Binance) \\
 
 \paragraph{Ablation: Dissecting Security Invariants.}
 Disabling each invariant isolates its necessity: (1)~\emph{No Source Minting} degrades to B0 screen exposure ($E=0.97$); (2)~\emph{No Destination Binding} degrades to B1 redirection ($R=1.00$); (3)~\emph{No Atomic CAS} permits concurrent OTP duplication ($50/50$ races); and (4)~\emph{No Observation Redactor} leaks resolved plaintext directly into post-entry \texttt{screencap} and UI observations ($10/10$ unmasked trials on A52s vs.\ $10/10$ trials achieving $99.16\%$ overlay coverage with $0\%$ original field pixels when active, isolating the OS observation layer). All four invariants are non-redundant.
+
 % === END sections/evidence ===
 % === BEGIN sections/related_work ===
 \section{Related Work}
@@ -652,6 +677,8 @@ Upstream native services pin secrets via \texttt{mlock()} and zero buffers via \
 \emph{Platform Scope and Adaptive Races}: Stock Android~14 evaluation grants \texttt{b3secrethandle.apk} notification-listener and accessibility capabilities while confining the untrusted agent to a separate unprivileged UID. On unmodified OSes, \texttt{SecretBrokerService} relies on regex extraction after notification posting and \texttt{RedactionAccessibilityService} tracks bounds via 200\,ms/event scans; rapid scroll or arrival before overlay commit poses a finite race mitigated only by SDK bridge render synchronization. Figure~\ref{fig:b3}(b) masks the full SMS bubble conservatively (trading transaction context for zero-leak safety; span-level masking is future work). Fallback touch dialogs must set \texttt{setFilterTouchesWhenObscured(true)} to resist tapjacking. Compromised kernels and OEM debug channels lie outside our trust model.
 \emph{Web Views}: Package identity cannot enforce document origins inside WebViews; binding web forms requires Chromium origin attestation, falling back safely to fail-closed rejection.
 \emph{Authorized-Destination Misuse}: Destination binding restricts \emph{where} secrets resolve, not semantic actions \emph{within} legitimate apps. Repeated invalid attempts are throttled by retry bound $k_{\max}=3$ before falling back to local touch confirmation, thwarting DoS depletion.
+
+
 % === END sections/discussion ===
 % === BEGIN sections/conclusion ===
 \section{Conclusion}
@@ -659,6 +686,10 @@ Upstream native services pin secrets via \texttt{mlock()} and zero buffers via \
 
 \SH{} eliminates credential exposure for mobile AI agents by minting unforgeable, destination- and task-bound handles at authoritative OS sources and enforcing atomic zero-exposure resolution into verified UI fields. Empirical evaluation on Android~14 confirms that \SH{} eliminates secret leakage ($0/30$) and Confused Deputy destination redirection ($0/30$ vs.\ $30/30$) with microsecond in-vault transitions ($5.42\,\mu\text{s}$) and zero touch-passthrough or measured median/p95 frame-latency regression across 10 AndroidWorld applications ($\Delta\text{p95} = 0.0\,\text{ms}$ on Markor and Settings).
 % === END sections/conclusion ===
+
+\begin{acks}
+We acknowledge the support of time and facilities from Ho Chi Minh City University of Technology (HCMUT), VNU-HCM for this study.
+\end{acks}
 
 \clearpage
 \bibliographystyle{ACM-Reference-Format}
