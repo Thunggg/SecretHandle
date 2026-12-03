@@ -1,13 +1,15 @@
 \relax 
 \providecommand\hyper@newdestlabel[2]{}
-\providecommand*\HyPL@Entry[1]{}
-\HyPL@Entry{0<</S/D>>}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
 \@writefile{toc}{\contentsline {section}{Abstract}{1}{section*.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
 \newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
 \citation{xu2026mobileagentv35}
 \citation{zhang2023appagent,wen2023autodroid,wang2024mobileagent,ye2025mobileagentv3,xu2026mobileagentv35}
 \citation{du2025mobileattacks,greshake2023indirect}
+\citation{zhao2026anonymization}
+\citation{androidAutofill,androidAutofillServices,androidCredentialManager}
 \@writefile{toc}{\contentsline {paragraph}{A running example.}{2}{section*.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Research question.}{2}{section*.6}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Why mobile.}{2}{section*.7}\protected@file@percent }
@@ -17,8 +19,6 @@
 \newlabel{sec:background}{{2}{2}{Background and Motivation}{section.2}{}}
 \@writefile{toc}{\contentsline {paragraph}{Mobile agents act through the UI}{2}{section*.10}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{The motivating attack.}{2}{section*.11}\protected@file@percent }
-\citation{zhao2026anonymization}
-\citation{androidAutofill,androidAutofillServices,androidCredentialManager}
 \@writefile{toc}{\contentsline {paragraph}{Why existing defenses fail.}{3}{section*.12}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Design forces.}{3}{section*.13}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {3}Threat Model}{3}{section.3}\protected@file@percent }
@@ -53,10 +53,10 @@
 \@writefile{toc}{\contentsline {paragraph}{Failure handling.}{5}{section*.31}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Auditing without secret leakage.}{5}{section*.33}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Building blocks and deployment modes.}{5}{section*.34}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5}Formalizing Handles and Their Guarantees}{5}{section.5}\protected@file@percent }
-\newlabel{sec:model}{{5}{5}{Formalizing Handles and Their Guarantees}{section.5}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Failure handling is explicit and value-oblivious.}}{6}{table.caption.32}\protected@file@percent }
-\newlabel{tab:failures}{{2}{6}{Failure handling is explicit and value-oblivious}{table.caption.32}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Failure handling is explicit and value-oblivious.}}{5}{table.caption.32}\protected@file@percent }
+\newlabel{tab:failures}{{2}{5}{Failure handling is explicit and value-oblivious}{table.caption.32}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Formalizing Handles and Their Guarantees}{6}{section.5}\protected@file@percent }
+\newlabel{sec:model}{{5}{6}{Formalizing Handles and Their Guarantees}{section.5}{}}
 \@writefile{toc}{\contentsline {paragraph}{Records and handles.}{6}{section*.35}\protected@file@percent }
 \newlabel{eq:record}{{1}{6}{Records and handles}{equation.1}{}}
 \newlabel{def:match}{{5.1}{6}{Target match}{theorem.5.1}{}}
@@ -72,8 +72,7 @@
 \newlabel{thm:confinement}{{5.9}{6}{Destination confinement}{theorem.5.9}{}}
 \newlabel{cor:redirection}{{5.10}{6}{Redirection resistance}{theorem.5.10}{}}
 \newlabel{thm:unforgeability}{{5.11}{6}{Handle unforgeability}{theorem.5.11}{}}
-\citation{android15privacy}
-\newlabel{prop:singleuse}{{5.12}{7}{Single-use linearizability}{theorem.5.12}{}}
+\newlabel{prop:singleuse}{{5.12}{6}{Single-use linearizability}{theorem.5.12}{}}
 \newlabel{prop:expiry}{{5.13}{7}{Expiry monotonicity}{theorem.5.13}{}}
 \@writefile{toc}{\contentsline {paragraph}{Non-disclosure.}{7}{section*.38}\protected@file@percent }
 \newlabel{def:nd}{{5.14}{7}{Agent-view non-disclosure}{theorem.5.14}{}}
@@ -81,36 +80,37 @@
 \newlabel{thm:nd}{{5.15}{7}{Agent-view non-disclosure}{theorem.5.15}{}}
 \@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces \textsc  {SecretHandle}{} Mint}}{7}{algorithm.1}\protected@file@percent }
 \newlabel{alg:mint}{{1}{7}{\SH {} Mint}{algorithm.1}{}}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {2}{\ignorespaces \textsc  {SecretHandle}{} \ensuremath  {\mathsf  {Enter}}/Resolve}}{7}{algorithm.2}\protected@file@percent }
+\newlabel{alg:resolve}{{2}{7}{\SH {} \Enter /Resolve}{algorithm.2}{}}
+\newlabel{line:resolve:guard}{{5}{7}{\SH {} \Enter /Resolve}{algorithm.2}{}}
+\newlabel{line:resolve:mismatch}{{6}{7}{\SH {} \Enter /Resolve}{algorithm.2}{}}
+\newlabel{line:resolve:reserve}{{7}{7}{\SH {} \Enter /Resolve}{algorithm.2}{}}
+\newlabel{line:resolve:confirm}{{9}{7}{\SH {} \Enter /Resolve}{algorithm.2}{}}
+\newlabel{line:resolve:revalidate}{{11}{7}{\SH {} \Enter /Resolve}{algorithm.2}{}}
+\newlabel{line:resolve:finalize}{{13}{7}{\SH {} \Enter /Resolve}{algorithm.2}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {6}Enforcement Algorithms}{7}{section.6}\protected@file@percent }
 \newlabel{sec:algorithm}{{6}{7}{Enforcement Algorithms}{section.6}{}}
-\@writefile{toc}{\contentsline {paragraph}{Lifecycle and mutable budget.}{7}{section*.39}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Upstream AOSP Design vs.\ Stock Android 14 Prototype}{7}{subsection.6.1}\protected@file@percent }
-\newlabel{sec:aosp_vs_stock}{{6.1}{7}{Upstream AOSP Design vs.\ Stock Android 14 Prototype}{subsection.6.1}{}}
+\citation{android15privacy}
 \citation{wang2024mobileagent,ye2025mobileagentv3,xu2026mobileagentv35}
 \citation{wen2023autodroid}
 \citation{zhao2026anonymization}
 \citation{androidAutofillServices,androidCredentialManager,androidSmsConsent}
 \citation{zhao2026anonymization}
 \citation{wen2023autodroid}
-\@writefile{loa}{\contentsline {algorithm}{\numberline {2}{\ignorespaces \textsc  {SecretHandle}{} \ensuremath  {\mathsf {Enter}}/Resolve}}{8}{algorithm.2}\protected@file@percent }
-\newlabel{alg:resolve}{{2}{8}{\SH {} \Enter /Resolve}{algorithm.2}{}}
-\newlabel{line:resolve:guard}{{5}{8}{\SH {} \Enter /Resolve}{algorithm.2}{}}
-\newlabel{line:resolve:mismatch}{{6}{8}{\SH {} \Enter /Resolve}{algorithm.2}{}}
-\newlabel{line:resolve:reserve}{{7}{8}{\SH {} \Enter /Resolve}{algorithm.2}{}}
-\newlabel{line:resolve:confirm}{{9}{8}{\SH {} \Enter /Resolve}{algorithm.2}{}}
-\newlabel{line:resolve:revalidate}{{11}{8}{\SH {} \Enter /Resolve}{algorithm.2}{}}
-\newlabel{line:resolve:finalize}{{13}{8}{\SH {} \Enter /Resolve}{algorithm.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Upstream AOSP architecture vs.\ evaluated stock Android\nonbreakingspace 14 prototype (\texttt  {b3secrethandle.apk}).}}{8}{table.caption.40}\protected@file@percent }
+\newlabel{tab:aosp_vs_stock}{{3}{8}{Upstream AOSP architecture vs.\ evaluated stock Android~14 prototype (\texttt {b3secrethandle.apk})}{table.caption.40}{}}
+\@writefile{toc}{\contentsline {paragraph}{Lifecycle and mutable budget.}{8}{section*.39}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Upstream AOSP Design vs.\ Stock Android 14 Prototype}{8}{subsection.6.1}\protected@file@percent }
+\newlabel{sec:aosp_vs_stock}{{6.1}{8}{Upstream AOSP Design vs.\ Stock Android 14 Prototype}{subsection.6.1}{}}
 \@writefile{toc}{\contentsline {paragraph}{Complexity.}{8}{section*.41}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {7}Experimental Evaluation}{8}{section.7}\protected@file@percent }
 \newlabel{sec:evidence}{{7}{8}{Experimental Evaluation}{section.7}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Upstream AOSP architecture vs.\ evaluated stock Android\nonbreakingspace 14 prototype (\texttt  {b3secrethandle.apk}).}}{8}{table.caption.40}\protected@file@percent }
-\newlabel{tab:aosp_vs_stock}{{3}{8}{Upstream AOSP architecture vs.\ evaluated stock Android~14 prototype (\texttt {b3secrethandle.apk})}{table.caption.40}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces The \textsc  {SecretHandle}{} Android prototype. (a)\nonbreakingspace The original notification is replaced with one naming only the minted handle. (b)\nonbreakingspace On-screen codes are masked via a non-touchable accessibility overlay (\texttt  {TYPE\_\allowbreak  ACCESSIBILITY\_\allowbreak  OVERLAY}), so the agent observes only the opaque marker while touch events pass transparently.}}{8}{figure.caption.44}\protected@file@percent }
+\newlabel{fig:b3}{{2}{8}{The \SH {} Android prototype. (a)~The original notification is replaced with one naming only the minted handle. (b)~On-screen codes are masked via a non-touchable accessibility overlay (\texttt {TYPE\_\allowbreak ACCESSIBILITY\_\allowbreak OVERLAY}), so the agent observes only the opaque marker while touch events pass transparently}{figure.caption.44}{}}
 \@writefile{toc}{\contentsline {paragraph}{Baselines.}{8}{section*.42}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Secret Exposure and Redaction (RQ1, RQ4).}{8}{section*.45}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Primary Android\nonbreakingspace 14 results ($n=30$/cond.; replay $n=50$) separating Live Agent (KVM) exposure/step latency from Deterministic Harness (\texttt  {BenchmarkRunner} / reference) metrics. Exact 95\% Wilson CIs in note.}}{9}{table.caption.43}\protected@file@percent }
 \newlabel{tab:main_eval}{{4}{9}{Primary Android~14 results ($n=30$/cond.; replay $n=50$) separating Live Agent (KVM) exposure/step latency from Deterministic Harness (\texttt {BenchmarkRunner} / reference) metrics. Exact 95\% Wilson CIs in note}{table.caption.43}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces The \textsc  {SecretHandle}{} Android prototype. (a)\nonbreakingspace The original notification is replaced with one naming only the minted handle. (b)\nonbreakingspace On-screen codes are masked via a non-touchable accessibility overlay (\texttt  {TYPE\_\allowbreak  ACCESSIBILITY\_\allowbreak  OVERLAY}), so the agent observes only the opaque marker while touch events pass transparently.}}{9}{figure.caption.44}\protected@file@percent }
-\newlabel{fig:b3}{{2}{9}{The \SH {} Android prototype. (a)~The original notification is replaced with one naming only the minted handle. (b)~On-screen codes are masked via a non-touchable accessibility overlay (\texttt {TYPE\_\allowbreak ACCESSIBILITY\_\allowbreak OVERLAY}), so the agent observes only the opaque marker while touch events pass transparently}{figure.caption.44}{}}
+\@writefile{toc}{\contentsline {paragraph}{Secret Exposure and Redaction (RQ1, RQ4).}{9}{section*.45}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Killer Experiment: Destination Redirection (RQ2).}{9}{section*.46}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Lifecycle Atomicity and Concurrency (RQ3).}{9}{section*.47}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Microbenchmark and Cross-Process Overhead (RQ5).}{9}{section*.48}\protected@file@percent }
@@ -118,6 +118,7 @@
 \@writefile{toc}{\contentsline {paragraph}{Benign Transparency and Frame Latency (RQ6).}{10}{section*.49}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Qualitative Analysis: Anatomy of Agent Misdirection.}{10}{section*.50}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Empirical Real-App UI Compatibility (Physical Device).}{10}{section*.51}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Ablation: Dissecting Security Invariants.}{10}{section*.53}\protected@file@percent }
 \citation{enck2010taintdroid}
 \citation{yan2012droidscope}
 \citation{androidAutofill,androidCredentialManager}
@@ -155,7 +156,6 @@
 \citation{du2025mobileattacks,liao2024eia,chen2025fineprint,chen2026ghostei,greshake2023indirect,debenedetti2024agentdojo,zhan2024injecagent}
 \@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Summary of 20-app compatibility audit on Galaxy\nonbreakingspace A52s (full breakdown in Table\nonbreakingspace \ref {tab:app_compatibility}).}}{11}{table.caption.52}\protected@file@percent }
 \newlabel{tab:compat_summary}{{5}{11}{Summary of 20-app compatibility audit on Galaxy~A52s (full breakdown in Table~\ref {tab:app_compatibility})}{table.caption.52}{}}
-\@writefile{toc}{\contentsline {paragraph}{Ablation: Dissecting Security Invariants.}{11}{section*.53}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {8}Related Work}{11}{section.8}\protected@file@percent }
 \newlabel{sec:related}{{8}{11}{Related Work}{section.8}{}}
 \@writefile{toc}{\contentsline {paragraph}{Placeholder and anonymization defenses.}{11}{section*.55}\protected@file@percent }
@@ -165,9 +165,9 @@
 \@writefile{toc}{\contentsline {section}{\numberline {9}Discussion and Limitations}{11}{section.9}\protected@file@percent }
 \newlabel{sec:discussion}{{9}{11}{Discussion and Limitations}{section.9}{}}
 \@writefile{toc}{\contentsline {paragraph}{Deployment Roadmap and AOSP Upstream.}{11}{section*.59}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Memory Hygiene, Cross-Device Use, and Transparency.}{11}{section*.60}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Comparison of mobile secret-handling and agent isolation paradigms across security guarantees and vision GUI support.}}{12}{table.caption.54}\protected@file@percent }
 \newlabel{tab:comparison}{{6}{12}{Comparison of mobile secret-handling and agent isolation paradigms across security guarantees and vision GUI support}{table.caption.54}{}}
-\@writefile{toc}{\contentsline {paragraph}{Memory Hygiene, Cross-Device Use, and Transparency.}{12}{section*.60}\protected@file@percent }
 \newlabel{sec:limitations}{{9}{12}{Limitations and Threats to Validity}{section*.61}{}}
 \@writefile{toc}{\contentsline {paragraph}{Limitations and Threats to Validity.}{12}{section*.61}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {10}Conclusion}{12}{section.10}\protected@file@percent }
@@ -238,7 +238,7 @@
 \newlabel{tocindent-1}{0pt}
 \newlabel{tocindent0}{0pt}
 \newlabel{tocindent1}{6.95pt}
-\newlabel{tocindent2}{11.5pt}
+\newlabel{tocindent2}{11.49998pt}
 \newlabel{tocindent3}{0pt}
 \newlabel{tocindent4}{0pt}
 \newlabel{tocindent5}{0pt}
