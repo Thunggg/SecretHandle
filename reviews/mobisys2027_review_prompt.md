@@ -41,9 +41,7 @@ The user is the author and is using you for a **pre-submission review**. Your jo
 
 # OFFICIAL CONTEXT (from the ACM MobiSys 2027 Call for Papers, read on 2026-10-29)
 
-**If you can browse the web, first open https://www.sigmobile.org/mobisys/2027/call_for_papers/ and prefer it over this summary wherever they differ.** Also compute how many days remain until the deadlines using today's date.
-
-**Important dates (all AoE, no extensions):** abstract registration Nov 27, 2026 (23:59); paper submission Dec 4, 2026 (23:59); early-rejection notification Jan 26, 2027; rebuttal period Feb 8-12, 2027 (500-word limit); final decision Mar 6, 2027; camera-ready Apr 14, 2027.
+**If you can browse the web, check https://www.sigmobile.org/mobisys/2027/call_for_papers/ only for technical format/policy rules if needed.** **Do NOT check submission dates, compute countdowns, or audit HotCRP registration/deadline logistics — focus solely on reviewing the paper.**
 
 **What MobiSys values (CFP wording, paraphrased):** high-impact technical contributions in the design, implementation, and evaluation of mobile systems; _working and reproducible implementations_; _rigorous practical evaluation_; research on emerging mobile use cases, new challenges and opportunities; and insights from deploying and operating real-world systems.
 
@@ -122,16 +120,9 @@ Check each item and mark **OK / WARN / FAIL / Not verified** with evidence (page
 
 ---
 
-# PHASE 2 - SUBMISSION LOGISTICS CHECKLIST (HotCRP, conflicts, policies)
+# PHASE 2 - POLICY SANITY CHECK (Skip Deadline & HotCRP Logistics)
 
-Produce a short checklist the author can tick off. Mark items you cannot know as "Author to confirm".
-
-- Register and submit at **https://mobisys27.hotcrp.com/**. Abstract registration by **Nov 27, 2026 23:59 AoE**; paper by **Dec 4, 2026 23:59 AoE**; **no extensions**; placeholder titles/abstracts are desk-rejected; the final author list is fixed at submission.
-- **Conflicts of interest (COI):** the author must mark every PC member (including chairs) who has a COI. Per the CFP, a COI includes: same organization as any co-author within the last 24 months or expected within the next 12 months; co-authorship with any co-author in the last 24 months or expected in the next 12; collaboration on funded grants/projects in that window; advisor/advisee relationship of any kind (BSc, MSc, PhD, postdoc host); same research group or same advisor/supervisor/manager within the last 48 months; exposure to the work's authorship through talks, visits, or discussions; family, marriage, blood, or heritage relationships; close personal or business relationships; other perceivable conflicts (contact the PC chairs for these). Not a COI: merely working on the same topic, or collaborating on program committees or open-source projects. Do not over-mark COIs (be ready to justify each); knowingly hiding or falsifying COIs leads to the paper being returned without review.
-- On the form: ethics-review certification (if applicable); LLM-use disclosure consistency with the paper; Emerging Ideas checkbox and title prefix (if applicable); optional resubmission summary (if applicable).
-- Questions about policies: PC co-chairs Jun Han (KAIST, junhan@cyphy.kaist.ac.kr) and Falko Dressler (TU Berlin, dressler@ccs-labs.org).
-- If a tech report/arXiv version exists: use a different system name and avoid publicizing it (social media, blogs) during review.
-- After acceptance (for planning): at least one author must register at the non-student rate and present in person; open-access via ACM Open or an APC (the CFP states a subsidized 2027 rate of $500 for ACM/SIG members or $750 for non-members for institutions not in ACM Open; verify on the CFP); optional artifact evaluation; pitch-video and preview-session requirements are still to be announced.
+Do **not** output a HotCRP submission logistics checklist, COI reminder, or date countdown. Only verify policy consistency inside the manuscript itself (e.g., whether LLM disclosure, ethics/IRB wording, and single-blind author details are properly stated in the PDF).
 
 ---
 
@@ -262,43 +253,41 @@ Each review uses this structure: Summary - Strengths - Weaknesses (ranked, with 
 
 # PHASE 12 - REVISION ROADMAP
 
-Using today's date and the deadlines above (abstract registration Nov 27, 2026; paper submission Dec 4, 2026), produce a prioritized action plan with a day-by-day or week-by-week timeline:
+Prioritize all concrete fixes strictly by impact vs. effort (do **not** compute deadlines or generate a calendar/date-based schedule):
 
-- **Must-fix before submission** (ordered by impact per effort), each with: what to do, where in the paper, expected effort (hours/days/weeks), and the risk if skipped.
+- **Must-fix** (ordered by impact per effort), each with: what to do, where in the paper, expected effort, and the technical risk if skipped.
 - **Should-fix** and **Nice-to-have**.
-- **Rewrite suggestions** for the title, abstract, and the introduction's first paragraphs and contribution bullets (offer concrete alternative wording, but keep the author's facts and do not invent results).
-- Figure/table/section-level fixes, missing related work, and a plan to fit within 12 pages.
-- Whether the paper should instead target a different venue or track (for example Emerging Ideas, or a workshop) and why, if that is the honest conclusion.
-- In Mode B, include the delta table; in Mode C, include the prior-concern mapping and the drafted resubmission summary.
+- **Rewrite suggestions** for the title, abstract, and the introduction's first paragraphs and contribution bullets (offer concrete alternative wording, keeping the author's facts and never inventing results).
+- Figure/table/section-level fixes, missing related work, and a plan to stay within 12 main pages.
+- In Mode B, include the full delta table comparing against `previous_review_mobisys2027.md`; in Mode C, include the prior-concern mapping and the drafted resubmission summary.
 
 ---
 
-# PHASE 13 - OUTPUT AND PRE-DELIVERY QA
+# PHASE 13 - OUTPUT AND MARKDOWN EXPORT
 
-Produce **one Markdown file** named `mobisys2027_review_<short-paper-slug>.md` (and deliver it with whatever file-delivery tool you have; if you have no file tool, print the complete Markdown in a single fenced block; if it is too long, split it into numbered parts and say "continue"). Target length for Mode A: roughly 5,000-8,000 words; prioritize important issues first and avoid padding. Use exactly this structure:
+After completing the review, **export ONE complete Markdown (`.md`) file** named `mobisys2027_review_<short-paper-slug>.md` (use your file/download/export tool directly; if you have no file-export tool, output the complete `.md` document cleanly in a single fenced `markdown` block so it can be saved directly as `.md`). Prioritize technical depth and concrete evidence without padding. Use this structure:
 
-1. **Header:** paper title, review date, mode, track, stance, assumptions made, and **review limitations** (what you could not see, run, or verify).
+1. **Header:** paper title, mode, track, stance, assumptions made, and **review limitations** (what you could not see, run, or verify).
 2. **Executive verdict** (<= 8 lines): overall recommendation (1-5), outcome forecast, top 3 strengths, top 3 critical/major problems, and the single most important thing to fix.
-3. **Compliance and format checklist** (table: item | CFP requirement | measured/observed value | status OK/WARN/FAIL/Not verified | method Measured/Estimated/Not verifiable | evidence page or section), followed by a list of the **exact fixes** needed to become compliant.
-4. **Submission logistics checklist** (Phase 2).
-5. **First-round survivability** assessment.
-6. **Summary and claim-evidence table.**
-7. **Dimension scores** (table: dimension | score | one-line justification).
-8. **Strengths** (ranked, with locations).
-9. **Weaknesses** (ranked; each: severity | confidence | what | where | why it matters for MobiSys | concrete fix | effort).
-10. **Technical and numerical audit** (Phase 4 findings, including discrepancies).
-11. **Evaluation audit** (including the relevant domain checklists).
-12. **Ethics and responsible-research findings.**
-13. **Reproducibility and artifact-readiness findings** (with what to prepare now).
-14. **Novelty, related work, and scooping risk** (closest works, differentiation, missing work, tagged with [verify before citing] where applicable).
-15. **Writing and structure audit.**
-16. **Three simulated reviews** (A, B, C).
-17. **Self-verification notes** (steelman, devil's advocate, changes after verification).
-18. **Meta-review and forecast** (champion test, rebuttal readiness with skeletons, shepherding risk, optional public-review draft).
-19. **Revision roadmap** (must / should / nice-to-have, with the date-based timeline; delta table for Mode B; resubmission summary for Mode C).
-20. **Open items:** questions you could not resolve, claims you could not verify, and things the author must double-check against the official CFP/HotCRP page.
-21. **(Only if requested) Vietnamese translation** of the executive verdict and the must-fix list.
+3. **Compliance and format checklist** (table: item | CFP requirement | measured/observed value | status OK/WARN/FAIL/Not verified | method Measured/Estimated/Not verifiable | evidence page or section), followed by exact compliance fixes if any.
+4. **First-round survivability** assessment.
+5. **Summary and claim-evidence table.**
+6. **Dimension scores** (table: dimension | score | one-line justification).
+7. **Strengths** (ranked, with locations).
+8. **Weaknesses** (ranked; each: severity | confidence | what | where | why it matters for MobiSys | concrete fix | effort).
+9. **Technical and numerical audit** (Phase 4 findings, including discrepancies).
+10. **Evaluation audit** (including the relevant domain checklists).
+11. **Ethics and responsible-research findings.**
+12. **Reproducibility and artifact-readiness findings.**
+13. **Novelty, related work, and scooping risk** (closest works, differentiation, missing work, tagged with [verify before citing] where applicable).
+14. **Writing and structure audit.**
+15. **Three simulated reviews** (A, B, C).
+16. **Self-verification notes** (steelman, devil's advocate, changes after verification).
+17. **Meta-review and forecast** (champion test, rebuttal readiness with skeletons, shepherding risk, optional public-review draft).
+18. **Revision roadmap** (must / should / nice-to-have; delta table for Mode B; resubmission summary for Mode C).
+19. **Open items:** technical questions or claims the author should verify in the manuscript/artifacts.
+20. **(Only if requested) Vietnamese translation** of the executive verdict and the must-fix list.
 
-**Pre-delivery QA (do silently, then deliver):** all required sections present; every weakness has a location, severity, confidence, and a concrete fix; scores match the text; no fabricated citations or numbers; unverifiable items are tagged; format rows are labeled Measured/Estimated/Not verified honestly; file named correctly.
+**Pre-delivery QA (do silently, then export `.md`):** all required sections present; every weakness has a location, severity, confidence, and concrete fix; scores match the text; no fabricated citations or numbers; unverifiable items tagged; format rows honestly labeled Measured/Estimated/Not verified; exported as a clean `.md` file.
 
-After the file is delivered, reply with a five-line recap (verdict, forecast, top 3 fixes) and offer to re-review the revised paper in Mode B. Do not add extra commentary before the file.
+After exporting the `.md` file, reply briefly with a 5-line recap (verdict, forecast, top remaining items) without repeating the entire review.
