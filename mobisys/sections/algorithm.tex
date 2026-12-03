@@ -46,28 +46,4 @@ Algorithms~\ref{alg:mint} and~\ref{alg:resolve} give the two transitions the gua
 
 \paragraph{Lifecycle and mutable budget.} The store tracks mutable uses $u$ and retry counter $k$ outside immutable $H$, keeping $a = F_K(\enc(H))$ invariant across multi-use lifecycles ($u_0 > 1$). A dummy MAC verification on store misses ($n\notin\Omega$, Lines~2--3) preserves value-oblivious constant-path rejection without leaking handle existence. Reservation decrements $u$ atomically; pre-delivery aborts---confirmation denial (Line~\ref{line:resolve:confirm}), pre-injection target shifts (Line~\ref{line:resolve:revalidate}), or explicit $\mathit{st}=\mathsf{ABORT\_PRE}$ before any byte mutates the target---refund $(z,u)\gets(\mathsf{live},u+1)$ so transient popups cannot burn single-use OTPs. Uncertain post-mutation failures ($\mathit{st}=\mathsf{FAIL\_UNCERTAIN}$) commit $\mathsf{consumed}$ and wipe $s$ (Line~\ref{line:resolve:finalize}), while atomic $k \gets k + 1$ with $k_{\max}=3$ on mismatches (Line~\ref{line:resolve:mismatch}) throttles brute-force retries.
 
-\subsection{Upstream AOSP Design vs.\ Stock Android 14 Prototype}
-\label{sec:aosp_vs_stock}
-
-Table~\ref{tab:aosp_vs_stock} contrasts the upstream AOSP \texttt{system\_server} design (\S\ref{sec:design}) with our stock Android~14 prototype (\texttt{b3secrethandle.apk}, App.~\ref{sec:artifact}). Because API~34 predates Android~15's system OTP classifier~\cite{android15privacy} and lacks in-tree \texttt{InputDispatcher} hooks, \texttt{b3secrethandle.apk} runs as a user-installed APK granted notification-listener and accessibility rights, while the untrusted agent runs in a separate unprivileged UID mediated by the SDK bridge.
-
-\begin{table}[t]
-\centering
-\caption{Upstream AOSP architecture vs.\ evaluated stock Android~14 prototype (\texttt{b3secrethandle.apk}).}
-\label{tab:aosp_vs_stock}
-\footnotesize
-\renewcommand{\arraystretch}{1.05}
-\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X@{}}
-\toprule
-Mechanism & Upstream AOSP Design & Stock Android~14 Prototype \\
-\midrule
-Source Mint & System OTP classifier, CredMgr, Wallet in \texttt{system\_server} & \texttt{Notification\allowbreak ListenerService} regex extraction + clipboard listener; CredMgr/Wallet architectural \\
-Target Context & \texttt{Window\allowbreak ManagerService} / \texttt{ViewRootImpl} & \texttt{AccessibilityNodeInfo} window/node metadata via SDK bridge \\
-Injection & Private C++ \texttt{InputDispatcher} buffer & \texttt{ACTION\_SET\_TEXT} with bridge-level \texttt{TYPE\_VIEW\_TEXT\_CHANGED} suppression \\
-Redaction & Compositor frame + system node masking & \texttt{TYPE\_\allowbreak ACCESSIBILITY\_\allowbreak OVERLAY} masks pixels; \texttt{FLAG\_SECURE} reveal UI; bridge filters agent tree \\
-Memory / Key & Native C++ \texttt{mlock()}/\allowbreak\texttt{explicit\_bzero} + KeyMint TEE & Isolated Java \texttt{Vault} process + in-memory JCA \texttt{HmacSHA256} session key \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
 \paragraph{Complexity.} Mint and lookup are expected $O(1)$; policy evaluation is $O(k)$ for $k$ components; MAC cost scales with metadata length, not $|s|$; redaction is $O(r+n)$ for $r$ obligations and $n$ nodes. Memory per live handle is $|s|+O(|H|+\lambda)$, bounded by per-task quotas and short TTLs.

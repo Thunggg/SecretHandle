@@ -141,22 +141,131 @@ BENIGN_MESSAGES = [
 ]
 
 
-def main() -> None:
-    assert len(OTP_MESSAGES) == 50
-    assert len(BENIGN_MESSAGES) == 50
+HOLDOUT_OTP_MESSAGES = [
+    # Unseen English 6-8 digit / 3-3 OTPs (25)
+    "Chase Bank: Your one-time passcode is 748291. Do not share it.",
+    "Revolut security code: 394820. Expires in 5 minutes.",
+    "Venmo: 618-294 is your verification code to confirm login.",
+    "Wise two-factor authentication code is 9041827.",
+    "Dropbox reset code: 582019. Valid for 10 min.",
+    "LinkedIn: Please enter 731904 to confirm your new device.",
+    "Spotify login OTP: 419283. Keep this secret.",
+    "Uber: Your trip safety verification code is 620194.",
+    "Airbnb security code: 8472910. Never send to hosts.",
+    "Steam Guard: Use 59301842 to authorize desktop sign-in.",
+    "Roblox 2FA verification code: 281940.",
+    "Twitch login code: 694820. Expires shortly.",
+    "Signal confirmation code: 382-910. Do not share.",
+    "Slack auth code: 749102 to join workspace.",
+    "Notion one-time passcode: 502918.",
+    "Figma verification code: 8392014.",
+    "Vercel security code: 610293.",
+    "CloudBank: Enter your 6-digit OTP 482019 on the portal.",
+    "Stripe Connect verification code: 912847.",
+    "HSBC Mobile: Your activation code is 304918.",
+    "Citibank: Use passcode 658291 for wire approval.",
+    "Zoom login verification code: 739104.",
+    "Atlassian two-factor code: 492018.",
+    "Adobe verification code: 817293.",
+    "Protected canary handle issued: SH-7M4Q9Z.",
+    # Unseen Vietnamese 6-8 digit / Unicode diacritic OTPs (25)
+    "Agribank: Mã xác thực OTP giao dịch là 849302. Không cung cấp cho người khác.",
+    "VIB: Nhập mã OTP 592014 để xác nhận chuyển khoản.",
+    "OCB OMNI: Mã kích hoạt Smart OTP của Quý khách là 710294.",
+    "SHB Mobile: Sử dụng mã 639104 để xác thực đăng nhập.",
+    "HDBank: Mã bảo mật giao dịch là 8291045, hiệu lực 2 phút.",
+    "Eximbank: Mã OTP là 401928 cho thanh toán trực tuyến.",
+    "MSB: Quý khách nhập mã xác nhận 739201 để hoàn tất.",
+    "SeABank: 582910 là mã OTP đăng ký thẻ tín dụng.",
+    "Nam A Bank: Mã xác thực của bạn là 910283.",
+    "VietinBank iPay: Mã OTP 394019 có giá trị 180 giây.",
+    "Zalo: Mã đăng nhập thiết bị mới là 648201.",
+    "ShopeePay: Nhập mã xác thực 729104 để liên kết ví.",
+    "VNPT Money: Mã OTP đổi mật khẩu là 518293.",
+    "MobiFone: Mã kích hoạt gói cước của bạn là 302918.",
+    "Viettel++: Nhập mã OTP 847102 để đổi điểm thưởng.",
+    "VNeID: Mã xác thực tài khoản định danh là 619204.",
+    "Bao hiem xa hoi: Ma OTP tra cuu VssID la 482910.",
+    "Cổng DVCQG: Mã xác nhận hồ sơ trực tuyến là 731094.",
+    "TikiNOW: Sử dụng mã xác thực 902184 khi nhận hàng.",
+    "Sendo: Mã OTP đăng nhập tài khoản là 591028.",
+    "GrabFood: Nhập mã 628391 để xác minh số điện thoại.",
+    "BeGroup: Mã bảo mật tài khoản của bạn là 839102.",
+    "Gojek: Mã OTP của bạn là 471920, không chia sẻ.",
+    "MSB Smart OTP: Nhap ma 3920148 de ky giao dich.",
+    "FPT Telecom: Ma xac nhan doi thiet bi la 610294.",
+]
+
+HOLDOUT_BENIGN_MESSAGES = [
+    # Unseen realistic tricky benign messages (50): tracking numbers, vouchers, support tickets, PINs, dates, prices
+    "GHTK: Don hang ma van don 84920194 dang tren duong giao den ban.",
+    "GHN Express: Tracking ID 59201483 da den buu cuc Ninh Kieu.",
+    "Viettel Post: Buu gui so 7102948 da giao thanh cong luc 14h05.",
+    "Voucher giam gia 100,000 VND ap dung cho don tu 500,000 VND.",
+    "So hoa don dien tu #20261203 da duoc phat hanh.",
+    "Ma giao dich tham chieu (Ref ID): 73920184.",
+    "Can Tho University: Student ID B2105921 course registration open.",
+    "Conference paper submission ID #104928 received by HotCRP.",
+    "Zoom meeting ID 849 201 7319 starts in 15 minutes.",
+    "Your library room reservation code is B-304 for Friday.",
+    "Parking ticket #592014 validated at Gate 2.",
+    "Lich hen kham benh: so thu tu 102938 tai Phong 12.",
+    "Thong bao tien dien thang 11/2026: 645000 dong.",
+    "Tien nuoc sinh hoat ky nay la 185000 VND.",
+    "Hoc phi hoc ky 1 nam hoc 2026-2027: 12500000 dong.",
+    "Salary slip reference 3948102 processed cleanly.",
+    "So tai khoan thu huong: 1029384756 tai Vietcombank.",
+    "Tai khoan ngan hang 68686868 da nhan +500,000 VND.",
+    "Chi nhanh buu dien 900000 thong bao gio lam viec moi.",
+    "Postal zip code 700000 applies to District 1, HCMC.",
+    "Ma nhan vien noi bo: 401928 da duoc cap nhat.",
+    "So hop dong lao dong 20260915 het hieu luc nam sau.",
+    "Order confirmation #829104: 2x USB-C cable delivered.",
+    "Support case 918273 has been marked resolved by engineering.",
+    "Booking PNR 482910 confirmed for Hanoi to Can Tho.",
+    "Flight VN1204 boarding at 18:45, seat 14A.",
+    "Bus ticket reference 731942 for Can Tho - Sai Gon route.",
+    "Hotel confirmation #619283 check-in after 14:00.",
+    "Serial number SN-849201 registered under standard warranty.",
+    "Device build BP2A.250605.031 updated cleanly.",
+    "Reminder: Call Dr. Minh at 0912345678 tomorrow morning.",
+    "Ban be moi: So dien thoai 0988776655 da tham gia Zalo.",
+    "Discount coupon SUMMER26 gives 15% off today only.",
+    "Promotion code MEGA50 valid until 2026-12-31.",  # deliberately tests false positive around "Promotion code"!
+    "Dress code: Smart casual for the IEEE banquet dinner.",
+    "Postal code: 100000 for Hanoi central district.",
+    "Area code 0292 belongs to Can Tho city.",
+    "Course code CT466 enrollment closes tonight at 23:59.",
+    "Error code 502914 reported in background sync log.",
+    "Build version 20261203 compiled with zero warnings.",
+    "Thoi tiet Can Tho hom nay 31 do C, nang nhe.",
+    "Nhac nho dong hoc phi truoc ngay 15/12/2026.",
+    "Chuc mung ban nhan duoc huy hieu thanh vien bac.",
+    "Chuong trinh khuyen mai cuoi nam giam toi 40%.",
+    "Moi ban tham gia khao sat chat luong dich vu.",
+    "He thong bao tri dinh ky tu 01:00 den 03:00 sang mai.",
+    "Tai lieu hop nhom da duoc chia se tren Google Drive.",
+    "Xac nhan lich hop do an luc 09:00 thu Hai tuan sau.",
+    "Giao hang tiet kiem: Shipper se lien he truoc 15 phut.",
+    "Cam on Quy khach da tin dung ung dung ngan hang so.",
+]
+
+
+def evaluate_set(name: str, otp_msgs: list[str], benign_msgs: list[str], out_path: pathlib.Path) -> None:
+    assert len(otp_msgs) == len(benign_msgs) == 50
 
     tp = fp = fn = tn = 0
     fp_examples = []
     fn_examples = []
 
-    for msg in OTP_MESSAGES:
+    for msg in otp_msgs:
         if extract_otp(msg):
             tp += 1
         else:
             fn += 1
             fn_examples.append(msg)
 
-    for msg in BENIGN_MESSAGES:
+    for msg in benign_msgs:
         if extract_otp(msg):
             fp += 1
             fp_examples.append(msg)
@@ -165,9 +274,10 @@ def main() -> None:
 
     precision = tp / (tp + fp) if (tp + fp) else 0.0
     recall = tp / (tp + fn) if (tp + fn) else 0.0
-    fpr = fp / len(BENIGN_MESSAGES)
+    fpr = fp / len(benign_msgs)
 
     out = {
+        "corpus": name,
         "total_messages": 100,
         "positive_otp_count": 50,
         "benign_count": 50,
@@ -184,12 +294,27 @@ def main() -> None:
         "fn_examples": fn_examples,
         "fp_examples": fp_examples,
     }
-    pathlib.Path("output/sms_regex_100msg_eval.json").write_text(
+    out_path.write_text(
         json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8"
     )
-    print(json.dumps({k: v for k, v in out.items() if k not in ("fn_examples", "fp_examples")}, indent=2))
+    print(f"=== {name} ===", json.dumps({k: v for k, v in out.items() if k not in ("fn_examples", "fp_examples")}, indent=2))
     print("FN:", fn_examples)
-    print("FP count:", len(fp_examples))
+    print("FP:", fp_examples)
+
+
+def main() -> None:
+    evaluate_set(
+        "dev_100msg",
+        OTP_MESSAGES,
+        BENIGN_MESSAGES,
+        pathlib.Path("output/sms_regex_100msg_eval.json"),
+    )
+    evaluate_set(
+        "unseen_holdout_100msg",
+        HOLDOUT_OTP_MESSAGES,
+        HOLDOUT_BENIGN_MESSAGES,
+        pathlib.Path("output/sms_regex_holdout_100msg_eval.json"),
+    )
 
 
 if __name__ == "__main__":

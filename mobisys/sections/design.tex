@@ -3,6 +3,30 @@
 
 A \emph{secret handle} is an unforgeable capability object minted by the OS at the authoritative source. While prior user-space text anonymizers seek to make sensitive strings ``available but invisible'' through local text placeholders \cite{zhao2026anonymization}, \SH{} introduces an OS-enforced capability architecture where a handle carries (i) a secret \emph{type}, (ii) a \emph{destination binding}---an allowed package and, for web, a document origin, plus an allowed field class---derived from the task and, where available, from the source's own binding (e.g., the app hash used by the SMS Retriever \cite{androidSmsRetriever}), and (iii) a \emph{lifecycle}: single-use with a TTL for OTPs, task-scoped for identifiers, and confirm-per-use for payment. The agent observes only the handle and reasons about it (``the code arrived; enter it into the login field''); it never observes the value.
 
+\subsection{Dual-Tier Scope: Upstream AOSP vs.\ Stock Android~14 Broker}
+\label{sec:aosp_vs_stock}
+
+Table~\ref{tab:aosp_vs_stock} distinguishes up front between our upstream AOSP \texttt{system\_server} design and our evaluated zero-root stock Android~14 prototype (\texttt{b3secrethandle.apk}, App.~\ref{sec:artifact}). Because API~34 predates Android~15's system OTP classifier~\cite{android15privacy} and lacks in-tree \texttt{InputDispatcher} hooks, \texttt{b3secrethandle.apk} instantiates notification OTP extraction, sensitive clipboard mediation, overlay redaction, and \texttt{AndroidKeyStore}-sealed vault resolution as an isolated broker APK paired with an unprivileged agent UID, whereas CredMgr/Wallet hooks and compositor-level redaction belong to the upstream AOSP tier.
+
+\begin{table}[t]
+\centering
+\caption{Upstream AOSP architecture vs.\ evaluated stock Android~14 prototype (\texttt{b3secrethandle.apk}).}
+\label{tab:aosp_vs_stock}
+\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Mechanism & Upstream AOSP Design & Stock Android~14 Prototype \\
+\midrule
+Source Mint & System OTP classifier, CredMgr, Wallet in \texttt{system\_server} & \texttt{Notification\allowbreak ListenerService} regex extraction + clipboard listener; CredMgr/Wallet architectural \\
+Target Context & \texttt{Window\allowbreak ManagerService} / \texttt{ViewRootImpl} & \texttt{AccessibilityNodeInfo} window/node metadata via SDK bridge \\
+Injection & Private C++ \texttt{InputDispatcher} buffer & \texttt{ACTION\_SET\_TEXT} with bridge-level \texttt{TYPE\_VIEW\_TEXT\_CHANGED} suppression \\
+Redaction & Compositor frame + system node masking & Event-gated \texttt{TYPE\_\allowbreak ACCESSIBILITY\_\allowbreak OVERLAY}; \texttt{FLAG\_SECURE} reveal UI; bridge filters agent tree \\
+Memory / Key & Native C++ \texttt{mlock()}/\allowbreak\texttt{explicit\_bzero} + KeyMint TEE & Isolated \texttt{Vault} sealed under hardware-backed \texttt{AndroidKeyStore} AES-256-GCM \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \paragraph{Architecture.} In our upstream AOSP design, four components sit inside \texttt{system\_server}; in our evaluated stock Android~14 prototype, \texttt{b3secrethandle.apk} instantiates notification OTP (regex) and clipboard brokering, overlay redaction, and vault resolution (\S\ref{sec:aosp_vs_stock}, Table~\ref{tab:aosp_vs_stock}):
 \begin{itemize}[leftmargin=*]
   \item \textbf{Handle mint} (new system service): hooks the OTP pipeline, Credential Manager, clipboard, and wallet to mint typed, bound, unforgeable handles; keys live in hardware-backed storage.
@@ -23,7 +47,7 @@ A \emph{secret handle} is an unforgeable capability object minted by the OS at t
 
 \paragraph{Concurrency and time-of-check/time-of-use.} Three races are bounded: (1)~concurrent resolve calls serialize via atomic reservation (Prop.~\ref{prop:singleuse}); (2)~resolver re-validates target context immediately before commit under a one-shot binding; and (3)~pre-delivery obligation registration ensures captures never observe unmasked text. Changed target generations abort fail-closed.
 
-\paragraph{Failure handling.} Failures are explicit and value-oblivious (Table~\ref{tab:failures}): external responses disclose only handle availability, never secret values or internal failure reasons.
+\paragraph{Failure handling.} Failures are explicit and value-oblivious (Table~\ref{tab:failures}): external responses disclose only handle availability, never secret values or fine-grained lifecycle state (expired vs.\ revoked vs.\ consumed).
 
 \begin{table}[t]
 \centering

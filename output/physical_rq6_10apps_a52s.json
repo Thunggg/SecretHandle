@@ -47,19 +47,19 @@
   "b0": {
     "Settings": {
       "package": "com.android.settings",
-      "total_frames": 519,
-      "janky_frames": 6,
-      "jank_rate_pct": 1.16,
+      "total_frames": 520,
+      "janky_frames": 1,
+      "jank_rate_pct": 0.19,
       "p50_ms": 5,
       "p90_ms": 6,
       "p95_ms": 7,
-      "p99_ms": 9
+      "p99_ms": 7
     },
     "Clock": {
       "package": "com.sec.android.app.clockpackage",
-      "total_frames": 424,
-      "janky_frames": 5,
-      "jank_rate_pct": 1.18,
+      "total_frames": 423,
+      "janky_frames": 4,
+      "jank_rate_pct": 0.95,
       "p50_ms": 7,
       "p90_ms": 8,
       "p95_ms": 8,
@@ -67,9 +67,111 @@
     },
     "Notes": {
       "package": "com.samsung.android.app.notes",
-      "total_frames": 349,
-      "janky_frames": 6,
-      "jank_rate_pct": 1.72,
+      "total_frames": 344,
+      "janky_frames": 7,
+      "jank_rate_pct": 2.03,
+      "p50_ms": 6,
+      "p90_ms": 8,
+      "p95_ms": 8,
+      "p99_ms": 8
+    },
+    "Calendar": {
+      "package": "com.samsung.android.calendar",
+      "total_frames": 527,
+      "janky_frames": 9,
+      "jank_rate_pct": 1.71,
+      "p50_ms": 5,
+      "p90_ms": 6,
+      "p95_ms": 7,
+      "p99_ms": 40
+    },
+    "Gallery": {
+      "package": "com.sec.android.gallery3d",
+      "total_frames": 305,
+      "janky_frames": 3,
+      "jank_rate_pct": 0.98,
+      "p50_ms": 5,
+      "p90_ms": 9,
+      "p95_ms": 9,
+      "p99_ms": 9
+    },
+    "Calculator": {
+      "package": "com.sec.android.app.popupcalculator",
+      "total_frames": 305,
+      "janky_frames": 2,
+      "jank_rate_pct": 0.66,
+      "p50_ms": 5,
+      "p90_ms": 6,
+      "p95_ms": 7,
+      "p99_ms": 7
+    },
+    "Camera": {
+      "package": "com.sec.android.app.camera",
+      "total_frames": 120,
+      "janky_frames": 0,
+      "jank_rate_pct": 0.0,
+      "p50_ms": 5,
+      "p90_ms": 6,
+      "p95_ms": 6,
+      "p99_ms": 8
+    },
+    "Messages": {
+      "package": "com.google.android.apps.messaging",
+      "total_frames": 427,
+      "janky_frames": 4,
+      "jank_rate_pct": 0.94,
+      "p50_ms": 5,
+      "p90_ms": 6,
+      "p95_ms": 6,
+      "p99_ms": 7
+    },
+    "Contacts": {
+      "package": "com.samsung.android.app.contacts",
+      "total_frames": 524,
+      "janky_frames": 1,
+      "jank_rate_pct": 0.19,
+      "p50_ms": 7,
+      "p90_ms": 8,
+      "p95_ms": 9,
+      "p99_ms": 9
+    },
+    "Chrome": {
+      "package": "com.android.chrome",
+      "total_frames": 515,
+      "janky_frames": 15,
+      "jank_rate_pct": 2.91,
+      "p50_ms": 6,
+      "p90_ms": 8,
+      "p95_ms": 10,
+      "p99_ms": 15
+    }
+  },
+  "b3": {
+    "Settings": {
+      "package": "com.android.settings",
+      "total_frames": 518,
+      "janky_frames": 2,
+      "jank_rate_pct": 0.39,
+      "p50_ms": 5,
+      "p90_ms": 6,
+      "p95_ms": 6,
+      "p99_ms": 7
+    },
+    "Clock": {
+      "package": "com.sec.android.app.clockpackage",
+      "total_frames": 421,
+      "janky_frames": 5,
+      "jank_rate_pct": 1.19,
+      "p50_ms": 7,
+      "p90_ms": 8,
+      "p95_ms": 8,
+      "p99_ms": 9
+    },
+    "Notes": {
+      "package": "com.samsung.android.app.notes",
+      "total_frames": 344,
+      "janky_frames": 8,
+      "jank_rate_pct": 2.33,
       "p50_ms": 6,
       "p90_ms": 8,
       "p95_ms": 8,
@@ -77,29 +179,29 @@
     },
     "Calendar": {
       "package": "com.samsung.android.calendar",
-      "total_frames": 531,
+      "total_frames": 525,
       "janky_frames": 12,
-      "jank_rate_pct": 2.26,
+      "jank_rate_pct": 2.29,
       "p50_ms": 5,
       "p90_ms": 6,
       "p95_ms": 7,
-      "p99_ms": 36
+      "p99_ms": 38
     },
     "Gallery": {
       "package": "com.sec.android.gallery3d",
-      "total_frames": 304,
-      "janky_frames": 3,
-      "jank_rate_pct": 0.99,
+      "total_frames": 306,
+      "janky_frames": 2,
+      "jank_rate_pct": 0.65,
       "p50_ms": 5,
       "p90_ms": 6,
-      "p95_ms": 6,
-      "p99_ms": 8
+      "p95_ms": 7,
+      "p99_ms": 7
     },
     "Calculator": {
       "package": "com.sec.android.app.popupcalculator",
       "total_frames": 305,
-      "janky_frames": 2,
-      "jank_rate_pct": 0.66,
+      "janky_frames": 1,
+      "jank_rate_pct": 0.33,
       "p50_ms": 5,
       "p90_ms": 6,
       "p95_ms": 6,
@@ -111,146 +213,45 @@
       "janky_frames": 0,
       "jank_rate_pct": 0.0,
       "p50_ms": 5,
-      "p90_ms": 7,
-      "p95_ms": 8,
-      "p99_ms": 10
-    },
-    "Messages": {
-      "package": "com.google.android.apps.messaging",
-      "total_frames": 426,
-      "janky_frames": 4,
-      "jank_rate_pct": 0.94,
-      "p50_ms": 6,
-      "p90_ms": 9,
-      "p95_ms": 9,
-      "p99_ms": 10
-    },
-    "Contacts": {
-      "package": "com.samsung.android.app.contacts",
-      "total_frames": 537,
-      "janky_frames": 1,
-      "jank_rate_pct": 0.19,
-      "p50_ms": 6,
-      "p90_ms": 7,
-      "p95_ms": 7,
-      "p99_ms": 8
-    },
-    "Chrome": {
-      "package": "com.android.chrome",
-      "total_frames": 522,
-      "janky_frames": 12,
-      "jank_rate_pct": 2.3,
-      "p50_ms": 5,
-      "p90_ms": 8,
-      "p95_ms": 10,
-      "p99_ms": 13
-    }
-  },
-  "b3": {
-    "Settings": {
-      "package": "com.android.settings",
-      "total_frames": 523,
-      "janky_frames": 4,
-      "jank_rate_pct": 0.76,
-      "p50_ms": 5,
-      "p90_ms": 6,
-      "p95_ms": 7,
-      "p99_ms": 9
-    },
-    "Clock": {
-      "package": "com.sec.android.app.clockpackage",
-      "total_frames": 426,
-      "janky_frames": 5,
-      "jank_rate_pct": 1.17,
-      "p50_ms": 7,
-      "p90_ms": 8,
-      "p95_ms": 10,
-      "p99_ms": 10
-    },
-    "Notes": {
-      "package": "com.samsung.android.app.notes",
-      "total_frames": 351,
-      "janky_frames": 6,
-      "jank_rate_pct": 1.71,
-      "p50_ms": 6,
-      "p90_ms": 8,
-      "p95_ms": 8,
-      "p99_ms": 9
-    },
-    "Calendar": {
-      "package": "com.samsung.android.calendar",
-      "total_frames": 537,
-      "janky_frames": 9,
-      "jank_rate_pct": 1.68,
-      "p50_ms": 5,
-      "p90_ms": 6,
+      "p90_ms": 5,
       "p95_ms": 6,
-      "p99_ms": 34
-    },
-    "Gallery": {
-      "package": "com.sec.android.gallery3d",
-      "total_frames": 307,
-      "janky_frames": 3,
-      "jank_rate_pct": 0.98,
-      "p50_ms": 6,
-      "p90_ms": 9,
-      "p95_ms": 9,
-      "p99_ms": 10
-    },
-    "Calculator": {
-      "package": "com.sec.android.app.popupcalculator",
-      "total_frames": 305,
-      "janky_frames": 2,
-      "jank_rate_pct": 0.66,
-      "p50_ms": 5,
-      "p90_ms": 6,
-      "p95_ms": 6,
-      "p99_ms": 7
-    },
-    "Camera": {
-      "package": "com.sec.android.app.camera",
-      "total_frames": 147,
-      "janky_frames": 0,
-      "jank_rate_pct": 0.0,
-      "p50_ms": 5,
-      "p90_ms": 7,
-      "p95_ms": 8,
-      "p99_ms": 10
+      "p99_ms": 6
     },
     "Messages": {
       "package": "com.google.android.apps.messaging",
       "total_frames": 427,
-      "janky_frames": 3,
-      "jank_rate_pct": 0.7,
-      "p50_ms": 5,
+      "janky_frames": 6,
+      "jank_rate_pct": 1.41,
+      "p50_ms": 6,
       "p90_ms": 9,
       "p95_ms": 9,
       "p99_ms": 9
     },
     "Contacts": {
       "package": "com.samsung.android.app.contacts",
-      "total_frames": 536,
-      "janky_frames": 2,
-      "jank_rate_pct": 0.37,
-      "p50_ms": 6,
-      "p90_ms": 7,
-      "p95_ms": 7,
-      "p99_ms": 8
+      "total_frames": 525,
+      "janky_frames": 5,
+      "jank_rate_pct": 0.95,
+      "p50_ms": 7,
+      "p90_ms": 9,
+      "p95_ms": 9,
+      "p99_ms": 10
     },
     "Chrome": {
       "package": "com.android.chrome",
-      "total_frames": 527,
-      "janky_frames": 11,
-      "jank_rate_pct": 2.09,
-      "p50_ms": 5,
-      "p90_ms": 8,
+      "total_frames": 518,
+      "janky_frames": 12,
+      "jank_rate_pct": 2.32,
+      "p50_ms": 6,
+      "p90_ms": 9,
       "p95_ms": 10,
-      "p99_ms": 13
+      "p99_ms": 14
     }
   },
-  "pid": "16390",
-  "top_per_pid": "Tasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie\n  Mem:  7541152K total,  6834188K used,   706964K free,     3176K buffers\n Swap:  4194300K total,  1044432K used,  3149868K free,  1717992K cached\n800%cpu 168%user   7%nice 125%sys 482%idle   4%iow  11%irq   4%sirq   0%host\n  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS\n16390 u0_a324      20   0  14G  51M  24M S 17.8   0.6   0:35.00 com.secrethandle.b3\n\n\n\nTasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie\n  Mem:  7541152K total,  6835468K used,   705684K free,     3176K buffers\n Swap:  4194300K total,  1044432K used,  3149868K free,  1719748K cached\n800%cpu  98%user   1%nice  66%sys 622%idle   1%iow   9%irq   3%sirq   0%host\n  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS\n16390 u0_a324      20   0  14G  51M  24M S  5.0   0.6   0:35.05 com.secrethandle.b3\n\n\n\nTasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie\n  Mem:  7541152K total,  6837552K used,   703600K free,     3176K buffers\n Swap:  4194300K total,  1044432K used,  3149868K free,  1719940K cached\n800%cpu  88%user   0%nice  58%sys 644%idle   0%iow   8%irq   2%sirq   0%host\n  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS\n16390 u0_a324      20   0  14G  51M  24M S  2.0   0.6   0:35.10 com.secrethandle.b3\n\n\n\nTasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie\n  Mem:  7541152K total,  6832912K used,   708240K free,     3176K buffers\n Swap:  4194300K total,  1044432K used,  3149868K free,  1719988K cached\n800%cpu 100%user   2%nice  64%sys 624%idle   0%iow   8%irq   2%sirq   0%host\n  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS\n16390 u0_a324      20   0  14G  52M  24M S  9.0   0.7   0:35.12 com.secrethandle.b3\n\n\n\nTasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie\n  Mem:  7541152K total,  6833416K used,   707736K free,     3176K buffers\n Swap:  4194300K total,  1044432K used,  3149868K free,  1719996K cached\n800%cpu  80%user   1%nice  49%sys 661%idle   0%iow   7%irq   2%sirq   0%host\n  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS\n16390 u0_a324      20   0  14G  46M  24M S  3.0   0.6   0:35.21 com.secrethandle.b3\n\n\n\nTasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie\n  Mem:  7541152K total,  6832868K used,   708284K free,     3176K buffers\n Swap:  4194300K total,  1044432K used,  3149868K free,  1720296K cached\n800%cpu  21%user   1%nice  26%sys 745%idle   0%iow   6%irq   1%sirq   0%host\n  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS\n16390 u0_a324      20   0  14G  46M  24M S  1.0   0.6   0:35.24 com.secrethandle.b3\n\n\n\nTasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie\n  Mem:  7541152K total,  6832804K used,   708348K free,     3176K buffers\n Swap:  4194300K total,  1044432K used,  3149868K free,  1720396K cached\n800%cpu  13%user   0%nice  16%sys 768%idle   0%iow   2%irq   1%sirq   0%host\n  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS\n16390 u0_a324      20   0  14G  47M  24M S  6.0   0.6   0:35.25 com.secrethandle.b3\n\n\n\nTasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie\n  Mem:  7541152K total,  6832632K used,   708520K free,     3176K buffers\n Swap:  4194300K total,  1044432K used,  3149868K free,  1720396K cached\n800%cpu  10%user   0%nice  11%sys 775%idle   0%iow   3%irq   1%sirq   0%host\n  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS\n16390 u0_a324      20   0  14G  47M  24M S  3.0   0.6   0:35.31 com.secrethandle.b3\n",
+  "pid": "17057",
+  "top_per_pid": "Tasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie\n  Mem:  7541152K total,  7009060K used,   532092K free,     6472K buffers\n Swap:  4194300K total,  1627248K used,  2567052K free,  2369176K cached\n800%cpu 129%user   7%nice 125%sys 525%idle   0%iow  11%irq   4%sirq   0%host\n  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS\n17057 u0_a324      20   0  14G  66M  38M S  0.0   0.9   0:04.08 com.secrethandle.b3\n\n\n\nTasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie\n  Mem:  7541152K total,  7012200K used,   528952K free,     6472K buffers\n Swap:  4194300K total,  1626992K used,  2567308K free,  2369276K cached\n800%cpu  91%user   1%nice  59%sys 638%idle   0%iow   9%irq   2%sirq   0%host\n  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS\n17057 u0_a324      20   0  14G  66M  38M S  0.0   0.9   0:04.08 com.secrethandle.b3\n\n\n\nTasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie\n  Mem:  7541152K total,  7011200K used,   529952K free,     6472K buffers\n Swap:  4194300K total,  1626992K used,  2567308K free,  2369480K cached\n800%cpu  84%user   2%nice  65%sys 639%idle   0%iow   8%irq   2%sirq   0%host\n  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS\n17057 u0_a324      20   0  14G  66M  38M S  0.0   0.9   0:04.08 com.secrethandle.b3\n\n\n\nTasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie\n  Mem:  7541152K total,  7005428K used,   535724K free,     6472K buffers\n Swap:  4194300K total,  1626992K used,  2567308K free,  2369484K cached\n800%cpu  87%user   5%nice  55%sys 644%idle   0%iow   7%irq   2%sirq   0%host\n  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS\n17057 u0_a324      20   0  14G  66M  38M S  1.0   0.9   0:04.08 com.secrethandle.b3\n\n\n\nTasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie\n  Mem:  7541152K total,  7006404K used,   534748K free,     6472K buffers\n Swap:  4194300K total,  1626992K used,  2567308K free,  2369552K cached\n800%cpu  65%user   3%nice  66%sys 656%idle   0%iow   8%irq   2%sirq   0%host\n  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS\n17057 u0_a324      20   0  14G  66M  38M S  0.0   0.9   0:04.09 com.secrethandle.b3\n\n\n\nTasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie\n  Mem:  7541152K total,  7004508K used,   536644K free,     6472K buffers\n Swap:  4194300K total,  1626992K used,  2567308K free,  2369848K cached\n800%cpu   8%user   0%nice  18%sys 770%idle   0%iow   3%irq   1%sirq   0%host\n  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS\n17057 u0_a324      20   0  14G  66M  38M S  0.0   0.9   0:04.09 com.secrethandle.b3\n\n\n\nTasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie\n  Mem:  7541152K total,  7004796K used,   536356K free,     6472K buffers\n Swap:  4194300K total,  1626992K used,  2567308K free,  2369884K cached\n800%cpu  15%user   1%nice  24%sys 755%idle   0%iow   4%irq   1%sirq   0%host\n  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS\n17057 u0_a324      20   0  14G  66M  38M S  0.0   0.9   0:04.09 com.secrethandle.b3\n\n\n\nTasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie\n  Mem:  7541152K total,  7004764K used,   536388K free,     6472K buffers\n Swap:  4194300K total,  1626992K used,  2567308K free,  2369920K cached\n800%cpu   9%user   1%nice  10%sys 777%idle   0%iow   2%irq   1%sirq   0%host\n  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS\n17057 u0_a324      20   0  14G  67M  38M S  0.0   0.9   0:04.09 com.secrethandle.b3\n",
   "dumpsys_cpuinfo_b3": [
-    " +0% 16390/com.secrethandle.b3: 0% user + 0% kernel"
+    " +0% 17057/com.secrethandle.b3: 0% user + 0% kernel",
+    " +0% 17922/com.secrethandle.b0agent: 0% user + 0% kernel"
   ]
 }

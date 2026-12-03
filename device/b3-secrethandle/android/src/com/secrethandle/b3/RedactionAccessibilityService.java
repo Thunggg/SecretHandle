@@ -68,6 +68,7 @@ public class RedactionAccessibilityService extends AccessibilityService {
     private static final String ACTION_BENCH_DISPATCH = "com.secrethandle.b3.BENCH_DISPATCH";
     private static final String ACTION_BENCH_SCROLL_RESET = "com.secrethandle.b3.BENCH_SCROLL_RESET";
     private static final String ACTION_BENCH_SCROLL_DUMP = "com.secrethandle.b3.BENCH_SCROLL_DUMP";
+    private static final String ACTION_BENCH_KEYSTORE = "com.secrethandle.b3.BENCH_KEYSTORE";
 
     private final List<Double> scrollScanLagMs = new ArrayList<Double>();
     private final List<Double> scrollCommitLagMs = new ArrayList<Double>();
@@ -76,6 +77,8 @@ public class RedactionAccessibilityService extends AccessibilityService {
     private int periodicMaskUpdates = 0;
     private long activeScrollEventNs = 0L;
     private boolean inScrollEvent = false;
+    private volatile boolean benchScrollActive = false;
+    private volatile boolean pollingScheduled = false;
 
     private final BroadcastReceiver benchReceiver = new BroadcastReceiver() {
         @Override
@@ -92,19 +95,48 @@ public class RedactionAccessibilityService extends AccessibilityService {
                 scrollEventCount = 0;
                 scrollMaskUpdates = 0;
                 periodicMaskUpdates = 0;
+                benchScrollActive = true;
+                scan();
+                schedulePollingIfNeeded();
                 Log.i(TAG, "BENCH_SCROLL_RESET_OK");
             } else if (ACTION_BENCH_SCROLL_DUMP.equals(act)) {
                 dumpScrollMetrics();
+                benchScrollActive = false;
+                handler.removeCallbacks(refresh);
+                pollingScheduled = false;
+                if (!Vault.hasActiveSecrets()) {
+                    clearOverlays();
+                }
+            } else if (ACTION_BENCH_KEYSTORE.equals(act)) {
+                runKeystoreBenchmark();
             }
         }
     };
 
+    private boolean isScanNeeded() {
+        return benchScrollActive || Vault.hasActiveSecrets() || !overlays.isEmpty();
+    }
+
+    private void schedulePollingIfNeeded() {
+        if (isScanNeeded() && !pollingScheduled) {
+            pollingScheduled = true;
+            handler.postDelayed(refresh, SCAN_INTERVAL_MS);
+        }
+    }
+
     private final Runnable refresh = new Runnable() {
         @Override
         public void run() {
+            pollingScheduled = false;
+            if (!isScanNeeded()) {
+                if (!overlays.isEmpty()) {
+                    clearOverlays();
+                }
+                return;
+            }
             inScrollEvent = false;
             scan();
-            handler.postDelayed(this, SCAN_INTERVAL_MS);
+            schedulePollingIfNeeded();
         }
     };
 
@@ -116,19 +148,35 @@ public class RedactionAccessibilityService extends AccessibilityService {
         filter.addAction(ACTION_BENCH_DISPATCH);
         filter.addAction(ACTION_BENCH_SCROLL_RESET);
         filter.addAction(ACTION_BENCH_SCROLL_DUMP);
+        filter.addAction(ACTION_BENCH_KEYSTORE);
         if (Build.VERSION.SDK_INT >= 33) {
             registerReceiver(benchReceiver, filter, Context.RECEIVER_EXPORTED);
         } else {
             registerReceiver(benchReceiver, filter);
         }
+        Vault.setActivationListener(new Vault.ActivationListener() {
+            @Override
+            public void onSecretActivated() {
+                handler.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        scan();
+                        schedulePollingIfNeeded();
+                    }
+                });
+            }
+        });
         SecretBrokerService.audit("a11y_connected", "-", "-");
-        handler.post(refresh);
-        Log.i(TAG, "connected");
+        schedulePollingIfNeeded();
+        Log.i(TAG, "connected (event-gated dormant=" + !isScanNeeded() + ")");
     }
 
     @Override
     public void onAccessibilityEvent(AccessibilityEvent event) {
         if (event == null || wm == null) {
+            return;
+        }
+        if (!isScanNeeded()) {
             return;
         }
         if (getPackageName().equals(String.valueOf(event.getPackageName()))) {
@@ -143,6 +191,7 @@ public class RedactionAccessibilityService extends AccessibilityService {
         }
         scan();
         inScrollEvent = false;
+        schedulePollingIfNeeded();
     }
 
     private void scan() {
@@ -213,6 +262,7 @@ public class RedactionAccessibilityService extends AccessibilityService {
                 periodicMaskUpdates++;
             }
             SecretBrokerService.audit("mask", "-", "added=" + added + " active=" + overlays.size());
+            Log.i(TAG, "mask added=" + added + " active=" + overlays.size());
         }
     }
 
@@ -298,11 +348,13 @@ public class RedactionAccessibilityService extends AccessibilityService {
 
     @Override
     public void onDestroy() {
+        Vault.setActivationListener(null);
         try {
             unregisterReceiver(benchReceiver);
         } catch (Throwable ignored) {
         }
         handler.removeCallbacks(refresh);
+        pollingScheduled = false;
         clearOverlays();
         super.onDestroy();
     }
@@ -477,6 +529,43 @@ public class RedactionAccessibilityService extends AccessibilityService {
                 statsJson(scrollScanLagMs), statsJson(scrollCommitLagMs));
         Log.i(TAG, "BENCH_SCROLL_JSON:" + json);
         writePrivateJson("scroll_tracking_lag.json", json);
+    }
+
+    private void runKeystoreBenchmark() {
+        Vault.clear();
+        boolean ready = Vault.ensureVaultKeyReady();
+        boolean hw = Vault.isHardwareKeystoreBacked();
+        String mode = Vault.keystoreMode();
+        int n = 50;
+        List<Double> mintUs = new ArrayList<Double>();
+        List<Double> revealUs = new ArrayList<Double>();
+        for (int w = 0; w < 3; w++) {
+            String h = Vault.mint("84920" + w, "com.sms", "com.bank");
+            Vault.reveal(h, "com.bank");
+        }
+        int ok = 0;
+        for (int i = 0; i < n; i++) {
+            String sec = String.format(Locale.US, "%06d", 710000 + i);
+            long t0 = System.nanoTime();
+            String h = Vault.mint(sec, "com.sms", "com.bank");
+            long t1 = System.nanoTime();
+            String out = Vault.reveal(h, "com.bank");
+            long t2 = System.nanoTime();
+            if (sec.equals(out)) {
+                ok++;
+            }
+            mintUs.add((t1 - t0) / 1000.0);
+            revealUs.add((t2 - t1) / 1000.0);
+        }
+        Vault.clear();
+        String json = String.format(Locale.US,
+                "{\"device\":\"%s\",\"sdk\":%d,\"keystore_ready\":%b,\"hardware_backed\":%b,"
+                + "\"mode\":\"%s\",\"trials\":%d,\"verified\":%d,"
+                + "\"mint_us\":%s,\"reveal_us\":%s}",
+                Build.MODEL, Build.VERSION.SDK_INT, ready, hw, mode, n, ok,
+                statsJson(mintUs), statsJson(revealUs));
+        Log.i(TAG, "BENCH_KEYSTORE_JSON:" + json);
+        writePrivateJson("keystore_benchmark.json", json);
     }
 
     private void writePrivateJson(String name, String json) {

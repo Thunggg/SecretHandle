@@ -2,7 +2,7 @@
 %%% Do NOT edit. File created by BibTeX with style
 %%% ACM-Reference-Format-Journals [18-Jan-2012].
 
-\begin{thebibliography}{57}
+\begin{thebibliography}{59}
 
 %%% ====================================================================
 %%% NOTE TO THE USER: you can override these defaults by providing
@@ -401,6 +401,19 @@
   Detection for Android Apps}. In \bibinfo{booktitle}{\emph{24th USENIX
   Security Symposium (USENIX Security 15)}}. \bibinfo{pages}{977--992}.
 \newblock
+
+
+\bibitem[Jang et~al\mbox{.}(2026)]%
+        {jang2026mate}
+\bibfield{author}{\bibinfo{person}{Minsuk Jang}, \bibinfo{person}{Hee-Seon
+  Kim}, \bibinfo{person}{Hui-Cheol Yu}, {and} \bibinfo{person}{Changick Kim}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{{MATE}: Mobile Agent Trustworthy Execution for Safe
+  and Efficient Mobile Control}. In \bibinfo{booktitle}{\emph{Findings of the
+  Association for Computational Linguistics: EMNLP}}.
+\newblock
+\newblock
+\shownote{arXiv:2611.25526}.
 
 
 \bibitem[Jang et~al\mbox{.}(2014)]%
@@ -815,6 +828,21 @@
   Factors in Computing Systems}}. \bibinfo{pages}{1--17}.
 \newblock
 \href{https://doi.org/10.1145/3706598.3713600}{doi:\nolinkurl{10.1145/3706598.3713600}}
+
+
+\bibitem[Zhang et~al\mbox{.}(2026)]%
+        {zhang2026dualtap}
+\bibfield{author}{\bibinfo{person}{Fuyao Zhang}, \bibinfo{person}{Jiaming
+  Zhang}, \bibinfo{person}{Che Wang}, \bibinfo{person}{Xiongtao Sun},
+  \bibinfo{person}{Yurong Hao}, \bibinfo{person}{Guowei Guan},
+  \bibinfo{person}{Wenjie Li}, \bibinfo{person}{Longtao Huang}, {and}
+  \bibinfo{person}{Wei Yang~Bryan Lim}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{{DualTAP}: A Dual-Task Adversarial Protector for
+  Mobile {MLLM} Agents}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  European Conference on Computer Vision (ECCV)}}.
+\newblock
+\newblock
+\shownote{arXiv:2511.13248}.
 
 
 \bibitem[Zhao et~al\mbox{.}(2026)]%

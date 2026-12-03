@@ -1,7 +1,7 @@
 \section{Formalizing Handles and Their Guarantees}
 \label{sec:model}
 
-This section formalizes handle lifecycles and four security properties. Conditional Guarantees~1--4 hold strictly under the upstream AOSP \texttt{system\_server} model; in our stock Android~14 APK (\texttt{b3secrethandle.apk}), Assumptions~\ref{ass:source}, \ref{ass:identity}, and~\ref{ass:redaction} are approximated at the broker/SDK-bridge IPC boundary---where \texttt{b3secrethandle.apk} uses contextual regex minting, anchors $D_T$ from the active task's foreground package rather than a launcher chip, and incurs accessibility scroll-commit lag (\S\ref{sec:algorithm}, \S\ref{sec:limitations}).
+This section formalizes handle lifecycles and four security properties for the upstream AOSP \texttt{system\_server} architecture (Theorems~\ref{thm:confinement}--\ref{thm:nd} hold strictly when Assumptions~\ref{ass:tcb}--\ref{ass:oblivious} are enforced inside the OS). In our deployable zero-root stock Android~14 broker (\texttt{b3secrethandle.apk}), notification regex extraction, foreground-package $D_T$ derivation, and accessibility overlay redaction approximate Assumptions~\ref{ass:source}, \ref{ass:identity}, and~\ref{ass:redaction} across the isolated broker/SDK-bridge IPC boundary (\S\ref{sec:aosp_vs_stock}, \S\ref{sec:limitations}).
 
 \paragraph{Records and handles.} The store maps each identifier $n$ to $\Omega[n]=(s,H,a,z,r,u,k)$ with
 \begin{equation}

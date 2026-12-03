@@ -66,6 +66,22 @@ public class SecretBrokerService extends NotificationListenerService {
     }
 
     @Override
+    public void onListenerConnected() {
+        super.onListenerConnected();
+        try {
+            StatusBarNotification[] active = getActiveNotifications();
+            if (active != null) {
+                for (StatusBarNotification a : active) {
+                    if (a != null && "com.android.shell".equals(a.getPackageName())) {
+                        cancelNotification(a.getKey());
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
     public void onNotificationPosted(StatusBarNotification sbn) {
         try {
             if (sbn == null || sbn.getNotification() == null) {

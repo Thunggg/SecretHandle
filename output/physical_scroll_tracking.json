@@ -2,22 +2,22 @@
   "device": "SM-A528B",
   "sdk": 34,
   "scroll_events": 20,
-  "scroll_mask_updates": 6,
-  "periodic_mask_updates": 12,
+  "scroll_mask_updates": 5,
+  "periodic_mask_updates": 13,
   "scroll_scan_lag_ms": {
-    "n": 6,
-    "mean": 120.64,
-    "median": 62.27,
-    "p95": 267.99,
-    "min": 45.0,
-    "max": 267.99
+    "n": 5,
+    "mean": 140.77,
+    "median": 129.41,
+    "p95": 259.93,
+    "min": 47.26,
+    "max": 259.93
   },
   "scroll_commit_lag_ms": {
-    "n": 6,
-    "mean": 388.99,
-    "median": 366.32,
-    "p95": 646.98,
-    "min": 85.91,
-    "max": 646.98
+    "n": 5,
+    "mean": 402.76,
+    "median": 351.34,
+    "p95": 649.91,
+    "min": 130.47,
+    "max": 649.91
   }
 }

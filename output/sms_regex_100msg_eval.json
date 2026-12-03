@@ -1,4 +1,5 @@
 {
+  "corpus": "dev_100msg",
   "total_messages": 100,
   "positive_otp_count": 50,
   "benign_count": 50,
@@ -13,15 +14,5 @@
   "recall": 1.0,
   "false_positive_rate": 0.0,
   "fn_examples": [],
-  "fp_examples": [],
-  "unconstrained_baseline": {
-    "regex": "\\bSH-[A-Z0-9]{6,10}\\b|\\b\\d{6,8}\\b",
-    "tp": 49,
-    "fn": 1,
-    "fp": 12,
-    "tn": 38,
-    "precision": 0.8033,
-    "recall": 0.98,
-    "false_positive_rate": 0.24
-  }
+  "fp_examples": []
 }

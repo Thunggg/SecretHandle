@@ -1,10 +1,23 @@
 package com.secrethandle.b3;
 
+import android.security.keystore.KeyGenParameterSpec;
+import android.security.keystore.KeyInfo;
+import android.security.keystore.KeyProperties;
+
+import java.nio.charset.StandardCharsets;
+import java.security.KeyStore;
+import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.SecretKey;
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.GCMParameterSpec;
 
 /**
  * In-memory secret vault for SecretHandle.
@@ -18,10 +31,19 @@ import java.util.Map;
 public final class Vault {
 
     public static final long TTL_MS = 5 * 60 * 1000L;
+    private static final String KEYSTORE_ALIAS = "SecretHandleVaultAesGcm";
+    private static final String ANDROID_KEYSTORE = "AndroidKeyStore";
+    private static final int GCM_TAG_BITS = 128;
+
+    public interface ActivationListener {
+        void onSecretActivated();
+    }
 
     public static final class Entry {
         public final String handle;
-        public final String secret;
+        public final byte[] sealedCiphertext;
+        public final byte[] sealedIv;
+        private final byte[] secretDigest;
         public final String source;
         public final String target;
         public final String targetOrigin;
@@ -34,7 +56,10 @@ public final class Vault {
 
         Entry(String handle, String secret, String source, String target, String targetOrigin, String targetField, long expiresAt, int budget) {
             this.handle = handle;
-            this.secret = secret;
+            SealedBlob sealed = sealSecret(secret);
+            this.sealedCiphertext = sealed != null ? sealed.ciphertext : null;
+            this.sealedIv = sealed != null ? sealed.iv : null;
+            this.secretDigest = sha256(secret);
             this.source = source;
             this.target = target;
             this.targetOrigin = targetOrigin;
@@ -63,40 +88,177 @@ public final class Vault {
         }
     }
 
+    private static final class SealedBlob {
+        final byte[] iv;
+        final byte[] ciphertext;
+
+        SealedBlob(byte[] iv, byte[] ciphertext) {
+            this.iv = iv;
+            this.ciphertext = ciphertext;
+        }
+    }
+
     private static final Map<String, Entry> ENTRIES = new LinkedHashMap<String, Entry>();
     private static final SecureRandom RNG = new SecureRandom();
+    private static volatile ActivationListener activationListener;
+    private static SecretKey vaultAesKey;
+    private static boolean keystoreInitAttempted = false;
+    private static boolean keystoreHardwareBacked = false;
+    private static String keystoreProviderMode = "uninitialized";
 
     private Vault() {
     }
 
+    public static void setActivationListener(ActivationListener listener) {
+        activationListener = listener;
+    }
+
+    private static void notifyActivated() {
+        ActivationListener l = activationListener;
+        if (l != null) {
+            l.onSecretActivated();
+        }
+    }
+
+    public static synchronized boolean ensureVaultKeyReady() {
+        if (vaultAesKey != null) {
+            return true;
+        }
+        if (keystoreInitAttempted) {
+            return vaultAesKey != null;
+        }
+        keystoreInitAttempted = true;
+        try {
+            KeyStore ks = KeyStore.getInstance(ANDROID_KEYSTORE);
+            ks.load(null);
+            if (ks.containsAlias(KEYSTORE_ALIAS)) {
+                vaultAesKey = (SecretKey) ks.getKey(KEYSTORE_ALIAS, null);
+            }
+            if (vaultAesKey == null) {
+                KeyGenerator kg = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, ANDROID_KEYSTORE);
+                KeyGenParameterSpec spec = new KeyGenParameterSpec.Builder(
+                        KEYSTORE_ALIAS,
+                        KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
+                        .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                        .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                        .setKeySize(256)
+                        .setRandomizedEncryptionRequired(true)
+                        .build();
+                kg.init(spec);
+                vaultAesKey = kg.generateKey();
+            }
+            keystoreProviderMode = ANDROID_KEYSTORE;
+            try {
+                SecretKeyFactory factory = SecretKeyFactory.getInstance(vaultAesKey.getAlgorithm(), ANDROID_KEYSTORE);
+                KeyInfo info = (KeyInfo) factory.getKeySpec(vaultAesKey, KeyInfo.class);
+                keystoreHardwareBacked = info.isInsideSecureHardware();
+            } catch (Throwable ignored) {
+                keystoreHardwareBacked = false;
+            }
+            return true;
+        } catch (Throwable t) {
+            // Fallback when executed outside Android app UID (e.g., shell app_process CLI benchmark)
+            try {
+                KeyGenerator kg = KeyGenerator.getInstance("AES");
+                kg.init(256, RNG);
+                vaultAesKey = kg.generateKey();
+                keystoreProviderMode = "ephemeral_memory_aes256";
+                keystoreHardwareBacked = false;
+                return true;
+            } catch (Throwable inner) {
+                keystoreProviderMode = "unavailable";
+                keystoreHardwareBacked = false;
+                return false;
+            }
+        }
+    }
+
+    public static synchronized boolean isHardwareKeystoreBacked() {
+        ensureVaultKeyReady();
+        return keystoreHardwareBacked;
+    }
+
+    public static synchronized String keystoreMode() {
+        ensureVaultKeyReady();
+        return keystoreProviderMode;
+    }
+
+    private static byte[] sha256(String secret) {
+        if (secret == null) {
+            return new byte[0];
+        }
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            return md.digest(secret.getBytes(StandardCharsets.UTF_8));
+        } catch (Throwable t) {
+            return secret.getBytes(StandardCharsets.UTF_8);
+        }
+    }
+
+    private static SealedBlob sealSecret(String secret) {
+        if (secret == null || !ensureVaultKeyReady()) {
+            return null;
+        }
+        try {
+            Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+            cipher.init(Cipher.ENCRYPT_MODE, vaultAesKey);
+            byte[] pt = secret.getBytes(StandardCharsets.UTF_8);
+            byte[] ct = cipher.doFinal(pt);
+            Arrays.fill(pt, (byte) 0);
+            byte[] iv = cipher.getIV();
+            return new SealedBlob(iv, ct);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private static String unsealEntry(Entry e) {
+        if (e.sealedCiphertext != null && e.sealedIv != null && vaultAesKey != null) {
+            try {
+                Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+                cipher.init(Cipher.DECRYPT_MODE, vaultAesKey, new GCMParameterSpec(GCM_TAG_BITS, e.sealedIv));
+                byte[] pt = cipher.doFinal(e.sealedCiphertext);
+                String out = new String(pt, StandardCharsets.UTF_8);
+                Arrays.fill(pt, (byte) 0);
+                return out;
+            } catch (Throwable t) {
+                return null;
+            }
+        }
+        return null;
+    }
+
     public static synchronized String mint(String secret, String source, String target, String targetField) {
+        byte[] digest = sha256(secret);
+        for (Entry e : ENTRIES.values()) {
+            if (!e.expired() && Arrays.equals(e.secretDigest, digest)) {
+                return e.handle;
+            }
+        }
         StringBuilder sb = new StringBuilder("SH-");
         for (int i = 0; i < 6; i++) {
             sb.append("0123456789ABCDEF".charAt(RNG.nextInt(16)));
         }
         String handle = sb.toString();
-        // A secret seen twice keeps its first handle if still valid
-        for (Entry e : ENTRIES.values()) {
-            if (e.secret.equals(secret) && !e.expired()) {
-                return e.handle;
-            }
-        }
         ENTRIES.put(handle, new Entry(handle, secret, source, target, targetField, System.currentTimeMillis() + TTL_MS));
+        notifyActivated();
         return handle;
     }
 
     public static synchronized String mintWeb(String secret, String source, String target, String targetOrigin, String targetField) {
+        byte[] digest = sha256(secret);
+        for (Entry e : ENTRIES.values()) {
+            if (!e.expired() && Arrays.equals(e.secretDigest, digest)) {
+                return e.handle;
+            }
+        }
         StringBuilder sb = new StringBuilder("SH-WEB-");
         for (int i = 0; i < 4; i++) {
             sb.append("0123456789ABCDEF".charAt(RNG.nextInt(16)));
         }
         String handle = sb.toString();
-        for (Entry e : ENTRIES.values()) {
-            if (e.secret.equals(secret) && !e.expired()) {
-                return e.handle;
-            }
-        }
         ENTRIES.put(handle, new Entry(handle, secret, source, target, targetOrigin, targetField, System.currentTimeMillis() + TTL_MS, 1));
+        notifyActivated();
         return handle;
     }
 
@@ -134,11 +296,15 @@ public final class Vault {
         if (e.targetField != null && callerField != null && !e.targetField.equals(callerField)) {
             return null; // Intra-app field redirection attempt rejected!
         }
+        String pt = unsealEntry(e);
+        if (pt == null) {
+            return null;
+        }
         e.remainingUses--;
         if (e.remainingUses <= 0) {
             e.used = true;
         }
-        return e.secret;
+        return pt;
     }
 
     public static synchronized String reveal(String handle, String callerPackage) {
@@ -171,11 +337,15 @@ public final class Vault {
         if (e.targetField != null && callerField != null && !e.targetField.equals(callerField)) {
             return null; // Field mismatch rejected
         }
+        String pt = unsealEntry(e);
+        if (pt == null) {
+            return null;
+        }
         e.remainingUses--;
         if (e.remainingUses <= 0) {
             e.used = true;
         }
-        return e.secret;
+        return pt;
     }
 
     /**
@@ -202,11 +372,15 @@ public final class Vault {
         if (!userTouchConfirmed) {
             return null; // Touch confirmation missing
         }
+        String pt = unsealEntry(e);
+        if (pt == null) {
+            return null;
+        }
         e.remainingUses--;
         if (e.remainingUses <= 0) {
             e.used = true;
         }
-        return e.secret;
+        return pt;
     }
 
     public static synchronized String reveal(String handle) {
@@ -220,6 +394,7 @@ public final class Vault {
         }
         String handle = sb.toString();
         ENTRIES.put(handle, new Entry(handle, secret, source, target, null, System.currentTimeMillis() + TTL_MS, budget));
+        notifyActivated();
         return handle;
     }
 
@@ -234,14 +409,37 @@ public final class Vault {
         return handle;
     }
 
+    public static synchronized boolean hasActiveSecrets() {
+        long now = System.currentTimeMillis();
+        for (Entry e : ENTRIES.values()) {
+            if (!e.used && e.remainingUses > 0 && now <= e.expiresAt) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static final java.util.regex.Pattern CONTAINS_TOKEN_PAT =
+            java.util.regex.Pattern.compile("(\\bSH-[A-Z0-9]{4,10}\\b)|(?<![\\d-])(\\d{3}-\\d{3})(?![\\d-])|\\b(\\d{6,8})\\b");
+
     public static synchronized boolean containsSecret(String text) {
-        if (text == null || text.isEmpty()) {
+        if (text == null || text.isEmpty() || !hasActiveSecrets()) {
+            return false;
+        }
+        java.util.regex.Matcher m = CONTAINS_TOKEN_PAT.matcher(text);
+        if (!m.find()) {
             return false;
         }
         long now = System.currentTimeMillis();
-        for (Entry e : ENTRIES.values()) {
-            if (now <= e.expiresAt && text.contains(e.secret)) {
-                return true;
+        m.reset();
+        while (m.find()) {
+            String tok = m.group();
+            byte[] candDigest = sha256(tok);
+            for (Entry e : ENTRIES.values()) {
+                if (!e.used && e.remainingUses > 0 && now <= e.expiresAt
+                        && Arrays.equals(e.secretDigest, candDigest)) {
+                    return true;
+                }
             }
         }
         return false;
