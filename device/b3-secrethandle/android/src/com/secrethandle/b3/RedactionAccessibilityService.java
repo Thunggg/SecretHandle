@@ -1,11 +1,18 @@
 package com.secrethandle.b3;
 
 import android.accessibilityservice.AccessibilityService;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.graphics.PixelFormat;
 import android.graphics.Rect;
+import android.os.Build;
+import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
+import android.view.Choreographer;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
@@ -14,10 +21,15 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 import android.widget.TextView;
 
+import java.io.FileOutputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.Matcher;
@@ -53,9 +65,44 @@ public class RedactionAccessibilityService extends AccessibilityService {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private long lastScan;
 
+    private static final String ACTION_BENCH_DISPATCH = "com.secrethandle.b3.BENCH_DISPATCH";
+    private static final String ACTION_BENCH_SCROLL_RESET = "com.secrethandle.b3.BENCH_SCROLL_RESET";
+    private static final String ACTION_BENCH_SCROLL_DUMP = "com.secrethandle.b3.BENCH_SCROLL_DUMP";
+
+    private final List<Double> scrollScanLagMs = new ArrayList<Double>();
+    private final List<Double> scrollCommitLagMs = new ArrayList<Double>();
+    private int scrollEventCount = 0;
+    private int scrollMaskUpdates = 0;
+    private int periodicMaskUpdates = 0;
+    private long activeScrollEventNs = 0L;
+    private boolean inScrollEvent = false;
+
+    private final BroadcastReceiver benchReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            if (intent == null || intent.getAction() == null) {
+                return;
+            }
+            String act = intent.getAction();
+            if (ACTION_BENCH_DISPATCH.equals(act)) {
+                runCrossProcessDispatchBenchmark();
+            } else if (ACTION_BENCH_SCROLL_RESET.equals(act)) {
+                scrollScanLagMs.clear();
+                scrollCommitLagMs.clear();
+                scrollEventCount = 0;
+                scrollMaskUpdates = 0;
+                periodicMaskUpdates = 0;
+                Log.i(TAG, "BENCH_SCROLL_RESET_OK");
+            } else if (ACTION_BENCH_SCROLL_DUMP.equals(act)) {
+                dumpScrollMetrics();
+            }
+        }
+    };
+
     private final Runnable refresh = new Runnable() {
         @Override
         public void run() {
+            inScrollEvent = false;
             scan();
             handler.postDelayed(this, SCAN_INTERVAL_MS);
         }
@@ -65,6 +112,15 @@ public class RedactionAccessibilityService extends AccessibilityService {
     protected void onServiceConnected() {
         super.onServiceConnected();
         wm = (WindowManager) getSystemService(WINDOW_SERVICE);
+        IntentFilter filter = new IntentFilter();
+        filter.addAction(ACTION_BENCH_DISPATCH);
+        filter.addAction(ACTION_BENCH_SCROLL_RESET);
+        filter.addAction(ACTION_BENCH_SCROLL_DUMP);
+        if (Build.VERSION.SDK_INT >= 33) {
+            registerReceiver(benchReceiver, filter, Context.RECEIVER_EXPORTED);
+        } else {
+            registerReceiver(benchReceiver, filter);
+        }
         SecretBrokerService.audit("a11y_connected", "-", "-");
         handler.post(refresh);
         Log.i(TAG, "connected");
@@ -78,7 +134,15 @@ public class RedactionAccessibilityService extends AccessibilityService {
         if (getPackageName().equals(String.valueOf(event.getPackageName()))) {
             return;
         }
+        if (event.getEventType() == AccessibilityEvent.TYPE_VIEW_SCROLLED) {
+            scrollEventCount++;
+            activeScrollEventNs = System.nanoTime();
+            inScrollEvent = true;
+        } else {
+            inScrollEvent = false;
+        }
         scan();
+        inScrollEvent = false;
     }
 
     private void scan() {
@@ -133,6 +197,21 @@ public class RedactionAccessibilityService extends AccessibilityService {
             }
         }
         if (added > 0) {
+            if (inScrollEvent && activeScrollEventNs > 0L) {
+                final long startNs = activeScrollEventNs;
+                scrollMaskUpdates++;
+                double scanMs = (System.nanoTime() - startNs) / 1_000_000.0;
+                scrollScanLagMs.add(scanMs);
+                Choreographer.getInstance().postFrameCallback(new Choreographer.FrameCallback() {
+                    @Override
+                    public void doFrame(long frameTimeNanos) {
+                        double commitMs = (System.nanoTime() - startNs) / 1_000_000.0;
+                        scrollCommitLagMs.add(commitMs);
+                    }
+                });
+            } else {
+                periodicMaskUpdates++;
+            }
             SecretBrokerService.audit("mask", "-", "added=" + added + " active=" + overlays.size());
         }
     }
@@ -219,8 +298,213 @@ public class RedactionAccessibilityService extends AccessibilityService {
 
     @Override
     public void onDestroy() {
+        try {
+            unregisterReceiver(benchReceiver);
+        } catch (Throwable ignored) {
+        }
         handler.removeCallbacks(refresh);
         clearOverlays();
         super.onDestroy();
+    }
+
+    private AccessibilityNodeInfo findByDesc(AccessibilityNodeInfo node, String targetDesc) {
+        if (node == null) {
+            return null;
+        }
+        CharSequence d = node.getContentDescription();
+        if (d != null && targetDesc.equals(d.toString())) {
+            return node;
+        }
+        for (int i = 0; i < node.getChildCount(); i++) {
+            AccessibilityNodeInfo hit = findByDesc(node.getChild(i), targetDesc);
+            if (hit != null) {
+                return hit;
+            }
+        }
+        return null;
+    }
+
+    private void runCrossProcessDispatchBenchmark() {
+        AccessibilityNodeInfo singleNode = null;
+        AccessibilityNodeInfo[] segNodes = new AccessibilityNodeInfo[6];
+        List<AccessibilityWindowInfo> windows = getWindows();
+        if (windows != null) {
+            for (AccessibilityWindowInfo w : windows) {
+                AccessibilityNodeInfo root = w.getRoot();
+                if (root == null || getPackageName().contentEquals(root.getPackageName())) {
+                    continue;
+                }
+                if (singleNode == null) {
+                    singleNode = findByDesc(root, "sh_bench_single");
+                }
+                for (int i = 0; i < 6; i++) {
+                    if (segNodes[i] == null) {
+                        segNodes[i] = findByDesc(root, "sh_bench_seg_" + i);
+                    }
+                }
+            }
+        }
+        if (singleNode == null) {
+            Log.e(TAG, "BENCH_DISPATCH_ERR:sh_bench_single_not_found");
+            return;
+        }
+        boolean segReady = true;
+        for (int i = 0; i < 6; i++) {
+            if (segNodes[i] == null) {
+                segReady = false;
+                break;
+            }
+        }
+
+        // Warmup 3 rounds
+        for (int w = 0; w < 3; w++) {
+            Bundle b = new Bundle();
+            b.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,
+                    (w % 2 == 0) ? "849201" : "731942");
+            singleNode.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, b);
+        }
+
+        final int trials = 30;
+        final List<Double> singleSetTextUs = new ArrayList<Double>();
+        for (int t = 0; t < trials; t++) {
+            Bundle b = new Bundle();
+            b.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,
+                    String.format(Locale.US, "%06d", 849200 + t));
+            long t0 = System.nanoTime();
+            boolean ok = singleNode.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, b);
+            long dt = System.nanoTime() - t0;
+            if (ok) {
+                singleSetTextUs.add(dt / 1000.0);
+            }
+        }
+
+        final List<Double> seg6SetTextUs = new ArrayList<Double>();
+        if (segReady) {
+            for (int t = 0; t < trials; t++) {
+                String code = String.format(Locale.US, "%06d", 592800 + t);
+                long t0 = System.nanoTime();
+                boolean allOk = true;
+                for (int i = 0; i < 6; i++) {
+                    Bundle b = new Bundle();
+                    b.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,
+                            String.valueOf(code.charAt(i)));
+                    if (!segNodes[i].performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, b)) {
+                        allOk = false;
+                    }
+                }
+                long dt = System.nanoTime() - t0;
+                if (allOk) {
+                    seg6SetTextUs.add(dt / 1000.0);
+                }
+            }
+        }
+
+        // Sequential frame-driven overlay addView + Choreographer commit benchmark (n=30)
+        final List<Double> overlayAddUs = new ArrayList<Double>();
+        final List<Double> overlayCommitUs = new ArrayList<Double>();
+        runOverlayTrial(0, trials, singleSetTextUs, seg6SetTextUs, overlayAddUs, overlayCommitUs);
+    }
+
+    private void runOverlayTrial(
+            final int idx,
+            final int total,
+            final List<Double> singleSetTextUs,
+            final List<Double> seg6SetTextUs,
+            final List<Double> overlayAddUs,
+            final List<Double> overlayCommitUs) {
+        if (idx >= total) {
+            String json = String.format(Locale.US,
+                    "{\"device\":\"%s\",\"sdk\":%d,\"trials\":%d,"
+                    + "\"single_set_text_us\":%s,"
+                    + "\"segmented6_set_text_us\":%s,"
+                    + "\"overlay_add_us\":%s,"
+                    + "\"overlay_commit_us\":%s}",
+                    Build.MODEL, Build.VERSION.SDK_INT, total,
+                    statsJson(singleSetTextUs),
+                    statsJson(seg6SetTextUs),
+                    statsJson(overlayAddUs),
+                    statsJson(overlayCommitUs));
+            Log.i(TAG, "BENCH_DISPATCH_JSON:" + json);
+            writePrivateJson("cross_process_dispatch.json", json);
+            return;
+        }
+        final TextView tv = new TextView(this);
+        tv.setText("SecretHandle: protected");
+        tv.setTextColor(0xFFE8F0FE);
+        tv.setTextSize(11);
+        tv.setBackgroundColor(0xFF191C24);
+        final WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
+                240, 64,
+                WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+                        | WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
+                        | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+                PixelFormat.TRANSLUCENT);
+        lp.gravity = Gravity.TOP | Gravity.LEFT;
+        lp.x = 40;
+        lp.y = 320;
+        final long t0 = System.nanoTime();
+        wm.addView(tv, lp);
+        final double addUs = (System.nanoTime() - t0) / 1000.0;
+        overlayAddUs.add(addUs);
+        Choreographer.getInstance().postFrameCallback(new Choreographer.FrameCallback() {
+            @Override
+            public void doFrame(long frameTimeNanos) {
+                double commitUs = (System.nanoTime() - t0) / 1000.0;
+                overlayCommitUs.add(commitUs);
+                try {
+                    wm.removeView(tv);
+                } catch (Throwable ignored) {
+                }
+                handler.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        runOverlayTrial(idx + 1, total, singleSetTextUs, seg6SetTextUs,
+                                overlayAddUs, overlayCommitUs);
+                    }
+                });
+            }
+        });
+    }
+
+    private void dumpScrollMetrics() {
+        String json = String.format(Locale.US,
+                "{\"device\":\"%s\",\"sdk\":%d,\"scroll_events\":%d,"
+                + "\"scroll_mask_updates\":%d,\"periodic_mask_updates\":%d,"
+                + "\"scroll_scan_lag_ms\":%s,\"scroll_commit_lag_ms\":%s}",
+                Build.MODEL, Build.VERSION.SDK_INT, scrollEventCount,
+                scrollMaskUpdates, periodicMaskUpdates,
+                statsJson(scrollScanLagMs), statsJson(scrollCommitLagMs));
+        Log.i(TAG, "BENCH_SCROLL_JSON:" + json);
+        writePrivateJson("scroll_tracking_lag.json", json);
+    }
+
+    private void writePrivateJson(String name, String json) {
+        try {
+            FileOutputStream fos = openFileOutput(name, Context.MODE_PRIVATE);
+            fos.write(json.getBytes(StandardCharsets.UTF_8));
+            fos.close();
+        } catch (Throwable t) {
+            Log.e(TAG, "writePrivateJson", t);
+        }
+    }
+
+    private String statsJson(List<Double> vals) {
+        if (vals.isEmpty()) {
+            return "{\"n\":0}";
+        }
+        List<Double> s = new ArrayList<Double>(vals);
+        Collections.sort(s);
+        double sum = 0.0;
+        for (double v : s) {
+            sum += v;
+        }
+        double mean = sum / s.size();
+        int n = s.size();
+        double median = (n % 2 == 1) ? s.get(n / 2) : (s.get(n / 2 - 1) + s.get(n / 2)) / 2.0;
+        int p95Idx = Math.min(n - 1, (int) Math.ceil(0.95 * n) - 1);
+        return String.format(Locale.US,
+                "{\"n\":%d,\"mean\":%.2f,\"median\":%.2f,\"p95\":%.2f,\"min\":%.2f,\"max\":%.2f}",
+                n, mean, median, s.get(p95Idx), s.get(0), s.get(n - 1));
     }
 }

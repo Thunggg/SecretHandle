@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 0 "main.aux" "main.bbl" "main" 0 -1
+["bibtex main"] 1796286371.70171 "main.aux" "main.bbl" "main" 1796286460.19002 2
   "../references_verified.bib" 1796283824 21196 da0430d4a9b48d176393284229bc553e ""
   "C:/Program Files/MiKTeX/bibtex/bst/acmart/ACM-Reference-Format.bst" 1787996669 94292 6c9c536013d461258ea4a4813fe90aa8 ""
-  "main.aux" 1796284130 19784 0c76626d14d4a44afa9f240c47f783e4 "pdflatex"
+  "main.aux" 1796286457 19792 29a741a777d0c95e76e63879c174aaf9 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1796284128.05621 "e:/NCKH/SecretHandle/mobisys/main.tex" "main.pdf" "main" 1796284132.00478 2
+["pdflatex"] 1796286451.35096 "e:/NCKH/SecretHandle/mobisys/main.tex" "main.pdf" "main" 1796286460.19161 2
   "../figures/b3_masked_sms.png" 1793278530 43137 99f41d573f342919223c5250322a8c30 ""
   "../figures/b3_redacted_shade.png" 1793278530 56882 429a8965a96cc4754a88f5cda9735905 ""
   "../figures/tikz_styles.tex" 1790962894 1817 27e72d62bd376bab40eb879f0893b8ec ""
@@ -363,22 +363,22 @@
   "C:/Users/ASUS/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "C:/Users/ASUS/AppData/Local/Programs/MiKTeX/tex/latex/xkeyval/xkeyval.sty" 1656236919 4937 4ce600ce9bd4ec84d0250eb6892fcf4f ""
   "C:/Users/ASUS/AppData/Local/Programs/MiKTeX/tex/latex/xstring/xstring.sty" 1693735632 123 a302f2c651a95033260db60e51527ae8 ""
-  "comment.cut" 1796284130 130 94292081cd8b343d2bdb1a111c2f5caa "pdflatex"
+  "comment.cut" 1796286457 130 94292081cd8b343d2bdb1a111c2f5caa "pdflatex"
   "e:/NCKH/SecretHandle/mobisys/main.tex" 1796281088 4910 05a5d5a4b883644c754c47fbd379f1b5 ""
-  "main.aux" 1796284130 19784 0c76626d14d4a44afa9f240c47f783e4 "pdflatex"
-  "main.bbl" 1796284079 0 d41d8cd98f00b204e9800998ecf8427e "bibtex main"
-  "main.out" 1796284130 2863 742984311a9b0b4dca43fa200d7f4c68 "pdflatex"
+  "main.aux" 1796286457 19792 29a741a777d0c95e76e63879c174aaf9 "pdflatex"
+  "main.bbl" 1796286371 0 d41d8cd98f00b204e9800998ecf8427e "bibtex main"
+  "main.out" 1796286457 2863 742984311a9b0b4dca43fa200d7f4c68 "pdflatex"
   "main.tex" 1796281088 4910 05a5d5a4b883644c754c47fbd379f1b5 ""
-  "sections/abstract.tex" 1796283919 2032 22d92737a9d1e4979859c0486f831712 ""
+  "sections/abstract.tex" 1796286005 2139 8b4031f7d4051b45f96eec50047b40a7 ""
   "sections/algorithm.tex" 1796283831 6313 232c8cb18eeb417edd71d6117a0b91d3 ""
   "sections/architecture.tex" 1795431023 3503 57579ccef2de8cd5c0a7e3452f973204 ""
-  "sections/artifact.tex" 1795448889 9819 62238aa03e074f15f1a5c5289be72dad ""
+  "sections/artifact.tex" 1796286440 9862 63555097622aed6f48ad56c330c589b3 ""
   "sections/background.tex" 1796283828 2574 0a08bd9378d173ae27a2b3062e375853 ""
-  "sections/conclusion.tex" 1796283919 650 1978978366f2b41686240f95bd699934 ""
+  "sections/conclusion.tex" 1796286005 699 d89d6bb48f2bc409dce7a2690f454bc5 ""
   "sections/design.tex" 1796283830 7643 8e484f99bdae6b0c13e934acbfed6dc2 ""
-  "sections/discussion.tex" 1796283919 3026 0db026a146592196f786a7c2e8e41129 ""
-  "sections/evidence.tex" 1796283919 17484 55375213a385bb14d9f9778a24e76b5d ""
-  "sections/introduction.tex" 1796283919 5851 d258b9911133a9622ad51fd0cf11abbd ""
+  "sections/discussion.tex" 1796286005 3116 2a710253ebdeb2e87e9edab56d68b8de ""
+  "sections/evidence.tex" 1796286005 18923 85cc076dfd40ac4dd075c87099aa1084 ""
+  "sections/introduction.tex" 1796286005 5883 f3380b5fc494ac1215c08bd4fb58b8eb ""
   "sections/model.tex" 1795443765 8750 ce288c6b2d23a392e492803ed355e73c ""
   "sections/related_work.tex" 1796283870 5765 d2b2581ca1cbc34670927562c19c7b65 ""
   "sections/threat_model.tex" 1793358009 5068 934e7e6129f04f0178ad61e7550fa7fd ""
@@ -389,3 +389,4 @@
   "main.out"
   "main.pdf"
   (rewritten before read)
+  "comment.cut"

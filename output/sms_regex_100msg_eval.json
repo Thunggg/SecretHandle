@@ -1,0 +1,30 @@
+{
+  "total_messages": 100,
+  "positive_otp_count": 50,
+  "benign_count": 50,
+  "regex": "\\bSH-[A-Z0-9]{6,10}\\b|\\b\\d{6,8}\\b",
+  "tp": 49,
+  "fn": 1,
+  "fp": 12,
+  "tn": 38,
+  "precision": 0.8033,
+  "recall": 0.98,
+  "false_positive_rate": 0.24,
+  "fn_examples": [
+    "WhatsApp code: 719-283. Tap link to verify."
+  ],
+  "fp_examples": [
+    "Ma don hang Shopee: 24120399 (dang chuan bi hang).",
+    "Ticket ID 849201 has been assigned to IT support.",
+    "Zip code lookup returned 941070 for warehouse B.",
+    "Ngay sinh tren ho so la 03122026.",
+    "So tai khoan ngan hang: 19034567 (ACB chi nhanh HCM).",
+    "Reference number 774829 for your library book hold.",
+    "Chuyen khoan noi dung: thanh toan hoa don 550000.",
+    "Flight booking PNR 6172839 confirmed for June.",
+    "Ma khuyen mai giam 50k cho don tu 200000.",
+    "Employee extension 102938 is currently offline.",
+    "Chi phi mua thiet bi la 1250000 VND.",
+    "So hop dong 20261123 da duoc ky ket."
+  ]
+}

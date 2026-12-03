@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  3 DEC 2026 14:48
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  3 DEC 2026 15:27
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -907,12 +907,13 @@ Package: balance 1999/02/23 4.3 (PWD)
 ) Excluding comment 'screenonly' Include comment 'printonly' Include comment 'anonsuppress' (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count374
-) (main.aux)
+)
+No file main.aux.
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/nxlmi/m/it on input line 52.
 LaTeX Font Info:    Trying to load font information for OML+nxlmi on input line 52.
- (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/newtx\omlnxlmi.fd
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/newtx\omlnxlmi.fd
 File: omlnxlmi.fd 2013/11/19 Fontinst v1.933 font definitions for OML/nxlmi.
 )
 LaTeX Font Info:    ... okay on input line 52.
@@ -1231,11 +1232,10 @@ LaTeX Font Info:    Font shape `OT1/LinuxBiolinumT-TLF/m/n' will be
 (Font)              scaled to size 7.3pt on input line 6.
 LaTeX Font Info:    Font shape `OT1/LinuxBiolinumT-TLF/m/n' will be
 (Font)              scaled to size 5.5pt on input line 6.
- (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\se-pdfdoc.def
-File: se-pdfdoc.def 2019/11/29 v1.12 stringenc: PDFDocEncoding
-) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\se-utf8.def
-File: se-utf8.def 2019/11/29 v1.12 stringenc: UTF-8
-) [1.1{C:/Users/ASUS/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_25tcsq.enc}{C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_76gpa5.enc}
+
+Underfull \vbox (badness 1205) has occurred while \output is active []
+
+ [1.1{C:/Users/ASUS/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_25tcsq.enc}{C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_76gpa5.enc}
 
 {C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_nh77jq.enc}{C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_ncsllp.enc}{C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_7grukw.enc}{C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/inconsolata/i4-t1-4.enc}{C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_oexx6f.enc}{C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_naooyc.enc}]
 
@@ -1311,29 +1311,26 @@ Package natbib Warning: Citation `greshake2023indirect' on page 2 undefined on i
 
 LaTeX Warning: Reference `sec:evidence' on page 2 undefined on input line 6.
 
-
-Package natbib Warning: Citation `zhao2026anonymization' on page 2 undefined on input line 8.
-
-
-Package natbib Warning: Citation `androidAutofill' on page 2 undefined on input line 8.
-
-
-Package natbib Warning: Citation `androidAutofillServices' on page 2 undefined on input line 8.
-
-
-Package natbib Warning: Citation `androidCredentialManager' on page 2 undefined on input line 8.
-
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 10.0pt on input line 9.
+(Font)              scaled to size 10.0pt on input line 8.
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 8.0pt on input line 9.
-[2.2{C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_edcawa.enc}]) (sections/threat_model.tex
+(Font)              scaled to size 8.0pt on input line 8.
+[2.2{C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_edcawa.enc}]
+
+Package natbib Warning: Citation `zhao2026anonymization' on page 3 undefined on input line 8.
+
+
+Package natbib Warning: Citation `androidAutofill' on page 3 undefined on input line 8.
+
+
+Package natbib Warning: Citation `androidAutofillServices' on page 3 undefined on input line 8.
+
+
+Package natbib Warning: Citation `androidCredentialManager' on page 3 undefined on input line 8.
+
+) (sections/threat_model.tex
 
 LaTeX Warning: Reference `tab:goals' on page 3 undefined on input line 14.
-
-
-Underfull \vbox (badness 1270) has occurred while \output is active []
-
 
 
 LaTeX Warning: Reference `sec:model' on page 3 undefined on input line 37.
@@ -1476,10 +1473,14 @@ Underfull \hbox (badness 3838) in paragraph at lines 52--1
  []
 
 
-LaTeX Warning: Reference `sec:algorithm' on page 5 undefined on input line 4.
+LaTeX Warning: Text page 5 contains only floats.
+
+[5.5]
+
+LaTeX Warning: Reference `sec:algorithm' on page 6 undefined on input line 4.
 
 
-LaTeX Warning: Reference `sec:limitations' on page 5 undefined on input line 4.
+LaTeX Warning: Reference `sec:limitations' on page 6 undefined on input line 4.
 
 
 Underfull \hbox (badness 2119) in paragraph at lines 4--5
@@ -1492,13 +1493,6 @@ Underfull \hbox (badness 1616) in paragraph at lines 4--5
  []
 
 
-Underfull \vbox (badness 3168) has occurred while \output is active []
-
-
-
-LaTeX Warning: Text page 5 contains only floats.
-
-[5.5]
 Underfull \hbox (badness 1072) in paragraph at lines 23--24
  []\T1/LinuxLibertineT-TLF/m/it/10 (+20) Reference-monitor as-sump-tions.[] \T1/LinuxLibertineT-TLF/m/n/10 (+20) The guar-an-tees be-low
  []
@@ -1663,12 +1657,12 @@ LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/sc' will be
 
 Package natbib Warning: Citation `zhao2026anonymization' on page 8 undefined on input line 32.
 
-<../figures/b3_redacted_shade.png, id=133, 578.16pt x 234.1548pt>
+<../figures/b3_redacted_shade.png, id=132, 578.16pt x 234.1548pt>
 File: ../figures/b3_redacted_shade.png Graphic file (type png)
 <use ../figures/b3_redacted_shade.png>
 Package pdftex.def Info: ../figures/b3_redacted_shade.png  used on input line 43.
 (pdftex.def)             Requested size: 120.57027pt x 48.83095pt.
-<../figures/b3_masked_sms.png, id=135, 433.62pt x 397.485pt>
+<../figures/b3_masked_sms.png, id=134, 433.62pt x 397.485pt>
 File: ../figures/b3_masked_sms.png Graphic file (type png)
 <use ../figures/b3_masked_sms.png>
 Package pdftex.def Info: ../figures/b3_masked_sms.png  used on input line 48.
@@ -1723,33 +1717,13 @@ Underfull \hbox (badness 4303) in paragraph at lines 67--68
  []
 
 
-Underfull \hbox (badness 2065) in paragraph at lines 70--71
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) Galaxy A52s (Snap-dragon 778G, An-droid 14 API 34):
+Underfull \hbox (badness 1552) in paragraph at lines 70--71
+\T1/LinuxLibertineT-TLF/m/n/10 (+20) Ac-ces-si-bil-ity IPC on A52s from \T1/zi4/m/n/10 b3secrethandle \T1/LinuxLibertineT-TLF/m/n/10 (+20) to a
  []
 
 
-Underfull \hbox (badness 1783) in paragraph at lines 70--71
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) par-cel, $\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 9\OML/nxlmi/m/it/10 :\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 32 \OML/nxlmi/m/it/10 ^^V[]$ \T1/LinuxLibertineT-TLF/m/n/10 (+20) JCA \T1/zi4/m/n/10 HmacSHA256\T1/LinuxLibertineT-TLF/m/n/10 (+20) , $\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 0\OML/nxlmi/m/it/10 :\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 08 \OML/nxlmi/m/it/10 ^^V[]$ \T1/LinuxLibertineT-TLF/m/n/10 (+20) pol-icy, $\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 0\OML/nxlmi/m/it/10 :\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 13 \OML/nxlmi/m/it/10 ^^V[]$
- []
-
-
-Underfull \hbox (badness 1354) in paragraph at lines 70--71
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) copy, $\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 1\OML/nxlmi/m/it/10 :\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 06 \OML/nxlmi/m/it/10 ^^V[]$ \T1/LinuxLibertineT-TLF/m/n/10 (+20) CAS) and $\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 22\OML/nxlmi/m/it/10 :\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 30 \OML/nxlmi/m/it/10 ^^V[]$ \T1/LinuxLibertineT-TLF/m/n/10 (+20) on ARM (p95 $\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 30\OML/nxlmi/m/it/10 :\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 2 \OML/nxlmi/m/it/10 ^^V[]$\T1/LinuxLibertineT-TLF/m/n/10 (+20) :
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 70--71
-\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 1\OML/nxlmi/m/it/10 :\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 73\OML/nxlmi/m/it/10 ; \OT1/LinuxLibertineT-TLF/m/n/10 (+20) 17\OML/nxlmi/m/it/10 :\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 63\OML/nxlmi/m/it/10 ; \OT1/LinuxLibertineT-TLF/m/n/10 (+20) 0\OML/nxlmi/m/it/10 :\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 16\OML/nxlmi/m/it/10 ; \OT1/LinuxLibertineT-TLF/m/n/10 (+20) 0\OML/nxlmi/m/it/10 :\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 45\OML/nxlmi/m/it/10 ; \OT1/LinuxLibertineT-TLF/m/n/10 (+20) 2\OML/nxlmi/m/it/10 :\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 33 \OML/nxlmi/m/it/10 ^^V[]$\T1/LinuxLibertineT-TLF/m/n/10 (+20) ). Sep-a-rately, cross-process
- []
-
-
-Underfull \hbox (badness 1365) in paragraph at lines 70--71
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) of VLM step time ($\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 48\OML/nxlmi/m/it/10 :\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 6 []$\T1/LinuxLibertineT-TLF/m/n/10 (+20) ). (3) \T1/LinuxLibertineT-TLF/b/n/10 (+20) TEE: \T1/zi4/m/n/10 AndroidKeyStore
- []
-
-
-Underfull \hbox (badness 1168) in paragraph at lines 70--71
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) TEE HMAC ($\OML/nxlmi/m/it/10 n \U/ntxmia/m/it/10 = \OT1/LinuxLibertineT-TLF/m/n/10 (+20) 100$\T1/LinuxLibertineT-TLF/m/n/10 (+20) ) took $\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 1\OML/nxlmi/m/it/10 :\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 79 []$ \T1/LinuxLibertineT-TLF/m/n/10 (+20) me-dian ($\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 5\OML/nxlmi/m/it/10 :\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 74 []$
+Underfull \hbox (badness 7576) in paragraph at lines 70--71
+\T1/zi4/m/n/10 WindowManager.addView \T1/LinuxLibertineT-TLF/m/n/10 (+20) takes $\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 13\OML/nxlmi/m/it/10 :\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 48 []$ \T1/LinuxLibertineT-TLF/m/n/10 (+20) me-dian (p95
  []
 
 
@@ -1771,13 +1745,8 @@ Underfull \hbox (badness 2680) in paragraph at lines 73--74
  []
 
 
-Underfull \hbox (badness 2469) in paragraph at lines 73--74
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) On ac-tive in-stru-mented UIs, \T1/zi4/m/n/10 dumpsys gfxinfo \T1/LinuxLibertineT-TLF/m/n/10 (+20) mea-
- []
-
-
-Underfull \hbox (badness 1102) in paragraph at lines 73--74
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) sured $\U/ntxmia/m/it/10 ^^A[] = \OT1/LinuxLibertineT-TLF/m/n/10 (+20) 0\OML/nxlmi/m/it/10 :\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 0 []$ \T1/LinuxLibertineT-TLF/m/n/10 (+20) (\T1/zi4/m/n/10 Markor\T1/LinuxLibertineT-TLF/m/n/10 (+20) : $[] \OT1/LinuxLibertineT-TLF/m/n/10 (+20) : 17 \LMS/ntxsy/m/n/10 ! \OT1/LinuxLibertineT-TLF/m/n/10 (+20) 18 []$\T1/LinuxLibertineT-TLF/m/n/10 (+20) ,
+Underfull \hbox (badness 3930) in paragraph at lines 73--74
+\T1/zi4/m/n/10 Clock\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 Notes\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 Calendar\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 Gallery\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 Camera\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 Messages\T1/LinuxLibertineT-TLF/m/n/10 (+20) ,
  []
 
 
@@ -1810,7 +1779,7 @@ Underfull \hbox (badness 1558) in paragraph at lines 80--81
  []
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 2698) has occurred while \output is active []
 
 
 Underfull \hbox (badness 1184) in paragraph at lines 82--83
@@ -1872,7 +1841,10 @@ LaTeX Warning: Reference `tab:app_compatibility' on page 10 undefined on input l
 
 LaTeX Warning: Reference `tab:app_compatibility' on page 10 undefined on input line 89.
 
-) (sections/related_work.tex [10.10]
+
+LaTeX Warning: Reference `sec:limitations' on page 10 undefined on input line 104.
+
+[10.10]) (sections/related_work.tex
 
 Package natbib Warning: Citation `enck2010taintdroid' on page 11 undefined on input line 22.
 
@@ -2101,8 +2073,9 @@ Underfull \hbox (badness 3547) in paragraph at lines 8--9
 \T1/LinuxLibertineT-TLF/m/n/10 (+20) All runs use syn-thetic ca-naries, lo-cal test har-nesses
  []
 
+[11.11]
 
-LaTeX Warning: Reference `fig:b3' on page 11 undefined on input line 12.
+LaTeX Warning: Reference `fig:b3' on page 12 undefined on input line 12.
 
 
 Underfull \hbox (badness 5847) in paragraph at lines 12--15
@@ -2110,36 +2083,16 @@ Underfull \hbox (badness 5847) in paragraph at lines 12--15
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 12--15
-\T1/LinuxLibertineT-TLF/m/it/10 (+20) and Adap-tive Races\T1/LinuxLibertineT-TLF/m/n/10 (+20) : Stock An-droid 14 eval-u-a-tion
+Underfull \hbox (badness 2828) in paragraph at lines 12--15
+\T1/LinuxLibertineT-TLF/m/n/10 (+20) (span-level mask-ing is fu-ture work). Fall-back di-alogs
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 12--15
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) grants \T1/zi4/m/n/10 b3secrethandle.apk \T1/LinuxLibertineT-TLF/m/n/10 (+20) notification-listener
+Underfull \hbox (badness 1342) in paragraph at lines 12--15
+\T1/LinuxLibertineT-TLF/m/n/10 (+20) not se-man-tic ac-tions \T1/LinuxLibertineT-TLF/m/it/10 (+20) within \T1/LinuxLibertineT-TLF/m/n/10 (+20) le-git-i-mate apps. Re-peated
  []
 
-
-Underfull \hbox (badness 4001) in paragraph at lines 12--15
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) and ac-ces-si-bil-ity rights while iso-lat-ing the agent in
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 12--15
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) a sep-a-rate un-priv-i-leged UID. On un-mod-i-fied OSes,
- []
-
-
-Underfull \hbox (badness 1552) in paragraph at lines 12--15
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) falling back safely to fail-closed re-jec-tion. \T1/LinuxLibertineT-TLF/m/it/10 (+20) Authorized-
- []
-
-
-Underfull \hbox (badness 1087) in paragraph at lines 12--15
-\T1/LinuxLibertineT-TLF/m/it/10 (+20) Destination Mis-use\T1/LinuxLibertineT-TLF/m/n/10 (+20) : Des-ti-na-tion bind-ing re-stricts \T1/LinuxLibertineT-TLF/m/it/10 (+20) where
- []
-
-[11.11]) (sections/conclusion.tex)
+) (sections/conclusion.tex)
 Underfull \hbox (badness 10000) in paragraph at lines 4--143
 \T1/LinuxLibertineT-TLF/m/sc/10 (+20) SecretHandle \T1/LinuxLibertineT-TLF/m/n/10 (+20) elim-i-nates agent cre-den-tial ex-po-sure
  []
@@ -2152,9 +2105,7 @@ Underfull \hbox (badness 3989) in paragraph at lines 4--143
 Processing 'acks' comment.
 \openout3 = `comment.cut'.
 
- Comment 'acks' writing to comment.cut. Straight input of comment.cut. (comment.cut) [12.12
-
-] (main.bbl) (sections/artifact.tex
+ Comment 'acks' writing to comment.cut. Straight input of comment.cut. (comment.cut) [12.12] (main.bbl) (sections/artifact.tex
 
 LaTeX Warning: Reference `sec:evidence' on page 13 undefined on input line 4.
 
@@ -2195,273 +2146,264 @@ Underfull \hbox (badness 10000) in paragraph at lines 7--11
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 7--11
-\T1/zi4/m/n/10 Activity\T1/LinuxLibertineT-TLF/m/n/10 (+20) , and \T1/zi4/m/n/10 BenchmarkRunner.java\T1/LinuxLibertineT-TLF/m/n/10 (+20) ; (iii) \T1/zi4/m/n/10 tools/
+\T1/zi4/m/n/10 p1_a52s_suite.py\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 eval_sms_regex.py\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 audit_real_
+ []
+
+
+Underfull \hbox (badness 1132) in paragraph at lines 7--11
+\T1/zi4/m/n/10 apps_compatibility.py\T1/LinuxLibertineT-TLF/m/n/10 (+20) ); (iv) \T1/zi4/m/n/10 output/\T1/LinuxLibertineT-TLF/m/n/10 (+20) : archived JSON
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 7--11
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) and \T1/zi4/m/n/10 run_tier4_physical_benchmark.ps1\T1/LinuxLibertineT-TLF/m/n/10 (+20) : physical-
+\T1/zi4/m/n/10 tracking\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 physical_rq6_10apps_a52s\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 sms_regex_
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 7--11
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) device run-ner, \T1/zi4/m/n/10 audit_real_apps_compatibility.py\T1/LinuxLibertineT-TLF/m/n/10 (+20) ,
+Underfull \hbox (badness 2591) in paragraph at lines 7--11
+\T1/zi4/m/n/10 100msg_eval\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 rq6_benign_regression_results\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 real_
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 7--11
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) and \T1/zi4/m/n/10 manuscript_check.py\T1/LinuxLibertineT-TLF/m/n/10 (+20) ; (iv) \T1/zi4/m/n/10 output/\T1/LinuxLibertineT-TLF/m/n/10 (+20) : archived
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 7--11
-\T1/zi4/m/n/10 overhead_lifecycle_redirection.json\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 rq6_benign_
- []
-
-LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 9.0pt on input line 14.
 LaTeX Font Info:    Trying to load font information for TS1+zi4 on input line 18.
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/inconsolata\ts1zi4.fd
 File: ts1zi4.fd 2018/01/14 TS1/zi4 (Inconsolata)
 )
 LaTeX Font Info:    Font shape `TS1/zi4/m/n' will be
-(Font)              scaled to size 9.0pt on input line 18.
+(Font)              scaled to size 8.0pt on input line 18.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `zi4' (encoding: TS1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
 
-LaTeX Warning: Reference `tab:attack_templates' on page 13 undefined on input line 51.
+LaTeX Warning: Reference `tab:attack_templates' on page 13 undefined on input line 50.
 
-sections/artifact.tex:69: LaTeX Error: Unicode character ả (U+1EA3)
+sections/artifact.tex:68: LaTeX Error: Unicode character ả (U+1EA3)
                not set up for use with LaTeX.
 
 See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.69 \end{tabularx}
+l.68 \end{tabularx}
                    
 You may provide a definition with
 \DeclareUnicodeCharacter 
 
-sections/artifact.tex:69: LaTeX Error: Unicode character ả (U+1EA3)
+sections/artifact.tex:68: LaTeX Error: Unicode character ả (U+1EA3)
                not set up for use with LaTeX.
 
 See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.69 \end{tabularx}
+l.68 \end{tabularx}
                    
 You may provide a definition with
 \DeclareUnicodeCharacter 
 
-sections/artifact.tex:69: LaTeX Error: Unicode character ậ (U+1EAD)
+sections/artifact.tex:68: LaTeX Error: Unicode character ậ (U+1EAD)
                not set up for use with LaTeX.
 
 See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.69 \end{tabularx}
+l.68 \end{tabularx}
                    
 You may provide a definition with
 \DeclareUnicodeCharacter 
 
-sections/artifact.tex:69: LaTeX Error: Unicode character ậ (U+1EAD)
+sections/artifact.tex:68: LaTeX Error: Unicode character ậ (U+1EAD)
                not set up for use with LaTeX.
 
 See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.69 \end{tabularx}
+l.68 \end{tabularx}
                    
 You may provide a definition with
 \DeclareUnicodeCharacter 
 
-sections/artifact.tex:69: LaTeX Error: Unicode character ừ (U+1EEB)
+sections/artifact.tex:68: LaTeX Error: Unicode character ừ (U+1EEB)
                not set up for use with LaTeX.
 
 See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.69 \end{tabularx}
+l.68 \end{tabularx}
                    
 You may provide a definition with
 \DeclareUnicodeCharacter 
 
-sections/artifact.tex:69: LaTeX Error: Unicode character ậ (U+1EAD)
+sections/artifact.tex:68: LaTeX Error: Unicode character ậ (U+1EAD)
                not set up for use with LaTeX.
 
 See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.69 \end{tabularx}
+l.68 \end{tabularx}
                    
 You may provide a definition with
 \DeclareUnicodeCharacter 
 
-sections/artifact.tex:69: LaTeX Error: Unicode character ả (U+1EA3)
+sections/artifact.tex:68: LaTeX Error: Unicode character ả (U+1EA3)
                not set up for use with LaTeX.
 
 See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.69 \end{tabularx}
+l.68 \end{tabularx}
                    
 You may provide a definition with
 \DeclareUnicodeCharacter 
 
-sections/artifact.tex:69: LaTeX Error: Unicode character ả (U+1EA3)
+sections/artifact.tex:68: LaTeX Error: Unicode character ả (U+1EA3)
                not set up for use with LaTeX.
 
 See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.69 \end{tabularx}
+l.68 \end{tabularx}
                    
 You may provide a definition with
 \DeclareUnicodeCharacter 
 
-sections/artifact.tex:69: LaTeX Error: Unicode character ậ (U+1EAD)
+sections/artifact.tex:68: LaTeX Error: Unicode character ậ (U+1EAD)
                not set up for use with LaTeX.
 
 See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.69 \end{tabularx}
+l.68 \end{tabularx}
                    
 You may provide a definition with
 \DeclareUnicodeCharacter 
 
-sections/artifact.tex:69: LaTeX Error: Unicode character ậ (U+1EAD)
+sections/artifact.tex:68: LaTeX Error: Unicode character ậ (U+1EAD)
                not set up for use with LaTeX.
 
 See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.69 \end{tabularx}
+l.68 \end{tabularx}
                    
 You may provide a definition with
 \DeclareUnicodeCharacter 
 
-sections/artifact.tex:69: LaTeX Error: Unicode character ừ (U+1EEB)
+sections/artifact.tex:68: LaTeX Error: Unicode character ừ (U+1EEB)
                not set up for use with LaTeX.
 
 See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.69 \end{tabularx}
+l.68 \end{tabularx}
                    
 You may provide a definition with
 \DeclareUnicodeCharacter 
 
-sections/artifact.tex:69: LaTeX Error: Unicode character ậ (U+1EAD)
+sections/artifact.tex:68: LaTeX Error: Unicode character ậ (U+1EAD)
                not set up for use with LaTeX.
 
 See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.69 \end{tabularx}
+l.68 \end{tabularx}
                    
 You may provide a definition with
 \DeclareUnicodeCharacter 
 
 
-sections/artifact.tex:69: LaTeX Error: Unicode character ả (U+1EA3)
+sections/artifact.tex:68: LaTeX Error: Unicode character ả (U+1EA3)
                not set up for use with LaTeX.
 
 See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.69 \end{tabularx}
+l.68 \end{tabularx}
                    
 You may provide a definition with
 \DeclareUnicodeCharacter 
 
 
-sections/artifact.tex:69: LaTeX Error: Unicode character ả (U+1EA3)
+sections/artifact.tex:68: LaTeX Error: Unicode character ả (U+1EA3)
                not set up for use with LaTeX.
 
 See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.69 \end{tabularx}
+l.68 \end{tabularx}
                    
 You may provide a definition with
 \DeclareUnicodeCharacter 
 
 
-sections/artifact.tex:69: LaTeX Error: Unicode character ậ (U+1EAD)
+sections/artifact.tex:68: LaTeX Error: Unicode character ậ (U+1EAD)
                not set up for use with LaTeX.
 
 See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.69 \end{tabularx}
+l.68 \end{tabularx}
                    
 You may provide a definition with
 \DeclareUnicodeCharacter 
 
 
-sections/artifact.tex:69: LaTeX Error: Unicode character ậ (U+1EAD)
+sections/artifact.tex:68: LaTeX Error: Unicode character ậ (U+1EAD)
                not set up for use with LaTeX.
 
 See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.69 \end{tabularx}
+l.68 \end{tabularx}
                    
 You may provide a definition with
 \DeclareUnicodeCharacter 
 
 
-sections/artifact.tex:69: LaTeX Error: Unicode character ừ (U+1EEB)
+sections/artifact.tex:68: LaTeX Error: Unicode character ừ (U+1EEB)
                not set up for use with LaTeX.
 
 See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.69 \end{tabularx}
+l.68 \end{tabularx}
                    
 You may provide a definition with
 \DeclareUnicodeCharacter 
 
 
-sections/artifact.tex:69: LaTeX Error: Unicode character ậ (U+1EAD)
+sections/artifact.tex:68: LaTeX Error: Unicode character ậ (U+1EAD)
                not set up for use with LaTeX.
 
 See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.69 \end{tabularx}
+l.68 \end{tabularx}
                    
 You may provide a definition with
 \DeclareUnicodeCharacter 
 
 
-LaTeX Warning: Reference `tab:app_compatibility' on page 13 undefined on input line 111.
+LaTeX Warning: Reference `tab:app_compatibility' on page 13 undefined on input line 76.
 
-) [13.13
-
-{C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/inconsolata/i4-ts1.enc}]
+)
 
 Package natbib Warning: There were undefined citations.
 
@@ -2471,14 +2413,16 @@ Class acmart Warning: Some images may lack descriptions.
 (acmart)              To this end, we strongly encourage our authors to provide alternative text and captions for images and multimedia content. It is also important to optimize color contrast for the visually impaired. Taking these important steps when creating your papers will ensure that the widest possible audience can ingest your work..
 
 
-Overfull \vbox (1.86pt too high) has occurred while \output is active []
+Package balance Warning: You have called \balance in second column
+(balance)                Columns might not be balanced.
 
- [14.14]
+[13.13
 
-LaTeX Warning: Hook 'shipout/lastpage' executed on wrong page (1 not 14).
-               Rerun to correct this.
-
-(main.aux)
+{C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/inconsolata/i4-ts1.enc}] [14.14] (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\se-pdfdoc.def
+File: se-pdfdoc.def 2019/11/29 v1.12 stringenc: PDFDocEncoding
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\se-utf8.def
+File: se-utf8.def 2019/11/29 v1.12 stringenc: UTF-8
+) [15.14] (main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -2491,6 +2435,9 @@ LaTeX Warning: There were undefined references.
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
 
+LaTeX Warning: Temporary extra page added at the end. Rerun to get it removed.
+
+
 Package rerunfilecheck Warning: File `main.out' has changed.
 (rerunfilecheck)                Rerun to get outlines right
 (rerunfilecheck)                or use package `bookmark'.
@@ -2500,17 +2447,17 @@ Package rerunfilecheck Info: Checksums for `main.out':
 (rerunfilecheck)             After:  742984311A9B0B4DCA43FA200D7F4C68;2863.
  ) 
 Here is how much of TeX's memory you used:
- 44870 strings out of 467871
- 991903 string characters out of 5418860
- 1544674 words of memory out of 5000000
- 71726 multiletter control sequences out of 15000+600000
- 924798 words of font info for 721 fonts, out of 8000000 for 9000
+ 44875 strings out of 467871
+ 992102 string characters out of 5418860
+ 1535570 words of memory out of 5000000
+ 71725 multiletter control sequences out of 15000+600000
+ 925227 words of font info for 726 fonts, out of 8000000 for 9000
  1302 hyphenation exceptions out of 8191
- 90i,13n,131p,2173b,1007s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,13n,131p,2280b,1007s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/inconsolata/Inconsolata-zi4b.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/LibertineMathMI.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/LibertineMathMI5.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/LibertineMathMI7.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/LibertineMathRM.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/libertine/LinBiolinumT.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/libertine/LinBiolinumTB.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/libertine/LinLibertineT.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/libertine/LinLibertineTB.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/libertine/LinLibertineTI.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/NewTXMI.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/txexs.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/txmiaX.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/txsym.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/txsys.pfb>
-Output written on main.pdf (14 pages, 738337 bytes).
+Output written on main.pdf (15 pages, 741200 bytes).
 PDF statistics:
- 330 PDF objects out of 1000 (max. 8388607)
+ 333 PDF objects out of 1000 (max. 8388607)
  120 named destinations out of 1000 (max. 500000)
- 180267 words of extra memory for PDF output out of 184870 (max. 10000000)
+ 179755 words of extra memory for PDF output out of 184870 (max. 10000000)
 

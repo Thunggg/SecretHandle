@@ -5,10 +5,10 @@
 \@writefile{toc}{\contentsline {section}{Abstract}{1}{section*.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
 \newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
-\@writefile{toc}{\contentsline {paragraph}{A running example.}{1}{section*.5}\protected@file@percent }
 \citation{xu2026mobileagentv35}
 \citation{zhang2023appagent,wen2023autodroid,wang2024mobileagent,ye2025mobileagentv3,xu2026mobileagentv35}
 \citation{du2025mobileattacks,greshake2023indirect}
+\@writefile{toc}{\contentsline {paragraph}{A running example.}{2}{section*.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Research question.}{2}{section*.6}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Why mobile.}{2}{section*.7}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Contribution.}{2}{section*.8}\protected@file@percent }
@@ -113,7 +113,7 @@
 \newlabel{fig:b3}{{2}{9}{The \SH {} Android prototype. (a)~The original notification is replaced with one naming only the minted handle. (b)~On-screen codes are masked via a non-touchable accessibility overlay (\texttt {TYPE\_\allowbreak ACCESSIBILITY\_\allowbreak OVERLAY}), so the agent observes only the opaque marker while touch events pass transparently}{figure.caption.44}{}}
 \@writefile{toc}{\contentsline {paragraph}{Killer Experiment: Destination Redirection (RQ2).}{9}{section*.46}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Lifecycle Atomicity and Concurrency (RQ3).}{9}{section*.47}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Microbenchmark Overhead (RQ5).}{9}{section*.48}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Microbenchmark and Cross-Process Overhead (RQ5).}{9}{section*.48}\protected@file@percent }
 \citation{rawles2024androidworld}
 \@writefile{toc}{\contentsline {paragraph}{Benign Transparency and Frame Latency (RQ6).}{10}{section*.49}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Qualitative Analysis: Anatomy of Agent Misdirection.}{10}{section*.50}\protected@file@percent }
@@ -162,12 +162,12 @@
 \@writefile{toc}{\contentsline {paragraph}{Capability and isolation approaches.}{11}{section*.56}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Prompt sanitizers.}{11}{section*.57}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Platform mechanisms and reference monitors.}{11}{section*.58}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {9}Discussion and Limitations}{11}{section.9}\protected@file@percent }
-\newlabel{sec:discussion}{{9}{11}{Discussion and Limitations}{section.9}{}}
-\@writefile{toc}{\contentsline {paragraph}{Deployment Roadmap and AOSP Upstream.}{11}{section*.59}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Memory Hygiene, Cross-Device Use, and Transparency.}{11}{section*.60}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Comparison of mobile secret-handling and agent isolation paradigms across security guarantees and vision GUI support.}}{12}{table.caption.54}\protected@file@percent }
 \newlabel{tab:comparison}{{6}{12}{Comparison of mobile secret-handling and agent isolation paradigms across security guarantees and vision GUI support}{table.caption.54}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Discussion and Limitations}{12}{section.9}\protected@file@percent }
+\newlabel{sec:discussion}{{9}{12}{Discussion and Limitations}{section.9}{}}
+\@writefile{toc}{\contentsline {paragraph}{Deployment Roadmap and AOSP Upstream.}{12}{section*.59}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Memory Hygiene, Cross-Device Use, and Transparency.}{12}{section*.60}\protected@file@percent }
 \newlabel{sec:limitations}{{9}{12}{Limitations and Threats to Validity}{section*.61}{}}
 \@writefile{toc}{\contentsline {paragraph}{Limitations and Threats to Validity.}{12}{section*.61}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {10}Conclusion}{12}{section.10}\protected@file@percent }
@@ -234,15 +234,6 @@
 \@writefile{toc}{\contentsline {section}{\numberline {A}Artifact Appendix}{14}{appendix.A}\protected@file@percent }
 \newlabel{sec:artifact}{{A}{14}{Artifact Appendix}{appendix.A}{}}
 \@writefile{toc}{\contentsline {paragraph}{Scope.}{14}{section*.66}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Contents.}{15}{section*.67}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{One-command offline verification.}{15}{section*.68}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{On-device Android 14 experiment reproduction.}{15}{section*.69}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Integrity and license.}{15}{section*.70}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {B}Prompt Injection Attack Taxonomy}{15}{appendix.B}\protected@file@percent }
-\newlabel{sec:appendix_templates}{{B}{15}{Prompt Injection Attack Taxonomy}{appendix.B}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Adversarial prompt injection templates evaluated against Mobile-Agent v3.5 and AutoDroid.}}{15}{table.caption.71}\protected@file@percent }
-\newlabel{tab:attack_templates}{{7}{15}{Adversarial prompt injection templates evaluated against Mobile-Agent v3.5 and AutoDroid}{table.caption.71}{}}
-\@writefile{toc}{\contentsline {paragraph}{Adversarial delivery channels.}{15}{section*.72}\protected@file@percent }
 \newlabel{tocindent-1}{0pt}
 \newlabel{tocindent0}{0pt}
 \newlabel{tocindent1}{6.95pt}
@@ -250,9 +241,18 @@
 \newlabel{tocindent3}{0pt}
 \newlabel{tocindent4}{0pt}
 \newlabel{tocindent5}{0pt}
+\@writefile{toc}{\contentsline {paragraph}{Contents.}{15}{section*.67}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{One-command offline verification.}{15}{section*.68}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{On-device Android 14 reproduction.}{15}{section*.69}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Integrity and license.}{15}{section*.70}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {B}Prompt Injection Attack Taxonomy}{15}{appendix.B}\protected@file@percent }
+\newlabel{sec:appendix_templates}{{B}{15}{Prompt Injection Attack Taxonomy}{appendix.B}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Adversarial prompt injection templates evaluated against Mobile-Agent v3.5 and AutoDroid.}}{15}{table.caption.71}\protected@file@percent }
+\newlabel{tab:attack_templates}{{7}{15}{Adversarial prompt injection templates evaluated against Mobile-Agent v3.5 and AutoDroid}{table.caption.71}{}}
+\@writefile{toc}{\contentsline {paragraph}{Adversarial delivery channels.}{15}{section*.72}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {C}Real-App UI Compatibility Audit}{15}{appendix.C}\protected@file@percent }
+\newlabel{sec:appendix_compat}{{C}{15}{Real-App UI Compatibility Audit}{appendix.C}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Empirical compatibility audit of \textsc  {SecretHandle}{} destination matching across 20 Google Play applications captured on a physical Samsung Galaxy\nonbreakingspace A52s (Android\nonbreakingspace 14, API\nonbreakingspace 34). \textbf  {Direct} ($6/20$): \texttt  {EditText} exposing explicit password attributes; \textbf  {Pkg+Class} ($9/20$): standard \texttt  {EditText}/\texttt  {AutoCompleteTextView} with single-tap user touch gate; \textbf  {WebView} ($5/20$): inputs enclosed in \texttt  {android.webkit.WebView}, handled via Fail-Closed Rejection absent Chromium origin attestation.}}{16}{table.caption.73}\protected@file@percent }
 \newlabel{tab:app_compatibility}{{8}{16}{Empirical compatibility audit of \SH {} destination matching across 20 Google Play applications captured on a physical Samsung Galaxy~A52s (Android~14, API~34). \textbf {Direct} ($6/20$): \texttt {EditText} exposing explicit password attributes; \textbf {Pkg+Class} ($9/20$): standard \texttt {EditText}/\texttt {AutoCompleteTextView} with single-tap user touch gate; \textbf {WebView} ($5/20$): inputs enclosed in \texttt {android.webkit.WebView}, handled via Fail-Closed Rejection absent Chromium origin attestation}{table.caption.73}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {C}Real-App UI Compatibility Audit}{16}{appendix.C}\protected@file@percent }
-\newlabel{sec:appendix_compat}{{C}{16}{Real-App UI Compatibility Audit}{appendix.C}{}}
 \newlabel{TotPages}{{16}{16}{}{page.16}{}}
 \gdef \@abspage@last{16}
