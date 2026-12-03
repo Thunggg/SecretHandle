@@ -32,19 +32,19 @@ Algorithms~\ref{alg:mint} and~\ref{alg:resolve} give the two transitions the gua
 \State \Return $\Reject$ unless $a=a_H=F_K(\enc(H))$ (constant-time)
 \State $x\gets\mathsf{FreshTargetContext}(V)$
 \State \label{line:resolve:guard}\textbf{if} $z\ne\mathsf{live} \lor t\notin[t_i,t_e) \lor u=0 \lor \tau'\ne\tau$ \textbf{then} \Return $\Reject$
-\State \label{line:resolve:mismatch}\textbf{if} $\Match(d,x)=0$ \textbf{then} $k\gets k+1$; \textbf{if} $k\ge k_{\max}$ \textbf{then} $z\gets\mathsf{revoked}$; \Return $\Reject$
+\State \label{line:resolve:mismatch}\textbf{if} $\Match(d,x)=0$ \textbf{then} atomically $k\gets k+1$; \textbf{if} $k\ge k_{\max}$ \textbf{then} $z\gets\mathsf{revoked}$; \Return $\Reject$
 \State \label{line:resolve:reserve}atomically reserve: $(z,r,u)\gets(\mathsf{reserved},\mathsf{nonce},u-1)$
 \State $\gamma\gets\mathsf{ObtainConfirmation}(c)$
 \State \label{line:resolve:confirm}\textbf{if} $\mathsf{ConfirmOK}(c,\gamma)=0$ \textbf{then} \textbf{if} $u_0 > 1$ \textbf{then} $(z, u) \gets (\mathsf{live}, u + 1)$ \textbf{else} $z \gets \mathsf{consumed}$; \Return $\Reject$
 \State $x'\gets\mathsf{FreshTargetContext}(V)$
 \State \label{line:resolve:revalidate}\textbf{if} $x'\ne x \lor \Match(d,x')=0$ \textbf{then} \textbf{if} $u_0 > 1$ \textbf{then} $(z, u) \gets (\mathsf{live}, u + 1)$ \textbf{else} $z \gets \mathsf{consumed}$; \Return $\Reject$
-\State register redaction obligation for $(V,n,q)$ before delivery; $ok\gets\mathsf{InjectInternal}(V,s)$
-\State \label{line:resolve:finalize}\textbf{if} $ok \land u>0$ \textbf{then} $z\gets\mathsf{live}$ \textbf{else if} $\neg ok \land u_0>1$ \textbf{then} $(z,u)\gets(\mathsf{live},u+1)$ \textbf{else} $\{z\gets\mathsf{consumed};\; \text{wipe } s\}$
-\State wipe local buffers; \Return $ok$ with value-oblivious status
+\State register redaction obligation for $(V,n,q)$ before delivery; $\mathit{st}\gets\mathsf{InjectInternal}(V,s)$
+\State \label{line:resolve:finalize}\textbf{if} $\mathit{st}=\mathsf{OK} \land u>0$ \textbf{then} $z\gets\mathsf{live}$ \textbf{else if} $\mathit{st}=\mathsf{ABORT\_PRE} \land u_0>1$ \textbf{then} $(z,u)\gets(\mathsf{live},u+1)$ \textbf{else} $\{z\gets\mathsf{consumed};\; \text{wipe } s\}$
+\State wipe local buffers; \Return $(\mathit{st}=\mathsf{OK})$ with value-oblivious status
 \end{algorithmic}
 \end{algorithm}
 
-\paragraph{Lifecycle and mutable budget.} The store tracks mutable uses $u$ and retry counter $k$ outside immutable $H$, keeping $a = F_K(\enc(H))$ invariant across multi-use lifecycles ($u_0 > 1$). Reservation decrements $u$ atomically; only aborts occurring before any byte mutates the target buffer refund $u \gets u + 1$. Uncertain post-mutation failures commit $\mathsf{consumed}$ and wipe $s$ (Line~\ref{line:resolve:finalize}), while $k_{\max}=3$ on mismatches (Line~\ref{line:resolve:mismatch}) throttles brute-force retries.
+\paragraph{Lifecycle and mutable budget.} The store tracks mutable uses $u$ and retry counter $k$ outside immutable $H$, keeping $a = F_K(\enc(H))$ invariant across multi-use lifecycles ($u_0 > 1$). Reservation decrements $u$ atomically; only explicit pre-mutation aborts ($\mathit{st}=\mathsf{ABORT\_PRE}$) before any byte mutates the target buffer refund $u \gets u + 1$. Uncertain post-mutation failures ($\mathit{st}=\mathsf{FAIL\_UNCERTAIN}$) commit $\mathsf{consumed}$ and wipe $s$ (Line~\ref{line:resolve:finalize}), while atomic $k \gets k + 1$ with $k_{\max}=3$ on mismatches (Line~\ref{line:resolve:mismatch}) throttles brute-force retries.
 
 \subsection{Upstream AOSP Design vs.\ Stock Android 14 Prototype}
 \label{sec:aosp_vs_stock}

@@ -1,11 +1,32 @@
 \section{Related Work}
 \label{sec:related}
 
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Comparison of mobile secret-handling and agent isolation paradigms across security guarantees and vision GUI support.}
+\label{tab:comparison}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.8cm}ccccc@{}}
+\toprule
+Paradigm / Representative Systems & Enforcement Layer & \shortstack{Zero\\Obs.} & \shortstack{Dest.-\\Bound} & \shortstack{Task-\\Bound} & \shortstack{Single-Use\\Lifecycle} & \shortstack{Vision GUI\\Support} \\
+\midrule
+Dynamic Taint Tracking (TaintDroid \cite{enck2010taintdroid}, DroidScope \cite{yan2012droidscope}) & OS / VM Runtime & \xmark & \xmark & \xmark & \xmark & \xmark \\
+Platform Autofill \& Credential Mgr \cite{androidAutofill,androidCredentialManager} & OS / Application & \xmark & \pmark & \xmark & \xmark & \xmark \\
+Prompt Sanitizers \& Guardrails (Casper \cite{chong2024casper}, PrivacyRestore \cite{zeng2025privacyrestore}) & Model / Proxy & \pmark & \xmark & \xmark & \xmark & \pmark \\
+Detected Placeholders (Zhao et al. \cite{zhao2026anonymization}) & Application / User & \cmark & \xmark & \xmark & \pmark & \cmark \\
+Planner Capability Schemes (CAMEL \cite{debenedetti2025camel}, FIDES \cite{costa2025fides}) & Planner / Tool API & \cmark & \pmark & \pmark & \pmark & \xmark \\
+\midrule
+\textbf{\SH{} (This Work)} & \textbf{OS Reference Monitor} & \textbf{\cmark} & \textbf{\cmark} & \textbf{\cmark} & \textbf{\cmark} & \textbf{\cmark} \\
+\bottomrule
+\multicolumn{7}{@{}p{\textwidth}@{}}{\scriptsize \cmark{} = Fully enforced / guaranteed; \pmark{} = Partial, heuristic, or bypassable under injection; \xmark{} = Unsupported / vulnerable.}
+\end{tabularx}
+\end{table*}
+
 Table~\ref{tab:comparison} summarizes the structural differences across contemporary secret-handling and agent-isolation paradigms. While existing defenses tackle individual aspects of the problem---such as post-hoc taint tracking, heuristic prompt rewriting, or planner-level tool mediation---none simultaneously guarantee zero plaintext observation and destination-bound resolution for vision-driven GUI agents.
 
 \paragraph{Placeholder and anonymization defenses.} Mobile placeholder schemes replace sensitive text with type-preserving tokens and reverse the mapping at entry \cite{zhao2026anonymization}; recent work resolves placeholders locally but is detector-based, session-scoped, and validates index ranges rather than target destinations. We differ fundamentally on mint source (authoritative OS source, not screen scraping), unforgeability, destination-and-task binding, typed lifecycle, and a threat model that includes redirection. Unbound placeholders remain completely vulnerable to Confused Deputy redirection ($30/30$ leakage under Attack~2), whereas \SH{} prevents redirection at the OS boundary.
 
-\paragraph{Capability and isolation approaches.} Planner-side capability schemes and dual-model patterns hide values from planners in tool-calling settings \cite{debenedetti2025camel,costa2025fides}; isolation designs restrict tool permissions \cite{bagdasarian2024airgap,wu2025isolategpt,shi2025progent}. Recent mobile-OS architectures such as Aura~\cite{zou2026aura} enforce intent-centric isolation for Android GUI agents; \SH{} complements such OS designs by specifically governing opaque secret capabilities, UI field binding, and post-entry observation closure. Other systems operate in planning or tool layers rather than where raw secrets cross screen pixels and accessibility views.
+\paragraph{Capability and isolation approaches.} Planner-side capability schemes and dual-model patterns hide values from planners in tool-calling settings \cite{debenedetti2025camel,costa2025fides}; isolation designs restrict tool permissions \cite{bagdasarian2024airgap,wu2025isolategpt,shi2025progent}. Recent mobile-OS architectures such as Aura~\cite{zou2026aura} enforce intent-centric isolation for Android GUI agents; \SH{} complements such OS designs by specifically governing opaque secret capabilities, UI field binding, and post-entry observation closure. Recent mobile-agent safety benchmarks~\cite{lee2026mobilesafetybench} and multi-factor studies~\cite{liu2026mfa} show single-principal GUI automation collapses factor separation without OS secret mediation.
 
 \paragraph{Prompt sanitizers.} Detection-and-rewrite schemes suppress sensitive spans in prompts \cite{siyan2025papillon,zeng2025privacyrestore,chong2024casper}. They reduce model-side exposure but lack destination binding and OS enforcement. Furthermore, prompt sanitization is probabilistic: adversarial formatting and obfuscation can evade detection filters.
 

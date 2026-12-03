@@ -2,7 +2,7 @@
 %%% Do NOT edit. File created by BibTeX with style
 %%% ACM-Reference-Format-Journals [18-Jan-2012].
 
-\begin{thebibliography}{52}
+\begin{thebibliography}{55}
 
 %%% ====================================================================
 %%% NOTE TO THE USER: you can override these defaults by providing
@@ -416,6 +416,18 @@
 \href{https://doi.org/10.17487/RFC2104}{doi:\nolinkurl{10.17487/RFC2104}}
 
 
+\bibitem[Lee et~al\mbox{.}(2026)]%
+        {lee2026mobilesafetybench}
+\bibfield{author}{\bibinfo{person}{Juyong Lee}, \bibinfo{person}{Dongyoon
+  Hahm}, \bibinfo{person}{June~Suk Choi}, \bibinfo{person}{W.~Bradley Knox},
+  {and} \bibinfo{person}{Kimin Lee}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{{MobileSafetyBench}: Evaluating Safety of
+  Autonomous Agents in Mobile Device Control}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence (AAAI)}}, Vol.~\bibinfo{volume}{40}.
+\newblock
+
+
 \bibitem[Li et~al\mbox{.}(2014)]%
         {li2014trustui}
 \bibfield{author}{\bibinfo{person}{Wenhao Li}, \bibinfo{person}{Mingyang Ma},
@@ -439,6 +451,21 @@
   Web Agents for Privacy Leakage}. In \bibinfo{booktitle}{\emph{Proceedings of
   the International Conference on Learning Representations (ICLR)}}.
 \newblock
+
+
+\bibitem[Liu and Huang(2026)]%
+        {liu2026mfa}
+\bibfield{author}{\bibinfo{person}{Yimeng Liu} {and} \bibinfo{person}{Hua
+  Huang}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{{WiP}: Characterizing and Defending Against
+  Mobile-Agent-Driven {MFA} Automation}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2609.02154}}
+  (\bibinfo{year}{2026}).
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2609.02154}
+\showURL{%
+\tempurl}
 
 
 \bibitem[Lodderstedt et~al\mbox{.}(2025)]%
@@ -652,6 +679,26 @@
 \url{https://www.ndss-symposium.org/ndss-paper/isolategpt-an-execution-isolation-architecture-for-llm-based-agentic-systems/}
 \showURL{%
 \tempurl}
+
+
+\bibitem[Xu et~al\mbox{.}(2026)]%
+        {xu2026mobileagentv35}
+\bibfield{author}{\bibinfo{person}{Haiyang Xu}, \bibinfo{person}{Xi Zhang},
+  \bibinfo{person}{Haowei Liu}, \bibinfo{person}{Junyang Wang},
+  \bibinfo{person}{Zhaozai Zhu}, \bibinfo{person}{Shengjie Zhou},
+  \bibinfo{person}{Xuhao Hu}, \bibinfo{person}{Feiyu Gao},
+  \bibinfo{person}{Junjie Cao}, \bibinfo{person}{Zihua Wang},
+  \bibinfo{person}{Zhiyuan Chen}, \bibinfo{person}{Jitong Liao},
+  \bibinfo{person}{Qi Zheng}, \bibinfo{person}{Jiahui Zeng},
+  \bibinfo{person}{Ze Xu}, \bibinfo{person}{Shuai Bai},
+  \bibinfo{person}{Junyang Lin}, \bibinfo{person}{Jingren Zhou}, {and}
+  \bibinfo{person}{Ming Yan}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{Mobile-Agent-v3.5: Multi-platform Fundamental {GUI}
+  Agents}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2602.16855}}
+  (\bibinfo{year}{2026}).
+\newblock
+\href{https://doi.org/10.48550/arXiv.2602.16855}{doi:\nolinkurl{10.48550/arXiv.2602.16855}}
 
 
 \bibitem[Yan and Yin(2012)]%
