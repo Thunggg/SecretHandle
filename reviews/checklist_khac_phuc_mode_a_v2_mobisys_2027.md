@@ -40,7 +40,7 @@ Trước khi sửa, đã xuất ảnh PNG trực tiếp từ [`main.pdf`](file:/
 ---
 
 ## Nhóm S — Nên làm thêm nếu kịp trước khi nộp (tùy chọn)
-- [ ] **S1 — Chạy lại `RQ6` A52s với thứ tự ngẫu nhiên & warm-cache:** Bỏ qua do điện thoại hiện đã rút cáp.
+- [x] **S1 — Chạy lại `RQ6` A52s với thứ tự ngẫu nhiên & warm-cache:** Đã chạy lại trên Galaxy A52s (`SM-A528B`, `R5CT12BJG5Y`) qua `tools/run_p1_a52s_suite.py --warm-rq6` (interleaved `B3/B0` vs `B0/B3`, warm-up 2 vòng/app, scroll đối xứng, kiểm tra `pidof com.secrethandle.b3` = `16390` mỗi lượt B3): `120–537` frames/app, `p50` `5–7 ms` ($\Delta\text{p50}\in[-1,+1]\,\text{ms}$, `0.0 ms` ở 8/10 app), `p95` `6–10 ms` ($\Delta\text{p95}\in[-1,+3]\,\text{ms}$, `0.0 ms` ở 7/10 app; `Messages` từ `73->15 ms` thành `9->9 ms`; `Gallery` từ `+9 ms` xuống `+3 ms` `6->9 ms`), `Δp99 ∈ [-2,+2] ms`, per-PID CPU `4.0%` median (`1.0–9.0%` steady / `17.8%` mẫu đầu post-rebind, RSS `46–52 MB`). Đã cập nhật `output/physical_rq6_10apps_a52s.json`, `ai_review_bundle/evidence_logs_all.json` và `mobisys/sections/evidence.tex`.
 - [ ] **S2 — Tách bảng gọn cho `RQ5`:** Giữ dạng tiểu mục `(1)–(4)` trong văn bản để tránh bảng float tràn sang Trang 13.
 - [x] **S3 — Kiểm tra thêm citation 2026:** Đã xác minh đầy đủ thông tin và thêm **GhostEI-Bench (ICLR 2026)** (`chen2026ghostei`) vào `§8 Related Work` & `references_verified.bib` (chưa thêm MATE do chưa xác minh đủ danh sách đồng tác giả).
 - [ ] **S4 — (Nếu tự thao tác gửi OTP trên điện thoại):** Bỏ qua theo lựa chọn trước đó của tác giả.
@@ -49,7 +49,7 @@ Trước khi sửa, đã xuất ảnh PNG trực tiếp từ [`main.pdf`](file:/
 
 ## Nhóm H — Hậu cần & Kiểm tra cuối trước khi bấm nộp HotCRP (`04/12/2026 23:59 AoE`)
 - [x] Sau khi sửa xong Nhóm M (và S3), biên dịch sạch 5 lượt (`xelatex --disable-installer` + `bibtex`), xác nhận **nội dung chính (`§1–§10` + `Acknowledgments`) $\le 12$ trang**, `0 Overfull \hbox`, `0 Undefined`.
-- [x] Chạy `pdfinfo` (`612 x 792 pts`, `17` trang), `pdffonts` (`10/10 emb: yes`), `manuscript_check.py` (`PASS`), `0` dấu `[?]`/`??`, và đồng bộ [ai_review_bundle](file:///e:/NCKH/SecretHandle/ai_review_bundle).
+- [x] Chạy `pdfinfo` (`612 x 792 pts`, `16` trang), `pdffonts` (`10/10 emb: yes`), `manuscript_check.py` (`PASS`), `0` dấu `[?]`/`??`, khớp SHA-256 PDF & `.bib`, và đồng bộ [ai_review_bundle](file:///e:/NCKH/SecretHandle/ai_review_bundle).
 - [ ] Mở xem trực quan bản mới nhất trên **Adobe Acrobat** và chạy kiểm tra HotCRP format checker khi upload.
 - [ ] **GitHub Artifact (`https://github.com/SecretHandle/SecretHandle`):** `git commit` + `push` bản mới nhất (đảm bảo có đủ `run_p1_a52s_suite.py`, `eval_sms_regex.py`, `BenchmarkRunner.java`, system prompts agent, và note trong `README` phân biệt log archived JSON vs. EC2 aggregate); kiểm tra truy cập bằng trình duyệt ẩn danh (*incognito*).
 - [ ] **HotCRP (`https://mobisys27.hotcrp.com/`):**

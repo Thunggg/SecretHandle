@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  3 DEC 2026 16:19
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  3 DEC 2026 16:38
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -907,12 +907,13 @@ Package: balance 1999/02/23 4.3 (PWD)
 ) Excluding comment 'screenonly' Include comment 'printonly' Include comment 'anonsuppress' (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count374
-) (main.aux)
+)
+No file main.aux.
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/nxlmi/m/it on input line 52.
 LaTeX Font Info:    Trying to load font information for OML+nxlmi on input line 52.
- (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/newtx\omlnxlmi.fd
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/newtx\omlnxlmi.fd
 File: omlnxlmi.fd 2013/11/19 Fontinst v1.933 font definitions for OML/nxlmi.
 )
 LaTeX Font Info:    ... okay on input line 52.
@@ -1234,11 +1235,7 @@ LaTeX Font Info:    Font shape `OT1/LinuxBiolinumT-TLF/m/n' will be
 
 Underfull \vbox (badness 1205) has occurred while \output is active []
 
- (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\se-pdfdoc.def
-File: se-pdfdoc.def 2019/11/29 v1.12 stringenc: PDFDocEncoding
-) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\se-utf8.def
-File: se-utf8.def 2019/11/29 v1.12 stringenc: UTF-8
-) [1.1{C:/Users/ASUS/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_25tcsq.enc}{C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_76gpa5.enc}
+ [1.1{C:/Users/ASUS/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_25tcsq.enc}{C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_76gpa5.enc}
 
 {C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_nh77jq.enc}{C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_ncsllp.enc}{C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_7grukw.enc}{C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/inconsolata/i4-t1-4.enc}{C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_oexx6f.enc}{C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_naooyc.enc}]
 
@@ -1688,12 +1685,12 @@ LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/sc' will be
 
 Package natbib Warning: Citation `zhao2026anonymization' on page 8 undefined on input line 34.
 
-<../figures/b3_redacted_shade.png, id=132, 578.16pt x 234.1548pt>
+<../figures/b3_redacted_shade.png, id=131, 578.16pt x 234.1548pt>
 File: ../figures/b3_redacted_shade.png Graphic file (type png)
 <use ../figures/b3_redacted_shade.png>
 Package pdftex.def Info: ../figures/b3_redacted_shade.png  used on input line 46.
 (pdftex.def)             Requested size: 120.57027pt x 48.83095pt.
-<../figures/b3_masked_sms.png, id=134, 433.62pt x 397.485pt>
+<../figures/b3_masked_sms.png, id=133, 433.62pt x 397.485pt>
 File: ../figures/b3_masked_sms.png Graphic file (type png)
 <use ../figures/b3_masked_sms.png>
 Package pdftex.def Info: ../figures/b3_masked_sms.png  used on input line 51.
@@ -1762,33 +1759,13 @@ Underfull \hbox (badness 7576) in paragraph at lines 73--74
 Package natbib Warning: Citation `rawles2024androidworld' on page 10 undefined on input line 76.
 
 
-Underfull \hbox (badness 1910) in paragraph at lines 76--77
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) dar, Gallery, Recorder, Draw, Cam-era2, Set-tings, SMS,
+Underfull \hbox (badness 10000) in paragraph at lines 76--77
+\T1/LinuxLibertineT-TLF/m/n/10 (+20) ($\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 0\OML/nxlmi/m/it/10 :\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 0%$ \T1/LinuxLibertineT-TLF/m/n/10 (+20) block) with $\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 0\LMS/ntxsy/m/n/10 ù\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 10$ \T1/LinuxLibertineT-TLF/m/n/10 (+20) vis-i-ble false-positive over-
  []
 
 
-Underfull \hbox (badness 7777) in paragraph at lines 76--77
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) Con-tacts), $\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 100%$ \T1/LinuxLibertineT-TLF/m/n/10 (+20) ($\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 50\LMS/ntxsy/m/n/10 ù\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 50$\T1/LinuxLibertineT-TLF/m/n/10 (+20) ) of touches passed through
- []
-
-
-Underfull \hbox (badness 2680) in paragraph at lines 76--77
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) sup-pressed heuris-tic check, \T1/zi4/m/n/10 overlay_detected=false\T1/LinuxLibertineT-TLF/m/n/10 (+20) ).
- []
-
-
-Underfull \hbox (badness 3930) in paragraph at lines 76--77
-\T1/zi4/m/n/10 Clock\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 Notes\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 Calendar\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 Gallery\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 Camera\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 Messages\T1/LinuxLibertineT-TLF/m/n/10 (+20) ,
- []
-
-
-Underfull \hbox (badness 2253) in paragraph at lines 76--77
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) Clock, Notes, and Cal-en-dar; \T1/zi4/m/n/10 Gallery $\LMS/ntxsy/m/n/10 œ\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 9 []$ \T1/LinuxLibertineT-TLF/m/n/10 (+20) to $\OT1/LinuxLibertineT-TLF/m/n/10 (+20) 15 []$
- []
-
-
-Underfull \hbox (badness 1584) in paragraph at lines 76--77
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) B0 cold-start warmup). Per-PID \T1/zi4/m/n/10 com.secrethandle.b3
+Underfull \hbox (badness 2884) in paragraph at lines 76--77
+\T1/LinuxLibertineT-TLF/m/n/10 (+20) lays (\T1/zi4/m/n/10 SMS_Benign\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 Contacts \T1/LinuxLibertineT-TLF/m/n/10 (+20) sup-pressed one heuris-tic
  []
 
 
@@ -1817,6 +1794,9 @@ Underfull \hbox (badness 1558) in paragraph at lines 83--84
  []
 
 
+Underfull \vbox (badness 2698) has occurred while \output is active []
+
+
 Underfull \hbox (badness 1184) in paragraph at lines 85--86
 \T1/LinuxLibertineT-TLF/m/n/10 (+20) UIs and web ori-gins: (1) \T1/zi4/m/n/10 Vault.revealFallback \T1/LinuxLibertineT-TLF/m/n/10 (+20) pairs
  []
@@ -1836,54 +1816,31 @@ LaTeX Warning: Reference `sec:appendix_compat' on page 10 undefined on input lin
 LaTeX Warning: Reference `tab:app_compatibility' on page 10 undefined on input line 88.
 
 
-Underfull \hbox (badness 2469) in paragraph at lines 88--89
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) Dis-cord) ex-posed \T1/zi4/m/n/10 EditText \T1/LinuxLibertineT-TLF/m/n/10 (+20) pass-word cues; (2) \T1/LinuxLibertineT-TLF/b/n/10 (+20) Pack-
- []
-
-
-Underfull \hbox (badness 1237) in paragraph at lines 88--89
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) Browser, Bi-nance, Gmail GMS Sign-In, GitHub OAuth
- []
-
-
-Underfull \hbox (badness 4266) in paragraph at lines 88--89
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) trig-ger-ing fail-closed re-jec-tion ab-sent Chromium ori-
- []
-
-
-Underfull \hbox (badness 6641) in paragraph at lines 88--89
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) gin at-tes-ta-tion. Three apps na-tively del-e-gated auth
- []
-
-
-Underfull \hbox (badness 4266) in paragraph at lines 88--89
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) across pack-ages (\T1/zi4/m/n/10 Gmail $\LMS/ntxsy/m/n/10 !$ \T1/zi4/m/n/10 com.google.android.gms\T1/LinuxLibertineT-TLF/m/n/10 (+20) ;
- []
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 88--89
-\T1/zi4/m/n/10 SoundCloud $\LMS/ntxsy/m/n/10 !$ \T1/zi4/m/n/10 com.android.chrome\T1/LinuxLibertineT-TLF/m/n/10 (+20) ; \T1/zi4/m/n/10 GitHub $\LMS/ntxsy/m/n/10 !$
+\T1/LinuxLibertineT-TLF/m/n/10 (+20) Chromium ori-gin at-tes-ta-tion. Three apps del-e-gated
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 88--89
-\T1/zi4/m/n/10 com.coccoc.trinhduyet\T1/LinuxLibertineT-TLF/m/n/10 (+20) ); \T1/zi4/m/n/10 com.VCB \T1/LinuxLibertineT-TLF/m/n/10 (+20) blocked De-vel-
+Underfull \hbox (badness 1603) in paragraph at lines 88--89
+\T1/LinuxLibertineT-TLF/m/n/10 (+20) auth cross-package (\T1/zi4/m/n/10 Gmail$\LMS/ntxsy/m/n/10 !$\T1/zi4/m/n/10 gms\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 SoundCloud$\LMS/ntxsy/m/n/10 !$\T1/zi4/m/n/10 chrome\T1/LinuxLibertineT-TLF/m/n/10 (+20) ,
  []
+
+
+LaTeX Warning: Reference `tab:app_compatibility' on page 10 undefined on input line 92.
+
+
+LaTeX Warning: Reference `tab:app_compatibility' on page 10 undefined on input line 92.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+LaTeX Warning: Reference `sec:limitations' on page 10 undefined on input line 107.
 
 
 Underfull \vbox (badness 2698) has occurred while \output is active []
 
- [10.10]
-
-LaTeX Warning: Reference `tab:app_compatibility' on page 11 undefined on input line 92.
-
-
-LaTeX Warning: Reference `tab:app_compatibility' on page 11 undefined on input line 92.
-
-
-LaTeX Warning: Reference `sec:limitations' on page 11 undefined on input line 107.
-
-) (sections/related_work.tex
+ [10.10]) (sections/related_work.tex
 
 Package natbib Warning: Citation `enck2010taintdroid' on page 11 undefined on input line 22.
 
@@ -2107,15 +2064,15 @@ Underfull \hbox (badness 2181) in paragraph at lines 5--6
 \T1/LinuxLibertineT-TLF/m/n/10 (+20) (2) \T1/LinuxLibertineT-TLF/b/n/10 (+20) Hard-ware Key-store Root: \T1/LinuxLibertineT-TLF/m/n/10 (+20) Keys re-side in Trust-
  []
 
-[11.11]
 
-LaTeX Warning: Reference `sec:artifact' on page 12 undefined on input line 8.
+LaTeX Warning: Reference `sec:artifact' on page 11 undefined on input line 8.
 
 
 Underfull \hbox (badness 3547) in paragraph at lines 8--9
 \T1/LinuxLibertineT-TLF/m/n/10 (+20) All runs use syn-thetic ca-naries, lo-cal test har-nesses
  []
 
+[11.11]
 
 LaTeX Warning: Reference `fig:b3' on page 12 undefined on input line 12.
 
@@ -2515,12 +2472,11 @@ Class acmart Warning: Some images may lack descriptions.
 (acmart)              ACM is committed to complying with the upcoming US ADA https://accessiblyapp.com/accessibility-compliance/ada/ and European Accessibility Act (EAA) https://accessiblyapp.com/accessibility-compliance/eaa/ regulations by actively working to ensure our publications and application services are accessible to individuals with disabilities, adhering to the WCAG guidelines to provide a seamless experience for all users, and regularly reviewing our accessibility practices to maintain compliance with evolving standards. 
 (acmart)              To this end, we strongly encourage our authors to provide alternative text and captions for images and multimedia content. It is also important to optimize color contrast for the visually impaired. Taking these important steps when creating your papers will ensure that the widest possible audience can ingest your work..
 
-[15.15] [16.16]
-
-LaTeX Warning: Hook 'shipout/lastpage' executed on wrong page (1 not 16).
-               Rerun to correct this.
-
-(main.aux
+[15.15] [16.16] (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\se-pdfdoc.def
+File: se-pdfdoc.def 2019/11/29 v1.12 stringenc: PDFDocEncoding
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\se-utf8.def
+File: se-utf8.def 2019/11/29 v1.12 stringenc: UTF-8
+) [17.16] (main.aux
 
 Package natbib Warning: Citation(s) may have changed.
 (natbib)                Rerun to get citations correct.
@@ -2538,6 +2494,9 @@ LaTeX Warning: There were undefined references.
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
 
+LaTeX Warning: Temporary extra page added at the end. Rerun to get it removed.
+
+
 Package rerunfilecheck Warning: File `main.out' has changed.
 (rerunfilecheck)                Rerun to get outlines right
 (rerunfilecheck)                or use package `bookmark'.
@@ -2547,17 +2506,17 @@ Package rerunfilecheck Info: Checksums for `main.out':
 (rerunfilecheck)             After:  D36B6639E942603514CB7674187BAF78;2959.
  ) 
 Here is how much of TeX's memory you used:
- 45252 strings out of 467871
- 1001077 string characters out of 5418860
- 1549680 words of memory out of 5000000
- 71900 multiletter control sequences out of 15000+600000
- 940316 words of font info for 824 fonts, out of 8000000 for 9000
+ 45254 strings out of 467871
+ 1001142 string characters out of 5418860
+ 1541188 words of memory out of 5000000
+ 71901 multiletter control sequences out of 15000+600000
+ 940589 words of font info for 826 fonts, out of 8000000 for 9000
  1302 hyphenation exceptions out of 8191
- 90i,13n,131p,2383b,1008s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,13n,131p,2213b,1008s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/inconsolata/Inconsolata-zi4b.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/LibertineMathMI.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/LibertineMathMI5.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/LibertineMathMI7.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/LibertineMathRM.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/libertine/LinBiolinumT.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/libertine/LinBiolinumTB.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/libertine/LinLibertineT.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/libertine/LinLibertineTB.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/libertine/LinLibertineTI.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/NewTXMI.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/txexs.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/txmiaX.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/txsym.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/txsys.pfb>
-Output written on main.pdf (16 pages, 777399 bytes).
+Output written on main.pdf (17 pages, 777702 bytes).
 PDF statistics:
- 466 PDF objects out of 1000 (max. 8388607)
+ 469 PDF objects out of 1000 (max. 8388607)
  178 named destinations out of 1000 (max. 500000)
  179243 words of extra memory for PDF output out of 184870 (max. 10000000)
 
