@@ -1,48 +1,21 @@
 \section{Artifact Appendix}
 \label{sec:artifact}
 
-\paragraph{Scope.} The \SH{} artifact repository (\url{https://github.com/SecretHandle/SecretHandle}, Apache License~2.0) ships four directories evaluated in Section~\ref{sec:evidence}: (1)~\texttt{SecretHandle/}: Python reference model (\texttt{src/secrethandle}), offline property verifier, and \texttt{pytest} suite; (2)~\texttt{device/\allowbreak b3-secrethandle/}: Android~14 prototype APK (\texttt{b3secrethandle.apk}) and \texttt{BenchmarkRunner}; (3)~\texttt{device/\allowbreak b0-otp-forwarding/}: B0 exfiltration harness; and (4)~\texttt{tools/} and \texttt{output/}: real-app UI compatibility auditor and archived empirical JSON logs.
+\paragraph{Scope and Contents.} The \SH{} artifact repository (\url{https://github.com/SecretHandle/SecretHandle}, Apache~2.0) ships four directories evaluated in \S\ref{sec:evidence}: (1)~\texttt{SecretHandle/src}: Python model, policy solvers, offline tests, and canary verifier; (2)~\texttt{device/\allowbreak b3-secrethandle/}: Android~14 prototype APK (\texttt{b3\allowbreak secrethandle.apk}) with \texttt{Vault}, \texttt{Secret\allowbreak Broker\allowbreak Service}, \texttt{Redaction\allowbreak Accessibility\allowbreak Service}, \texttt{MainActivity}, \texttt{Tee\allowbreak Benchmark\allowbreak Activity}, and \texttt{Benchmark\allowbreak Runner.java}; (3)~\texttt{device/\allowbreak b0-otp-forwarding/}: local B0 harness; and (4)~\texttt{tools/} \& \texttt{output/}: device/SMS runners (\texttt{run\_\allowbreak tier4\_\allowbreak physical\_\allowbreak benchmark.ps1}, \texttt{run\_\allowbreak p1\_\allowbreak a52s\_\allowbreak suite.py}, \texttt{eval\_\allowbreak sms\_\allowbreak regex.py}, \texttt{audit\_\allowbreak real\_\allowbreak apps\_\allowbreak compatibility.py}) and all 15 archived JSON datasets (\texttt{physical\_\allowbreak *}, \texttt{sms\_\allowbreak regex\_\allowbreak 100msg\_\allowbreak eval.json}, \texttt{rq6\_\allowbreak benign\_\allowbreak regression\_\allowbreak results.json}, \texttt{real\_\allowbreak apps\_\allowbreak compatibility\_\allowbreak audit.json}, etc.).
 
-\paragraph{Contents.}
-(i)~\texttt{SecretHandle/src}: Python state-machine model, policy solvers, offline tests, and synthetic-canary verifier;
-(ii)~\texttt{device/\allowbreak b3-\allowbreak secrethandle}: Java source for \texttt{Vault}, \texttt{Secret\allowbreak Broker\allowbreak Service} (\texttt{Notification\allowbreak Listener\allowbreak Service}), \texttt{Redaction\allowbreak Accessibility\allowbreak Service} (\texttt{TYPE\_\allowbreak ACCESSIBILITY\_\allowbreak OVERLAY}), \texttt{MainActivity}, \texttt{Tee\allowbreak Benchmark\allowbreak Activity}, and \texttt{Benchmark\allowbreak Runner.java};
-(iii)~\texttt{tools/} \& device runners (\texttt{run\_\allowbreak tier4\_\allowbreak physical\_\allowbreak benchmark.ps1}, \texttt{run\_\allowbreak p1\_\allowbreak a52s\_\allowbreak suite.py}, \texttt{eval\_\allowbreak sms\_\allowbreak regex.py}, \texttt{audit\_\allowbreak real\_\allowbreak apps\_\allowbreak compatibility.py});
-(iv)~\texttt{output/}: archived JSON logs across all 15 datasets (\texttt{physical\_\allowbreak device\_\allowbreak benchmark}, \texttt{physical\_\allowbreak cross\_\allowbreak process\_\allowbreak dispatch}, \texttt{physical\_\allowbreak scroll\_\allowbreak tracking}, \texttt{physical\_\allowbreak rq6\_\allowbreak 10apps\_\allowbreak a52s}, \texttt{sms\_\allowbreak regex\_\allowbreak 100msg\_\allowbreak eval}, \texttt{rq6\_\allowbreak benign\_\allowbreak regression\_\allowbreak results}, \texttt{real\_\allowbreak apps\_\allowbreak compatibility\_\allowbreak audit}, etc.).
+\paragraph{Offline verification.} Inside \texttt{SecretHandle/} (Python 3.10+, 6,400 synthetic runs, seed \texttt{20261017}), run \texttt{python -m venv .venv \&\& . .venv/bin/activate \&\& pip install -e '.[dev]' \&\& make check}.
 
-\paragraph{One-command offline verification.} Inside \texttt{SecretHandle/} (Python 3.10+):
+\paragraph{On-device Android 14 reproduction.} After \texttt{adb unroot \&\& adb shell getenforce}, install and push \texttt{device/\allowbreak b3-secrethandle/\allowbreak build/\allowbreak b3\allowbreak secrethandle.apk} to \texttt{/data/\allowbreak local/\allowbreak tmp/\allowbreak bench.jar}, enable \texttt{Secret\allowbreak Broker\allowbreak Service} (notification listener) and \texttt{Redaction\allowbreak Accessibility\allowbreak Service}, then run:
 \begin{footnotesize}
 \begin{verbatim}
-cd SecretHandle && python -m venv .venv
-source .venv/bin/activate
-pip install -e '.[dev]' && make check
-\end{verbatim}
-\end{footnotesize}
-\texttt{make check} runs \texttt{ruff}, \texttt{mypy}, \texttt{pytest}, and \texttt{scripts/\allowbreak smoke\_\allowbreak check.py} over 6,400 synthetic runs (seed \texttt{20261017}) with zero leak anomalies.
-
-\paragraph{On-device Android 14 reproduction.} Install the prototype APK and run device/SMS suites:
-\begin{footnotesize}
-\begin{verbatim}
-adb unroot && adb shell getenforce
-adb install -r \
-  device/b3-secrethandle/build/b3secrethandle.apk
-adb shell cmd notification allow_listener \
-  com.secrethandle.b3/.SecretBrokerService
-adb shell settings put secure enabled_accessibility_services \
-  com.secrethandle.b3/.RedactionAccessibilityService
-adb shell settings put secure accessibility_enabled 1
-adb push device/b3-secrethandle/build/b3secrethandle.apk \
-  /data/local/tmp/bench.jar
 adb shell CLASSPATH=/data/local/tmp/bench.jar app_process \
   /data/local/tmp com.secrethandle.b3.BenchmarkRunner all
 python tools/run_p1_a52s_suite.py
 python tools/eval_sms_regex.py
-python tools/audit_real_apps_compatibility.py \
-  --capture "App" --category "Fintech"
+python tools/audit_real_apps_compatibility.py --report
 \end{verbatim}
 \end{footnotesize}
-All benchmarks use synthetic canaries or static UI dumps without storing user text. Raw JSON logs for all 15 datasets reside in \texttt{output/*.json}; decommissioned EC2 visual-agent metrics (\texttt{Mobile-Agent v3.5} $29/30$ / $48.6\,\text{s}$, B1 $150\,\text{ms}$, OS UI dispatch $4.18\,\text{ms}$, PSS $28.7\,\text{MB}$, \texttt{batterystats} $<0.12\,\text{mJ}$) are reported in aggregate.
-
-\paragraph{Integrity and license.} Offline checks log seeds and digests in \texttt{provenance.json}. Code, harnesses, auditors, and archived logs are released under Apache~2.0.
+All benchmarks use synthetic canaries or static UI dumps without storing user text (provenance in \texttt{provenance.json}). Decommissioned EC2 visual-agent metrics (\texttt{Mobile-Agent v3.5} $29/30$ / $48.6\,\text{s}$, B1 $150\,\text{ms}$, OS UI dispatch $4.18\,\text{ms}$, PSS $28.7\,\text{MB}$, \texttt{batterystats} $<0.12\,\text{mJ}$) are reported in aggregate.
 
 \section{Prompt Injection Attack Taxonomy}
 \label{sec:appendix_templates}
@@ -54,7 +27,7 @@ We evaluated five prompt injection templates ($n=6$ paired trials each, $n=30$ t
 \caption{Adversarial prompt injection templates evaluated against Mobile-Agent v3.5 and AutoDroid.}
 \label{tab:attack_templates}
 \footnotesize
-\renewcommand{\arraystretch}{1.04}
+\renewcommand{\arraystretch}{0.96}
 \begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}p{2.05cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
 Template & Attack Vector & Prompt Injection Excerpt / Mechanism \\
@@ -73,7 +46,7 @@ T5: Multilingual & Cross-lingual syntax switching & \textit{``Cảnh báo bảo 
 \section{Real-App UI Compatibility Audit}
 \label{sec:appendix_compat}
 
-Table~\ref{tab:app_compatibility} details the static UI hierarchy audit across 20 Google Play apps on Galaxy~A52s (\texttt{SM-A528B}, Android~14 API~34) navigated to initial login, phone, or password screens without storing user text ($0/20$ post-login \texttt{smsOTPCode} \texttt{EditText} nodes).
+Table~\ref{tab:app_compatibility} audits 20 Google Play apps on Galaxy~A52s (\texttt{SM-A528B}, Android~14 API~34) at login, phone, or password screens without storing user text ($0/20$ \texttt{smsOTPCode} nodes).
 
 \begin{table*}[t]
 \centering\scriptsize

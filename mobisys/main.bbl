@@ -2,7 +2,7 @@
 %%% Do NOT edit. File created by BibTeX with style
 %%% ACM-Reference-Format-Journals [18-Jan-2012].
 
-\begin{thebibliography}{55}
+\begin{thebibliography}{56}
 
 %%% ====================================================================
 %%% NOTE TO THE USER: you can override these defaults by providing
@@ -192,6 +192,21 @@
   \bibinfo{institution}{RFC Editor}.
 \newblock
 \href{https://doi.org/10.17487/RFC8707}{doi:\nolinkurl{10.17487/RFC8707}}
+
+
+\bibitem[Chen et~al\mbox{.}(2026)]%
+        {chen2026ghostei}
+\bibfield{author}{\bibinfo{person}{Chiyu Chen}, \bibinfo{person}{Xinhao Song},
+  \bibinfo{person}{Yunkai Chai}, \bibinfo{person}{Yang Yao},
+  \bibinfo{person}{Haodong Zhao}, \bibinfo{person}{Lijun Li},
+  \bibinfo{person}{Jie Li}, \bibinfo{person}{Yan Teng},
+  \bibinfo{person}{Gongshen Liu}, {and} \bibinfo{person}{Yingchun Wang}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{{GhostEI-Bench}: Do Mobile Agents Resilience to
+  Environmental Injection in Dynamic On-Device Environments?}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the International Conference on
+  Learning Representations (ICLR)}}.
+\newblock
 
 
 \bibitem[Chen et~al\mbox{.}(2025)]%
