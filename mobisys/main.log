@@ -2110,79 +2110,9 @@ Underfull \hbox (badness 1147) in paragraph at lines 4--143
 Processing 'acks' comment.
 \openout3 = `comment.cut'.
 
- Comment 'acks' writing to comment.cut. Straight input of comment.cut. (comment.cut) [12.12] (main.bbl
-LaTeX Info: Redefining \tempurl on input line 64.
-LaTeX Info: Redefining \tempurl on input line 78.
-LaTeX Info: Redefining \tempurl on input line 92.
-LaTeX Info: Redefining \tempurl on input line 107.
-LaTeX Info: Redefining \tempurl on input line 121.
-LaTeX Info: Redefining \tempurl on input line 135.
-LaTeX Info: Redefining \tempurl on input line 180.
+ Comment 'acks' writing to comment.cut. Straight input of comment.cut. (comment.cut) [12.12] (main.bbl) (sections/artifact.tex
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-Underfull \hbox (badness 1490) in paragraph at lines 276--282
-[]\T1/LinuxLibertineT-TLF/m/n/8 (+20) Edoardo Debenedetti, Ilia Shu-mailov, Tianqi Fan, Jamie Hayes,
- []
-
-LaTeX Info: Redefining \tempurl on input line 296.
-LaTeX Info: Redefining \tempurl on input line 339.
-
-Underfull \hbox (badness 4193) in paragraph at lines 332--342
-\T1/LinuxLibertineT-TLF/m/n/8 (+20) Jaeyeon Jung, Patrick Mc-Daniel, and An-mol N. Sheth. 2010.
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 332--342
-\T1/LinuxLibertineT-TLF/m/n/8 (+20) Taint-Droid: An Information-Flow Track-ing Sys-tem for Re-
- []
-
-
-Underfull \hbox (badness 6944) in paragraph at lines 332--342
-\T1/LinuxLibertineT-TLF/m/n/8 (+20) al-time Pri-vacy Mon-i-tor-ing on Smart-phones. In \T1/LinuxLibertineT-TLF/m/it/8 (+20) 9th USENIX
- []
-
-
-Underfull \hbox (badness 5189) in paragraph at lines 332--342
-\T1/LinuxLibertineT-TLF/m/it/8 (+20) Sym-po-sium on Op-er-at-ing Sys-tems De-sign and Im-ple-men-ta-tion\T1/LinuxLibertineT-TLF/m/n/8 (+20) .
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 332--342
-[]$\T1/LinuxLibertineT-TLF/m/n/8 (+20) https : / / www . usenix . org / conference / osdi10 / taintdroid -[] information -[]
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [13.13
-
-]
-LaTeX Info: Redefining \tempurl on input line 481.
-LaTeX Info: Redefining \tempurl on input line 565.
-LaTeX Info: Redefining \tempurl on input line 580.
-LaTeX Info: Redefining \tempurl on input line 633.
-LaTeX Info: Redefining \tempurl on input line 650.
-LaTeX Info: Redefining \tempurl on input line 664.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-LaTeX Info: Redefining \tempurl on input line 694.
-
-Underfull \hbox (badness 3439) in paragraph at lines 688--697
-\T1/LinuxLibertineT-TLF/m/it/8 (+20) Se-cu-rity Sym-po-sium\T1/LinuxLibertineT-TLF/m/n/8 (+20) .   []$https : / / www . ndss -[] symposium . org / ndss -[]
- []
-
-LaTeX Info: Redefining \tempurl on input line 729.
-
-Underfull \hbox (badness 1838) in paragraph at lines 809--817
-[]\T1/LinuxLibertineT-TLF/m/n/8 (+20) Lepeng Zhao, Zhen-hua Zou, Shuo Li, and Zhuo-tao Liu. 2026.
- []
-
-) (sections/artifact.tex
-
-LaTeX Warning: Reference `sec:evidence' on page 14 undefined on input line 4.
+LaTeX Warning: Reference `sec:evidence' on page 13 undefined on input line 4.
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 4--5
@@ -2229,9 +2159,8 @@ Underfull \hbox (badness 10000) in paragraph at lines 4--5
 \T1/zi4/m/n/10 rq6_benign_regression_results.json\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 real_apps_
  []
 
-[14.14]
 
-LaTeX Warning: Reference `tab:attack_templates' on page 15 undefined on input line 23.
+LaTeX Warning: Reference `tab:attack_templates' on page 13 undefined on input line 23.
 
 sections/artifact.tex:41: LaTeX Error: Unicode character ả (U+1EA3)
                not set up for use with LaTeX.
@@ -2459,12 +2388,15 @@ You may provide a definition with
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
-LaTeX Warning: Reference `tab:app_compatibility' on page 15 undefined on input line 49.
+LaTeX Warning: Reference `tab:app_compatibility' on page 13 undefined on input line 49.
 
 
 Underfull \hbox (badness 1158) in paragraph at lines 49--50
 \T1/LinuxLibertineT-TLF/m/n/10 (+20) Table [] au-dits 20 Google Play apps on Galaxy A52s
  []
+
+
+Underfull \vbox (badness 4217) has occurred while \output is active []
 
 )
 
@@ -2475,17 +2407,18 @@ Class acmart Warning: Some images may lack descriptions.
 (acmart)              ACM is committed to complying with the upcoming US ADA https://accessiblyapp.com/accessibility-compliance/ada/ and European Accessibility Act (EAA) https://accessiblyapp.com/accessibility-compliance/eaa/ regulations by actively working to ensure our publications and application services are accessible to individuals with disabilities, adhering to the WCAG guidelines to provide a seamless experience for all users, and regularly reviewing our accessibility practices to maintain compliance with evolving standards. 
 (acmart)              To this end, we strongly encourage our authors to provide alternative text and captions for images and multimedia content. It is also important to optimize color contrast for the visually impaired. Taking these important steps when creating your papers will ensure that the widest possible audience can ingest your work..
 
-[15.15] [16.16]
 
-LaTeX Warning: Hook 'shipout/lastpage' executed on wrong page (1 not 16).
+Package balance Warning: You have called \balance in second column
+(balance)                Columns might not be balanced.
+
+[13.13
+
+] [14.14]
+
+LaTeX Warning: Hook 'shipout/lastpage' executed on wrong page (1 not 14).
                Rerun to correct this.
 
-(main.aux
-
-Package natbib Warning: Citation(s) may have changed.
-(natbib)                Rerun to get citations correct.
-
-)
+(main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -2504,20 +2437,20 @@ Package rerunfilecheck Warning: File `main.out' has changed.
 
 Package rerunfilecheck Info: Checksums for `main.out':
 (rerunfilecheck)             Before: <no file>
-(rerunfilecheck)             After:  D36B6639E942603514CB7674187BAF78;2959.
+(rerunfilecheck)             After:  742984311A9B0B4DCA43FA200D7F4C68;2863.
  ) 
 Here is how much of TeX's memory you used:
- 45255 strings out of 467871
- 1001152 string characters out of 5418860
- 1549680 words of memory out of 5000000
- 71900 multiletter control sequences out of 15000+600000
- 940589 words of font info for 826 fonts, out of 8000000 for 9000
+ 44860 strings out of 467871
+ 991867 string characters out of 5418860
+ 1545680 words of memory out of 5000000
+ 71706 multiletter control sequences out of 15000+600000
+ 925678 words of font info for 731 fonts, out of 8000000 for 9000
  1302 hyphenation exceptions out of 8191
  90i,13n,131p,2213b,1008s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/inconsolata/Inconsolata-zi4b.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/LibertineMathMI.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/LibertineMathMI5.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/LibertineMathMI7.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/LibertineMathRM.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/libertine/LinBiolinumT.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/libertine/LinBiolinumTB.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/libertine/LinLibertineT.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/libertine/LinLibertineTB.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/libertine/LinLibertineTI.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/NewTXMI.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/txexs.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/txmiaX.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/txsym.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/txsys.pfb>
-Output written on main.pdf (16 pages, 776693 bytes).
+Output written on main.pdf (14 pages, 737479 bytes).
 PDF statistics:
- 466 PDF objects out of 1000 (max. 8388607)
- 178 named destinations out of 1000 (max. 500000)
+ 324 PDF objects out of 1000 (max. 8388607)
+ 118 named destinations out of 1000 (max. 500000)
  179243 words of extra memory for PDF output out of 184870 (max. 10000000)
 
