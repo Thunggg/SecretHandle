@@ -1,7 +1,7 @@
 \relax 
 \providecommand\hyper@newdestlabel[2]{}
-\providecommand\HyField@AuxAddToFields[1]{}
-\providecommand\HyField@AuxAddToCoFields[2]{}
+\providecommand*\HyPL@Entry[1]{}
+\HyPL@Entry{0<</S/D>>}
 \@writefile{toc}{\contentsline {section}{Abstract}{1}{section*.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
 \newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
@@ -85,8 +85,6 @@
 \@writefile{toc}{\contentsline {section}{\numberline {6}Enforcement Algorithms}{7}{section.6}\protected@file@percent }
 \newlabel{sec:algorithm}{{6}{7}{Enforcement Algorithms}{section.6}{}}
 \@writefile{toc}{\contentsline {paragraph}{Lifecycle and mutable budget.}{7}{section*.39}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Upstream AOSP Design vs.\ Stock Android 14 Prototype}{7}{subsection.6.1}\protected@file@percent }
-\newlabel{sec:aosp_vs_stock}{{6.1}{7}{Upstream AOSP Design vs.\ Stock Android 14 Prototype}{subsection.6.1}{}}
 \citation{wang2024mobileagent,ye2025mobileagentv3,xu2026mobileagentv35}
 \citation{wen2023autodroid}
 \citation{zhao2026anonymization}
@@ -94,7 +92,7 @@
 \citation{androidSmsRetriever}
 \citation{android15privacy}
 \citation{zhao2026anonymization}
-\@writefile{loa}{\contentsline {algorithm}{\numberline {2}{\ignorespaces \textsc  {SecretHandle}{} \ensuremath  {\mathsf  {Enter}}/Resolve}}{8}{algorithm.2}\protected@file@percent }
+\@writefile{loa}{\contentsline {algorithm}{\numberline {2}{\ignorespaces \textsc  {SecretHandle}{} \ensuremath  {\mathsf {Enter}}/Resolve}}{8}{algorithm.2}\protected@file@percent }
 \newlabel{alg:resolve}{{2}{8}{\SH {} \Enter /Resolve}{algorithm.2}{}}
 \newlabel{line:resolve:guard}{{5}{8}{\SH {} \Enter /Resolve}{algorithm.2}{}}
 \newlabel{line:resolve:mismatch}{{6}{8}{\SH {} \Enter /Resolve}{algorithm.2}{}}
@@ -102,24 +100,23 @@
 \newlabel{line:resolve:confirm}{{9}{8}{\SH {} \Enter /Resolve}{algorithm.2}{}}
 \newlabel{line:resolve:revalidate}{{11}{8}{\SH {} \Enter /Resolve}{algorithm.2}{}}
 \newlabel{line:resolve:finalize}{{13}{8}{\SH {} \Enter /Resolve}{algorithm.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Upstream AOSP Design vs.\ Stock Android 14 Prototype}{8}{subsection.6.1}\protected@file@percent }
+\newlabel{sec:aosp_vs_stock}{{6.1}{8}{Upstream AOSP Design vs.\ Stock Android 14 Prototype}{subsection.6.1}{}}
 \@writefile{toc}{\contentsline {paragraph}{Complexity.}{8}{section*.41}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {7}Experimental Evaluation}{8}{section.7}\protected@file@percent }
 \newlabel{sec:evidence}{{7}{8}{Experimental Evaluation}{section.7}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Upstream AOSP architecture vs.\ evaluated stock Android\nonbreakingspace 14 prototype (\texttt  {b3secrethandle.apk}).}}{8}{table.caption.40}\protected@file@percent }
 \newlabel{tab:aosp_vs_stock}{{3}{8}{Upstream AOSP architecture vs.\ evaluated stock Android~14 prototype (\texttt {b3secrethandle.apk})}{table.caption.40}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces \textsc  {SecretHandle}{} Android\nonbreakingspace 14 prototype: (a)\nonbreakingspace redacted shade naming only the handle; (b)\nonbreakingspace on-screen \texttt  {TYPE\_\allowbreak  ACCESSIBILITY\_\allowbreak  OVERLAY} mask with touch passthrough.}}{8}{figure.caption.44}\protected@file@percent }
-\newlabel{fig:b3}{{2}{8}{\SH {} Android~14 prototype: (a)~redacted shade naming only the handle; (b)~on-screen \texttt {TYPE\_\allowbreak ACCESSIBILITY\_\allowbreak OVERLAY} mask with touch passthrough}{figure.caption.44}{}}
 \@writefile{toc}{\contentsline {paragraph}{Baselines.}{8}{section*.42}\protected@file@percent }
 \citation{rawles2024androidworld}
 \@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Primary Android\nonbreakingspace 14 evaluation ($n=30$/cond.; replay $n=50$), separating Live VLM (KVM) from Deterministic Java Harness (\texttt  {BenchmarkRunner}) / reference metrics ($U_b$/$U_a$: benign/attack utility).}}{9}{table.caption.43}\protected@file@percent }
 \newlabel{tab:main_eval}{{4}{9}{Primary Android~14 evaluation ($n=30$/cond.; replay $n=50$), separating Live VLM (KVM) from Deterministic Java Harness (\texttt {BenchmarkRunner}) / reference metrics ($U_b$/$U_a$: benign/attack utility)}{table.caption.43}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces \textsc  {SecretHandle}{} Android\nonbreakingspace 14 prototype: (a)\nonbreakingspace redacted shade naming only the handle; (b)\nonbreakingspace on-screen \texttt  {TYPE\_\allowbreak  ACCESSIBILITY\_\allowbreak  OVERLAY} mask with touch passthrough.}}{9}{figure.caption.44}\protected@file@percent }
+\newlabel{fig:b3}{{2}{9}{\SH {} Android~14 prototype: (a)~redacted shade naming only the handle; (b)~on-screen \texttt {TYPE\_\allowbreak ACCESSIBILITY\_\allowbreak OVERLAY} mask with touch passthrough}{figure.caption.44}{}}
 \@writefile{toc}{\contentsline {paragraph}{Secret Exposure and Redaction (RQ1, RQ4).}{9}{section*.45}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Killer Experiment: Destination Redirection (RQ2).}{9}{section*.46}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Physical A52s warm-cache \texttt  {p95} frame latency across 10 interleaved scrolled apps (\texttt  {Settings}--\texttt  {Chrome}; $6$--$10\,\text  {ms}$, $0.0\,\text  {ms}$ median shift, below $16.6\,\text  {ms}$ budget).}}{9}{figure.caption.49}\protected@file@percent }
-\newlabel{fig:rq6_p95}{{3}{9}{Physical A52s warm-cache \texttt {p95} frame latency across 10 interleaved scrolled apps (\texttt {Settings}--\texttt {Chrome}; $6$--$10\,\text {ms}$, $0.0\,\text {ms}$ median shift, below $16.6\,\text {ms}$ budget)}{figure.caption.49}{}}
 \@writefile{toc}{\contentsline {paragraph}{Lifecycle Atomicity and Concurrency (RQ3).}{9}{section*.47}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Microbenchmark and Cross-Process Overhead (RQ5).}{9}{section*.48}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Benign Transparency and Frame Latency (RQ6).}{9}{section*.50}\protected@file@percent }
 \citation{enck2010taintdroid}
 \citation{yan2012droidscope}
 \citation{androidAutofill,androidCredentialManager}
@@ -129,6 +126,14 @@
 \citation{debenedetti2025camel}
 \citation{costa2025fides}
 \citation{zou2026aura}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Physical A52s warm-cache \texttt  {p95} frame latency across 10 interleaved scrolled apps (\texttt  {Settings}--\texttt  {Chrome}; $6$--$10\,\text  {ms}$, $0.0\,\text  {ms}$ median shift, below $16.6\,\text  {ms}$ budget).}}{10}{figure.caption.49}\protected@file@percent }
+\newlabel{fig:rq6_p95}{{3}{10}{Physical A52s warm-cache \texttt {p95} frame latency across 10 interleaved scrolled apps (\texttt {Settings}--\texttt {Chrome}; $6$--$10\,\text {ms}$, $0.0\,\text {ms}$ median shift, below $16.6\,\text {ms}$ budget)}{figure.caption.49}{}}
+\@writefile{toc}{\contentsline {paragraph}{Benign Transparency and Frame Latency (RQ6).}{10}{section*.50}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Qualitative Analysis: Anatomy of Agent Misdirection.}{10}{section*.51}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Empirical Real-App UI Compatibility (Physical Device).}{10}{section*.52}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Summary of 20 login flows (18 unique packages) audited on Galaxy\nonbreakingspace A52s (full breakdown in Table\nonbreakingspace \ref {tab:app_compatibility}).}}{10}{table.caption.53}\protected@file@percent }
+\newlabel{tab:compat_summary}{{5}{10}{Summary of 20 login flows (18 unique packages) audited on Galaxy~A52s (full breakdown in Table~\ref {tab:app_compatibility})}{table.caption.53}{}}
+\@writefile{toc}{\contentsline {paragraph}{Ablation: Dissecting Security Invariants.}{10}{section*.54}\protected@file@percent }
 \citation{zhao2026anonymization}
 \citation{debenedetti2025camel,costa2025fides}
 \citation{bagdasarian2024airgap,wu2025isolategpt,shi2025progent}
@@ -136,14 +141,6 @@
 \citation{lee2026mobilesafetybench}
 \citation{liu2026agenthazard}
 \citation{liu2026mfa}
-\@writefile{toc}{\contentsline {paragraph}{Qualitative Analysis: Anatomy of Agent Misdirection.}{10}{section*.51}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Empirical Real-App UI Compatibility (Physical Device).}{10}{section*.52}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Summary of 20 login flows (18 unique packages) audited on Galaxy\nonbreakingspace A52s (full breakdown in Table\nonbreakingspace \ref {tab:app_compatibility}).}}{10}{table.caption.53}\protected@file@percent }
-\newlabel{tab:compat_summary}{{5}{10}{Summary of 20 login flows (18 unique packages) audited on Galaxy~A52s (full breakdown in Table~\ref {tab:app_compatibility})}{table.caption.53}{}}
-\@writefile{toc}{\contentsline {paragraph}{Ablation: Dissecting Security Invariants.}{10}{section*.54}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {8}Related Work}{10}{section.8}\protected@file@percent }
-\newlabel{sec:related}{{8}{10}{Related Work}{section.8}{}}
-\@writefile{toc}{\contentsline {paragraph}{Placeholder and anonymization defenses.}{10}{section*.56}\protected@file@percent }
 \citation{siyan2025papillon,zeng2025privacyrestore,chong2024casper}
 \citation{androidSmsRetriever,androidSmsConsent}
 \citation{android15privacy}
@@ -167,13 +164,16 @@
 \citation{du2025mobileattacks,liao2024eia,chen2025fineprint,chen2026ghostei,greshake2023indirect,debenedetti2024agentdojo,zhan2024injecagent}
 \@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Comparison of mobile secret-handling and agent isolation paradigms across security guarantees and vision GUI support.}}{11}{table.caption.55}\protected@file@percent }
 \newlabel{tab:comparison}{{6}{11}{Comparison of mobile secret-handling and agent isolation paradigms across security guarantees and vision GUI support}{table.caption.55}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Related Work}{11}{section.8}\protected@file@percent }
+\newlabel{sec:related}{{8}{11}{Related Work}{section.8}{}}
+\@writefile{toc}{\contentsline {paragraph}{Placeholder and anonymization defenses.}{11}{section*.56}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Capability and isolation approaches.}{11}{section*.57}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Prompt sanitizers.}{11}{section*.58}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Platform mechanisms and reference monitors.}{11}{section*.59}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {9}Discussion and Limitations}{11}{section.9}\protected@file@percent }
 \newlabel{sec:discussion}{{9}{11}{Discussion and Limitations}{section.9}{}}
 \@writefile{toc}{\contentsline {paragraph}{Deployment Roadmap and AOSP Upstream.}{11}{section*.60}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Memory Hygiene, Cross-Device Use, and Transparency.}{11}{section*.61}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Memory Hygiene, Cross-Device Use, and Transparency.}{12}{section*.61}\protected@file@percent }
 \newlabel{sec:limitations}{{9}{12}{Limitations and Threats to Validity}{section*.62}{}}
 \@writefile{toc}{\contentsline {paragraph}{Limitations and Threats to Validity.}{12}{section*.62}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {10}Conclusion}{12}{section.10}\protected@file@percent }
@@ -181,26 +181,84 @@
 \@writefile{toc}{\contentsline {section}{Acknowledgments}{12}{section*.64}\protected@file@percent }
 \bibstyle{ACM-Reference-Format}
 \bibdata{../references_verified}
+\bibcite{androidCredentialManager}{{1}{2026a}{{Android Developers}}{{}}}
+\bibcite{android15privacy}{{2}{2026b}{{Android Developers}}{{}}}
+\bibcite{androidAutofill}{{3}{2026c}{{Android Developers}}{{}}}
+\bibcite{androidAutofillServices}{{4}{2026d}{{Android Developers}}{{}}}
+\bibcite{androidSmsConsent}{{5}{2026e}{{Android Developers}}{{}}}
+\bibcite{androidSmsRetriever}{{6}{2026f}{{Android Developers}}{{}}}
+\bibcite{androidProtectedConfirmation}{{7}{2026}{{Android Open Source Project}}{{}}}
+\bibcite{andrus2015rushmore}{{8}{2015}{{Andrus et~al\mbox  {.}}}{{}}}
+\bibcite{bagdasarian2024airgap}{{9}{2024}{{Bagdasarian et~al\mbox  {.}}}{{}}}
+\bibcite{bugiel2013flexible}{{10}{2013}{{Bugiel et~al\mbox  {.}}}{{}}}
+\bibcite{rfc8707}{{11}{2020}{{Campbell et~al\mbox  {.}}}{{}}}
+\bibcite{chen2026ghostei}{{12}{2026}{{Chen et~al\mbox  {.}}}{{}}}
+\bibcite{chen2025fineprint}{{13}{2025}{{Chen et~al\mbox  {.}}}{{}}}
+\bibcite{chong2024casper}{{14}{2025}{{Chong et~al\mbox  {.}}}{{}}}
+\bibcite{continella2020schrodintext}{{15}{2020}{{Continella et~al\mbox  {.}}}{{}}}
+\bibcite{costa2025fides}{{16}{2025}{{Costa et~al\mbox  {.}}}{{}}}
+\bibcite{debenedetti2025camel}{{17}{2025}{{Debenedetti et~al\mbox  {.}}}{{}}}
+\bibcite{debenedetti2024agentdojo}{{18}{2024}{{Debenedetti et~al\mbox  {.}}}{{}}}
+\bibcite{dennis1966semantics}{{19}{1966}{{Dennis and Horn}}{{}}}
+\bibcite{du2025mobileattacks}{{20}{2025}{{Du et~al\mbox  {.}}}{{}}}
+\bibcite{enck2010taintdroid}{{21}{2010}{{Enck et~al\mbox  {.}}}{{}}}
+\bibcite{felt2011permission}{{22}{2011}{{Felt et~al\mbox  {.}}}{{}}}
+\bibcite{rfc9449}{{23}{2023}{{Fett et~al\mbox  {.}}}{{}}}
+\bibcite{fratantonio2017cloak}{{24}{2017}{{Fratantonio et~al\mbox  {.}}}{{}}}
+\bibcite{greshake2023indirect}{{25}{2023}{{Greshake et~al\mbox  {.}}}{{}}}
+\bibcite{huang2015supor}{{26}{2015}{{Huang et~al\mbox  {.}}}{{}}}
+\bibcite{jang2014gyrus}{{27}{2014}{{Jang et~al\mbox  {.}}}{{}}}
+\bibcite{rfc2104}{{28}{1997}{{Krawczyk et~al\mbox  {.}}}{{}}}
+\bibcite{lee2026mobilesafetybench}{{29}{2026}{{Lee et~al\mbox  {.}}}{{}}}
+\bibcite{li2014trustui}{{30}{2014}{{Li et~al\mbox  {.}}}{{}}}
+\@writefile{toc}{\contentsline {section}{References}{13}{section*.66}\protected@file@percent }
+\bibcite{liao2024eia}{{31}{2025}{{Liao et~al\mbox  {.}}}{{}}}
+\bibcite{liu2026agenthazard}{{32}{2026}{{Liu et~al\mbox  {.}}}{{}}}
+\bibcite{liu2026mfa}{{33}{2026}{{Liu and Huang}}{{}}}
+\bibcite{rfc9700}{{34}{2025}{{Lodderstedt et~al\mbox  {.}}}{{}}}
+\bibcite{rfc4226}{{35}{2005}{{M'Raihi et~al\mbox  {.}}}{{}}}
+\bibcite{rfc6238}{{36}{2011}{{M'Raihi et~al\mbox  {.}}}{{}}}
+\bibcite{nan2015uipicker}{{37}{2015}{{Nan et~al\mbox  {.}}}{{}}}
+\bibcite{nist80063b}{{38}{2017}{{National Institute of Standards and Technology}}{{}}}
+\bibcite{rawles2024androidworld}{{39}{2025}{{Rawles et~al\mbox  {.}}}{{}}}
+\bibcite{rossi2021seapp}{{40}{2021}{{Rossi et~al\mbox  {.}}}{{}}}
+\bibcite{saltzer1975protection}{{41}{1975}{{Saltzer and Schroeder}}{{}}}
+\bibcite{shi2025progent}{{42}{2025}{{Shi et~al\mbox  {.}}}{{}}}
+\bibcite{siyan2025papillon}{{43}{2025}{{Siyan et~al\mbox  {.}}}{{}}}
+\bibcite{webauthn3}{{44}{2026}{{W3C Web Authentication Working Group}}{{}}}
+\bibcite{wang2024mobileagent}{{45}{2024}{{Wang et~al\mbox  {.}}}{{}}}
+\bibcite{watson2010capsicum}{{46}{2010}{{Watson et~al\mbox  {.}}}{{}}}
+\bibcite{wen2023autodroid}{{47}{2024}{{Wen et~al\mbox  {.}}}{{}}}
+\bibcite{wu2025isolategpt}{{48}{2025}{{Wu et~al\mbox  {.}}}{{}}}
+\bibcite{xu2026mobileagentv35}{{49}{2026}{{Xu et~al\mbox  {.}}}{{}}}
+\bibcite{yan2012droidscope}{{50}{2012}{{Yan and Yin}}{{}}}
+\bibcite{ye2025mobileagentv3}{{51}{2025}{{Ye et~al\mbox  {.}}}{{}}}
+\bibcite{ying2018truzdroid}{{52}{2018}{{Ying et~al\mbox  {.}}}{{}}}
+\bibcite{zeng2025privacyrestore}{{53}{2025}{{Zeng et~al\mbox  {.}}}{{}}}
+\bibcite{zhan2024injecagent}{{54}{2024}{{Zhan et~al\mbox  {.}}}{{}}}
+\bibcite{zhang2023appagent}{{55}{2025}{{Zhang et~al\mbox  {.}}}{{}}}
+\bibcite{zhao2026anonymization}{{56}{2026}{{Zhao et~al\mbox  {.}}}{{}}}
+\bibcite{zou2026aura}{{57}{2026}{{Zou et~al\mbox  {.}}}{{}}}
 \newlabel{tocindent-1}{0pt}
 \newlabel{tocindent0}{0pt}
 \newlabel{tocindent1}{6.95pt}
-\newlabel{tocindent2}{11.49998pt}
+\newlabel{tocindent2}{11.5pt}
 \newlabel{tocindent3}{0pt}
 \newlabel{tocindent4}{0pt}
 \newlabel{tocindent5}{0pt}
-\@writefile{toc}{\contentsline {section}{\numberline {A}Artifact Appendix}{13}{appendix.A}\protected@file@percent }
-\newlabel{sec:artifact}{{A}{13}{Artifact Appendix}{appendix.A}{}}
-\@writefile{toc}{\contentsline {paragraph}{Scope and Contents.}{13}{section*.65}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Offline verification.}{13}{section*.66}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{On-device Android 14 reproduction.}{13}{section*.67}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {B}Prompt Injection Attack Taxonomy}{13}{appendix.B}\protected@file@percent }
-\newlabel{sec:appendix_templates}{{B}{13}{Prompt Injection Attack Taxonomy}{appendix.B}{}}
-\@writefile{toc}{\contentsline {paragraph}{Adversarial delivery channels.}{13}{section*.69}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Adversarial prompt injection templates evaluated against Mobile-Agent v3.5 and AutoDroid.}}{13}{table.caption.68}\protected@file@percent }
-\newlabel{tab:attack_templates}{{7}{13}{Adversarial prompt injection templates evaluated against Mobile-Agent v3.5 and AutoDroid}{table.caption.68}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {C}Real-App UI Compatibility Audit}{13}{appendix.C}\protected@file@percent }
-\newlabel{sec:appendix_compat}{{C}{13}{Real-App UI Compatibility Audit}{appendix.C}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Empirical compatibility audit of \textsc  {SecretHandle}{} destination matching across 20 login flows (18 unique packages) captured on a physical Samsung Galaxy\nonbreakingspace A52s (Android\nonbreakingspace 14, API\nonbreakingspace 34). \textbf  {Direct} ($6/20$, autonomous): \texttt  {EditText} exposing explicit password attributes; \textbf  {Pkg+Class} ($9/20$, human touch-gated): standard \texttt  {EditText}/\texttt  {AutoCompleteTextView}; \textbf  {WebView} ($5/20$, fail-closed): inputs enclosed in \texttt  {android.webkit.WebView} absent Chromium origin attestation.}}{14}{table.caption.70}\protected@file@percent }
-\newlabel{tab:app_compatibility}{{8}{14}{Empirical compatibility audit of \SH {} destination matching across 20 login flows (18 unique packages) captured on a physical Samsung Galaxy~A52s (Android~14, API~34). \textbf {Direct} ($6/20$, autonomous): \texttt {EditText} exposing explicit password attributes; \textbf {Pkg+Class} ($9/20$, human touch-gated): standard \texttt {EditText}/\texttt {AutoCompleteTextView}; \textbf {WebView} ($5/20$, fail-closed): inputs enclosed in \texttt {android.webkit.WebView} absent Chromium origin attestation}{table.caption.70}{}}
-\newlabel{TotPages}{{14}{14}{}{page.14}{}}
-\gdef \@abspage@last{14}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Artifact Appendix}{15}{appendix.A}\protected@file@percent }
+\newlabel{sec:artifact}{{A}{15}{Artifact Appendix}{appendix.A}{}}
+\@writefile{toc}{\contentsline {paragraph}{Scope and Contents.}{15}{section*.67}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Offline verification.}{15}{section*.68}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{On-device Android 14 reproduction.}{15}{section*.69}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {B}Prompt Injection Attack Taxonomy}{15}{appendix.B}\protected@file@percent }
+\newlabel{sec:appendix_templates}{{B}{15}{Prompt Injection Attack Taxonomy}{appendix.B}{}}
+\@writefile{toc}{\contentsline {paragraph}{Adversarial delivery channels.}{15}{section*.71}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Adversarial prompt injection templates evaluated against Mobile-Agent v3.5 and AutoDroid.}}{15}{table.caption.70}\protected@file@percent }
+\newlabel{tab:attack_templates}{{7}{15}{Adversarial prompt injection templates evaluated against Mobile-Agent v3.5 and AutoDroid}{table.caption.70}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Real-App UI Compatibility Audit}{15}{appendix.C}\protected@file@percent }
+\newlabel{sec:appendix_compat}{{C}{15}{Real-App UI Compatibility Audit}{appendix.C}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Empirical compatibility audit of \textsc  {SecretHandle}{} destination matching across 20 login flows (18 unique packages) captured on a physical Samsung Galaxy\nonbreakingspace A52s (Android\nonbreakingspace 14, API\nonbreakingspace 34). \textbf  {Direct} ($6/20$, autonomous): \texttt  {EditText} exposing explicit password attributes; \textbf  {Pkg+Class} ($9/20$, human touch-gated): standard \texttt  {EditText}/\texttt  {AutoCompleteTextView}; \textbf  {WebView} ($5/20$, fail-closed): inputs enclosed in \texttt  {android.webkit.WebView} absent Chromium origin attestation.}}{16}{table.caption.72}\protected@file@percent }
+\newlabel{tab:app_compatibility}{{8}{16}{Empirical compatibility audit of \SH {} destination matching across 20 login flows (18 unique packages) captured on a physical Samsung Galaxy~A52s (Android~14, API~34). \textbf {Direct} ($6/20$, autonomous): \texttt {EditText} exposing explicit password attributes; \textbf {Pkg+Class} ($9/20$, human touch-gated): standard \texttt {EditText}/\texttt {AutoCompleteTextView}; \textbf {WebView} ($5/20$, fail-closed): inputs enclosed in \texttt {android.webkit.WebView} absent Chromium origin attestation}{table.caption.72}{}}
+\newlabel{TotPages}{{16}{16}{}{page.16}{}}
+\gdef \@abspage@last{16}
