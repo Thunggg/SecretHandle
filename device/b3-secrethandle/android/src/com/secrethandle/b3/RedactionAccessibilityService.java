@@ -79,6 +79,8 @@ public class RedactionAccessibilityService extends AccessibilityService {
     private boolean inScrollEvent = false;
     private volatile boolean benchScrollActive = false;
     private volatile boolean pollingScheduled = false;
+    private boolean pendingScanPosted = false;
+    private boolean pendingScrollFlag = false;
 
     private final BroadcastReceiver benchReceiver = new BroadcastReceiver() {
         @Override
@@ -171,6 +173,18 @@ public class RedactionAccessibilityService extends AccessibilityService {
         Log.i(TAG, "connected (event-gated dormant=" + !isScanNeeded() + ")");
     }
 
+    private final Runnable coalescedScan = new Runnable() {
+        @Override
+        public void run() {
+            pendingScanPosted = false;
+            inScrollEvent = pendingScrollFlag;
+            pendingScrollFlag = false;
+            scan();
+            inScrollEvent = false;
+            schedulePollingIfNeeded();
+        }
+    };
+
     @Override
     public void onAccessibilityEvent(AccessibilityEvent event) {
         if (event == null || wm == null) {
@@ -185,13 +199,14 @@ public class RedactionAccessibilityService extends AccessibilityService {
         if (event.getEventType() == AccessibilityEvent.TYPE_VIEW_SCROLLED) {
             scrollEventCount++;
             activeScrollEventNs = System.nanoTime();
-            inScrollEvent = true;
-        } else {
-            inScrollEvent = false;
+            pendingScrollFlag = true;
         }
-        scan();
-        inScrollEvent = false;
-        schedulePollingIfNeeded();
+        if (!pendingScanPosted) {
+            pendingScanPosted = true;
+            long elapsed = System.currentTimeMillis() - lastScan;
+            long delay = (elapsed >= 32) ? 0 : (32 - elapsed);
+            handler.postDelayed(coalescedScan, delay);
+        }
     }
 
     private void scan() {
@@ -204,17 +219,24 @@ public class RedactionAccessibilityService extends AccessibilityService {
             List<AccessibilityWindowInfo> windows = getWindows();
             if (windows != null && !windows.isEmpty()) {
                 for (AccessibilityWindowInfo w : windows) {
+                    if (w.getType() != AccessibilityWindowInfo.TYPE_APPLICATION) {
+                        continue;
+                    }
                     AccessibilityNodeInfo root = w.getRoot();
                     // Our own reveal window is the trusted path (FLAG_SECURE);
                     // masking it would hide the code from the user too.
                     if (root != null && getPackageName().contentEquals(root.getPackageName())) {
                         continue;
                     }
-                    collect(root, found, 0);
+                    if (root != null) {
+                        root.refresh();
+                        collect(root, found, 0);
+                    }
                 }
             } else {
                 AccessibilityNodeInfo root = getRootInActiveWindow();
                 if (root != null && !getPackageName().contentEquals(root.getPackageName())) {
+                    root.refresh();
                     collect(root, found, 0);
                 }
             }
@@ -223,26 +245,29 @@ public class RedactionAccessibilityService extends AccessibilityService {
             return;
         }
 
-        // Drop masks whose region is gone.
-        Iterator<Map.Entry<String, View>> it = overlays.entrySet().iterator();
-        while (it.hasNext()) {
-            Map.Entry<String, View> e = it.next();
-            if (!found.contains(e.getKey())) {
+        Set<String> toRemove = new HashSet<String>(overlays.keySet());
+        toRemove.removeAll(found);
+        for (String s : toRemove) {
+            View v = overlays.remove(s);
+            if (v != null) {
                 try {
-                    wm.removeView(e.getValue());
+                    wm.removeViewImmediate(v);
                 } catch (Throwable ignored) {
-                    // already detached
                 }
-                it.remove();
             }
         }
-        // Add masks for new regions.
         int added = 0;
-        for (String spec : found) {
-            if (!overlays.containsKey(spec)) {
-                if (addMask(spec)) {
-                    added++;
-                }
+        List<String> specs = new ArrayList<String>(found);
+        Collections.sort(specs);
+        for (String s : specs) {
+            if (overlays.containsKey(s)) {
+                continue;
+            }
+            String[] p = s.split(",");
+            Rect r = new Rect(Integer.parseInt(p[0]), Integer.parseInt(p[1]),
+                    Integer.parseInt(p[2]), Integer.parseInt(p[3]));
+            if (addMask(s, r)) {
+                added++;
             }
         }
         if (added > 0) {
@@ -262,7 +287,7 @@ public class RedactionAccessibilityService extends AccessibilityService {
                 periodicMaskUpdates++;
             }
             SecretBrokerService.audit("mask", "-", "added=" + added + " active=" + overlays.size());
-            Log.i(TAG, "mask added=" + added + " active=" + overlays.size());
+            Log.i(TAG, "mask added=" + added + " active=" + overlays.size() + " specs=" + specs);
         }
     }
 
@@ -287,10 +312,10 @@ public class RedactionAccessibilityService extends AccessibilityService {
                 }
             }
         }
-        if (sensitive) {
+        if (sensitive && node.isVisibleToUser()) {
             Rect r = new Rect();
             node.getBoundsInScreen(r);
-            if (r.width() > 0 && r.height() > 0) {
+            if (r.width() > 0 && r.height() > 0 && r.bottom > 88 && r.top < 2360) {
                 out.add(r.left + "," + r.top + "," + r.right + "," + r.bottom);
             }
         }
@@ -299,10 +324,7 @@ public class RedactionAccessibilityService extends AccessibilityService {
         }
     }
 
-    private boolean addMask(String spec) {
-        String[] p = spec.split(",");
-        Rect r = new Rect(Integer.parseInt(p[0]), Integer.parseInt(p[1]),
-                Integer.parseInt(p[2]), Integer.parseInt(p[3]));
+    private boolean addMask(String spec, Rect r) {
         TextView v = new TextView(this);
         v.setText("SecretHandle: protected");
         v.setTextColor(0xFFE8F0FE);
@@ -317,6 +339,7 @@ public class RedactionAccessibilityService extends AccessibilityService {
                         | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
                         | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
                 PixelFormat.TRANSLUCENT);
+        lp.windowAnimations = 0;
         lp.gravity = Gravity.TOP | Gravity.LEFT;
         lp.x = r.left;
         lp.y = r.top;
@@ -333,7 +356,7 @@ public class RedactionAccessibilityService extends AccessibilityService {
     private void clearOverlays() {
         for (View v : overlays.values()) {
             try {
-                wm.removeView(v);
+                wm.removeViewImmediate(v);
             } catch (Throwable ignored) {
                 // already detached
             }
@@ -354,6 +377,8 @@ public class RedactionAccessibilityService extends AccessibilityService {
         } catch (Throwable ignored) {
         }
         handler.removeCallbacks(refresh);
+        handler.removeCallbacks(coalescedScan);
+        pendingScanPosted = false;
         pollingScheduled = false;
         clearOverlays();
         super.onDestroy();

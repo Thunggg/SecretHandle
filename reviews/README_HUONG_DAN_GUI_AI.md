@@ -8,13 +8,13 @@ Thư mục này tập hợp đầy đủ các tệp chuẩn bị sẵn để b�
 
 | Tên tệp                              | Vai trò                                                                                                                                                              | Khi nào nên gửi?                                                      |
 | :----------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------- |
-| **`SecretHandle_MobiSys2027.pdf`**   | Bản PDF hoàn chỉnh mới nhất (17 trang: 12 trang nội dung chính, trang 13–14 References, trang 14–17 Appendix A, B & C).                                              | **Bắt buộc gửi** trong mọi chế độ.                                    |
-| **`mobisys2027_review_prompt.md`**   | Prompt hướng dẫn AI đóng vai thành viên TPC kỳ cựu của ACM MobiSys 2027 chấm bài theo 13 phase.                                                                      | **Bắt buộc gửi** (hoặc dán nội dung vào prompt).                      |
-| **`manuscript_full_source.tex`**     | Toàn bộ mã nguồn LaTeX đã gộp gọn vào 1 tệp duy nhất (giúp Gemini Web đọc chính xác công thức toán, số dòng thuật toán, macro, bảng biểu).                           | **Bắt buộc gửi** kèm PDF.                                             |
-| **`references_verified.bib`**        | Cơ sở dữ liệu BibTeX các tài liệu tham khảo đã xác minh.                                                                                                             | Nên gửi kèm để kiểm tra trích dẫn.                                    |
-| **`evidence_logs_all.json`**         | Toàn bộ 11 tệp log đo đạc thực nghiệm thật gộp gọn thành 1 JSON (~82 KB: KVM emulator, Galaxy A52s CPU/TEE/pin 15 phút rút cáp, Redactor 10/10, 20 app Google Play). | Gửi kèm để AI kiểm toán đối chiếu 100% số liệu trong bài với log thô. |
-| **`previous_review_mobisys2027.md`** | Bản nhận xét chi tiết vòng trước (`2.5/5`).                                                                                                                          | **Chỉ gửi ở Mode B** (chấm lại bản đã sửa để tạo bảng delta).         |
-| **`revision_checklist.md`**          | Checklist những hạng mục đã sửa và trạng thái thực tế.                                                                                                               | **Chỉ gửi ở Mode B**.                                                 |
+| **`SecretHandle_MobiSys2027.pdf`**   | Bản PDF hoàn chỉnh mới nhất (16 trang: 12 trang nội dung chính gồm Conclusion & Acks, trang 13–14 References, trang 15–16 Appendix A, B & C).                         | **Bắt buộc gửi** trong mọi chế độ.                                    |
+| **`mobisys2027_review_prompt.md`**   | Prompt hướng dẫn AI đóng vai thành viên TPC kỳ cựu của ACM MobiSys 2027 chấm bài theo 13 phase (xuất ra 1 file `.md`, không check ngày nộp).                         | **Bắt buộc gửi** (hoặc dán nội dung vào prompt).                      |
+| **`manuscript_full_source.tex`**     | Toàn bộ mã nguồn LaTeX đã gộp gọn vào 1 tệp duy nhất (giúp AI đọc chính xác công thức toán, số dòng thuật toán, macro, bảng biểu).                                   | **Bắt buộc gửi** kèm PDF.                                             |
+| **`references_verified.bib`**        | Cơ sở dữ liệu BibTeX các tài liệu tham khảo đã xác minh (đã gồm `MATE` EMNLP'26, `DualTAP` ECCV'26, `webauthn3`).                                                    | Nên gửi kèm để kiểm tra trích dẫn.                                    |
+| **`evidence_logs_all.json`**         | Toàn bộ 21 tệp log đo đạc thực nghiệm thật gộp thành 1 JSON (A52s Bedrock `n=30` B0/B1/B3 0-unparsed, scroll-quiescence gate 20 vòng, KeyStore TEE, `tier6`, holdout SMS 100 mẫu, CPU/gfxinfo mới). | Gửi kèm để AI kiểm toán đối chiếu 100% số liệu trong bài với log thô. |
+| **`previous_review_mobisys2027.md`** | Bản nhận xét chi tiết vòng trước (`2/5 Weak Reject`).                                                                                                                | **Chỉ gửi ở Mode B** (KHÔNG gửi ở Mode A).                            |
+| **`revision_checklist.md`**          | Checklist những hạng mục đã sửa và trạng thái `[x]` thực tế.                                                                                                         | **Chỉ gửi ở Mode B** (KHÔNG gửi ở Mode A).                            |
 
 ---
 
@@ -37,21 +37,21 @@ Please review the attached ACM MobiSys 2027 submission strictly following `mobis
 No questions, proceed directly to the full review.
 
 # AUTHOR-PROVIDED CONTEXT
-- Paper title / short name: SecretHandle: OS-Minted, Destination- and Task-Bound Opaque Secrets for Android Mobile AI Agents
+- Paper title / short name: SecretHandle: Destination- and Task-Bound Opaque Secrets for Mobile Agents — AOSP Architecture and Android 14 Broker
 - Mode: A (Full pre-submission review)
 - Track: Regular full paper
-- Review stance wanted: balanced (rigorous MobiSys TPC standard)
-- Output language: English plus a Vietnamese translation of the executive verdict and revision roadmap (hoặc đổi thành "Vietnamese" nếu muốn toàn bộ bằng tiếng Việt)
+- Review stance wanted: harsh / strict TPC standard (or balanced)
+- Output language: English plus a Vietnamese translation of the executive verdict and revision roadmap (or "Vietnamese" if you want full Vietnamese)
 - Primary topic area(s): Security and privacy; ML/AI for mobile devices; New software systems for mobile computing
 - Is there an arXiv/tech report or prior workshop version?: No
 - Previously submitted and rejected elsewhere?: No
 - Human subjects or non-public human-derived data? IRB/HREC status: None; synthetic canaries and open benchmarks (AndroidWorld) only.
 - Any text generated by an LLM (and is it disclosed in the paper)?: LLM tools were used solely for language editing and proofreading of authors' own text; disclosed in Section 9.
-- Code/data/artifact availability: Open-source prototype (Python formal reference model + Android 14 Java/AIDL broker/vault prototype), Apache 2.0, documented in Appendix A.
-- Hardware/testbeds/datasets used: Android 14 (API 33/34) on x86_64 KVM emulator + physical Samsung Galaxy A52s (Snapdragon 778G, ARM TrustZone TEE benchmark, 15-min unplugged Wi-Fi ADB battery test, 10-trial OS redactor ablation, and 20-app Google Play UI compatibility audit); Mobile-Agent v3.5 (Claude 3.5 Sonnet `claude-3-5-sonnet-20241022` via Amazon Bedrock) and AutoDroid (`gpt-4o-2024-08-06`); 10 AndroidWorld benign apps; on-device Fallback & WebView microbenchmarks.
-- The 3 things you are most worried about: (1) Stock Android 14 broker/overlay prototype vs upstream AOSP system_server framing; (2) Commercial app generality (20 Google Play apps audited on Galaxy A52s) beyond synthetic APKs; (3) Fairness and technical accuracy of baselines (B1, B2) and ablation scope.
-- Closest prior work you know of: Zhao et al. (2026) placeholder anonymization, Du et al. (2025) mobile confused deputy attacks, CaMeL / FIDES / IsolateGPT / Aura, Android Credential Manager / SMS Retriever / User Consent, SUPOR / UIPicker / TrustUI / TruZ-Droid.
-- Anything not in the PDF that matters: Note that `manuscript_full_source.tex`, `references_verified.bib`, and `evidence_logs_all.json` are attached for exact verification of formulas, algorithm line numbers, tables, citations, and raw device logs.
+- Code/data/artifact availability: Open-source prototype (Python formal reference model + Android 14 APK `b3secrethandle.apk` & test harness), Apache 2.0, documented in Appendix A.
+- Hardware/testbeds/datasets used: Physical Samsung Galaxy A52s (`SM-A528B`, Snapdragon 778G, Android 14 API 34) running live Amazon Bedrock (`us.anthropic.claude-sonnet-4-6`, n=30/cond. across B0, live placeholder B1, B3 = 90 episodes, 0 unparsed), 20-trial scroll-quiescence capture gate, hardware-backed `AndroidKeyStore` AES-256-GCM TEE sealing, event-gated AccessibilityService 10-app warm `gfxinfo`/`top` benchmark, `BenchmarkRunner all/tier6`, 10-trial OS redactor ablation, dev+unseen 100-msg EN/VI SMS regex corpora, and 20 Play Store apps audit; plus EC2 Android 14 KVM emulator (Mobile-Agent v3.5 / AutoDroid XML pipeline). Note 15-min battery test was inconclusive below Samsung's 4.5 mAh floor.
+- The 3 things you are most worried about: (1) Clarity and soundness of our two-tier framing (upstream AOSP system_server design vs. zero-root Android 14 broker APK); (2) Honest comparison of live Bedrock n=30 (`28/30 = 93%` autonomous B3 utility vs. `23/30` B0 and `24/30` B1; `0/30` exposure/redirection) and empirical `20/20 -> 0/20` scroll-quiescence screencap gate; (3) Credibility of overhead, CPU, and baseline fairness vs. Zhao et al. (B1) and Android Autofill/SMS Consent (B2).
+- Closest prior work you know of: Zhao et al. (2026) placeholder anonymization, Du et al. (2025) mobile confused deputy attacks, MATE (EMNLP 2026 Findings), DualTAP (ECCV 2026), Aura (2026), CaMeL / FIDES / IsolateGPT, Android Credential Manager / SMS Retriever / User Consent, SUPOR / UIPicker / TrustUI / TruZ-Droid.
+- Anything not in the PDF that matters: Note that `manuscript_full_source.tex`, `references_verified.bib`, and `evidence_logs_all.json` are attached for exact verification of formulas, algorithm line numbers, tables, citations, and raw physical A52s logs. Do NOT check submission deadlines or HotCRP registration logistics; focus purely on technical review and export one `.md` review file.
 ```
 
 ---

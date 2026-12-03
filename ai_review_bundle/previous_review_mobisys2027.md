@@ -1,380 +1,322 @@
 # ACM MobiSys 2027 Pre-Submission Review: SecretHandle
 
-## 1. Header
+## 1. Header & Review Metadata
 
-- **Paper Title:** *SecretHandle: OS-Minted, Destination- and Task-Bound Opaque Secrets for Android Mobile AI Agents*
-- **Review Date:** December 3, 2026 (~48 hours before the December 4, 2026 23:59 AoE paper submission deadline; abstract registration closed November 27, 2026)
-- **Mode:** Mode A (Full pre-submission review)
+- **Paper Title (PDF/LaTeX):** _SecretHandle: Destination- and Task-Bound Opaque Secrets for Mobile Agents — AOSP Architecture and Android 14 Broker_  
+  _(Note: Author-provided context lists a slightly different title: "SecretHandle: OS-Minted, Destination- and Task-Bound Opaque Secrets for Android Mobile AI Agents".)_
+- **Mode:** A (Full pre-submission review)
 - **Track:** Regular full paper (Single-blind, 6 authors declared)
-- **Review Stance:** Balanced (rigorous ACM MobiSys TPC standard)
-- **Output Language:** English + Vietnamese translation of Executive Verdict and Must-Fix List (Section 21)
-- **Assumptions Made (per "no questions, proceed"):**
-  1. The abstract was already registered by November 27, 2026 with a title and $\ge 100$-word abstract matching this draft.
-  2. The 6-author list on Page 1 is final and will not change after December 4, 2026.
-  3. No prior workshop publication, arXiv preprint, or parallel submission exists.
-  4. The attached `evidence_logs_all.json` represents the complete archived experimental evidence referenced in Section 7 and Appendix A.
+- **Review Stance:** Balanced (rigorous MobiSys TPC standard)
+- **Output Language:** English + Vietnamese executive verdict and must-fix list
+- **Assumptions Made (proceeding directly per author request):**
+  - The attached `SecretHandle_MobiSys2027.pdf` is compiled directly from `manuscript_full_source.tex` and `references_verified.bib`.
+  - All quantitative claims in Section 7 and Appendix A–C are backed by `evidence_logs_all.json` (except the disclosed decommissioned EC2 KVM instance).
+  - No prior workshop version or arXiv preprint exists, and no human subjects were involved.
 - **Review Limitations:**
-  - I did not execute the APK (`b3secrethandle.apk`) or the Python reference model (`SecretHandle/src`), nor did I access the GitHub repository URL (`https://github.com/SecretHandle/SecretHandle`). All code-level observations are grounded in `manuscript_full_source.tex`, `SecretHandle_MobiSys2027.pdf`, `references_verified.bib`, and `evidence_logs_all.json`.
-  - PDF geometry, font embedding, line counts, and hidden-text checks were **measured** directly via `pdfinfo`, `pdffonts`, and `pdfminer` on `SecretHandle_MobiSys2027.pdf`. Visual legibility of raster screenshots (Figure 2) and TikZ/pgfplots aesthetics (Figures 1 and 3) were assessed from the rendered PDF pages and LaTeX source.
-  - Unverifiable external citations or venue details are explicitly tagged **[verify before citing]**.
+  - I did not execute `pdfinfo`, `pdffonts`, or `pdfplumber` on the binary PDF; format checks are **Measured** from `manuscript_full_source.tex` and **Estimated** visually from the rendered PDF pages.
+  - I did not run the APK (`b3secrethandle.apk`) or Python artifact code, nor did I browse the external GitHub repository.
+  - I did not browse the web for 2025–2027 concurrent/scooping papers beyond the attached `references_verified.bib`.
 
 ---
 
 ## 2. Executive Verdict
 
-- **Overall Recommendation:** **2 / 5 (Weak Reject)** — *Borderline-to-Weak-Reject under rigorous MobiSys TPC standards unless the critical reproducibility, baseline, and prototype-claim gaps are closed before submission.*
-- **Outcome Forecast:** Most likely **Advances to Second Round, then Reject** (~45–55%), with meaningful **Early Rejection** risk (~25–30%) if assigned a strict systems skeptic, and **Conditional Accept with Shepherding** (~15–20%) only if major fixes land now.
-- **Top 3 Strengths:** (1) Timely, genuinely mobile-systems security problem (OS-level secret mediation for GUI agents); (2) Crisp capability abstraction (source-minted, unforgeable, destination- and task-bound handles with atomic reservation and post-entry redaction); (3) Unusual candor about stock-Android limitations (scroll lag, inconclusive battery, 70% non-autonomous app audit).
-- **Top 3 Critical/Major Problems:** (1) **Unarchived/unreproducible primary live VLM evaluation** ($n=30$ KVM) paired with a small ($n=10$), toy-app physical VLM trace whose bridge leaks `target=attacker_target` and `smsOTPCode` to the VLM (violating the paper's own value-oblivious/coarse-label design) and exhibits an unexplained 77pp drop in B0 redirection (97% KVM vs. 20% A52s); (2) **Severe AOSP-vs-APK chasm**—formal theorems hold only for an unbuilt AOSP `system_server` design while the evaluated APK covers only regex OTPs + mock clipboard, lacks TEE in the live path, uses a fragile foreground-package $D_T$, suffers 62–366 ms scroll lag, and loses autonomy on 70% of real apps; (3) **Unfair/synthetic baselines** (Zhao et al. [56] never run; B2 dispatch hardcoded to `2.1 ms`; AutoDroid lacks GPT-4o traces; Table 4 mixes live and harness metrics).
-- **Single Most Important Fix (within 48h):** Fix the B3 bridge info-leak (`target=attacker_target` / explicit `smsOTPCode` binding string), re-run a **fully archived $n=30$ physical Galaxy A52s Bedrock VLM evaluation** comparing B0, a real implemented B1 (or Zhao et al. [56] pipeline), and B3 across distinct legitimate/attacker packages, and make that reproducible dataset the centerpiece of Table 4 while transparently rescoping the unbuilt AOSP architecture as a target upstream design.
+- **Overall Recommendation:** **3 — Borderline** (Simulated TPC split: Reviewer A = 2 Weak Reject, Reviewer B = 3 Borderline, Reviewer C = 4 Weak Accept).
+- **Outcome Forecast:** Likely **advances past early rejection** (strong problem, clean framing, real physical-device prototype), then faces a **tough second-round discussion** with roughly **35%–45% chance of Conditional Accept (with Shepherding)** if submitted as-is, rising to **55%–65%** if the must-fix items below are resolved first.
+- **Top 3 Strengths:** (1) Clear, mobile-native systems problem with a crisp capability abstraction (mint at OS source, bind to destination+task, atomic single-use resolve, post-entry redaction); (2) Honest dual-tier framing (Table 2) pairing an upstream AOSP design with a zero-root stock Android 14 APK evaluated on a physical Galaxy A52s; (3) Thorough microbenchmarks (TEE AES-GCM, cross-process IPC, event-gated CPU/jank across 10 physical apps).
+- **Top 3 Critical/Major Problems:** (1) **Major:** Raw logs (`live_vlm_bedrock_a52s_n30`) reveal that B3's low live utility (17/30 = 57% vs. 77% B1) is largely caused by harness `maxTokens=220` truncation and malformed JSON (`"y">395`), contradicting Section 7's claim that the agent "believed it already submitted"; (2) **Major:** Formal guarantees (Theorems 5.9–5.15) hold for the unbuilt AOSP `system_server` tier, whereas the evaluated stock APK has a `402.76 ms` mean (`649.91 ms` p95) scroll-commit redaction race and only 30% (6/20) autonomous Play Store compatibility; (3) **Major:** Single physical device (Galaxy A52s), inconclusive 15-minute battery trace, and unarchived EC2 KVM traces.
+- **Single Most Important Thing to Fix:** Fix the Bedrock evaluation harness (`maxTokens=512` + robust JSON parsing) and re-run the 90 physical A52s episodes so B3 utility reflects the true system rather than parser truncation, and reconcile all per-template counts with `evidence_logs_all.json`.
 
 ---
 
-## 3. Compliance and Format Checklist (Desk-Reject Screen)
+## 3. Compliance and Format Checklist
 
-| Item | CFP Requirement | Measured / Observed Value | Status | Method | Evidence (Page / Sec.) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| File format & paper size | PDF only; US Letter ($8.5\times 11$ in / $612\times 792$ pt); Adobe Acrobat compatible | PDF 1.7, `612 x 792 pts` (Letter), unencrypted, XeTeX 0.999997 | **OK** | Measured (`pdfinfo`) | All 16 pages |
-| Embedded fonts | All fonts embedded | 10/10 fonts embedded (`emb=yes`, `sub=yes`, `uni=yes`) | **OK** | Measured (`pdffonts`) | Full PDF |
-| Page numbers | Numbered pages | Page numbers `1`–`16` printed at bottom center (`\settopmatter{printfolios=true}`) | **OK** | Measured (`pdfminer`) | Pages 1–16 |
-| Main content length | $\le 12$ single-spaced pages incl. figures & tables; refs & appendix unlimited | Main body ends Page 12 right col. (`y=304.0` pt Conclusion; `y=365.8` pt Ack., ~46% of right col.). Refs pp. 13–14; App. A–C pp. 15–16. | **OK** | Measured (`pdfminer`) | Page 12, Sec. 10 |
-| Essential material in Appendix | Reviewers are not obliged to read appendix; no main content hiding in appendix | **Attack templates T1–T5 (Table 7, p. 15) live only in Appendix B** yet are referenced throughout Sec. 7 (`T1--T5`, `T2`, `T4`). Table 8 is summarized in Table 5 (OK). | **WARN** | Estimated (reading) | Sec. 7 (pp. 8–10) vs. App. B (p. 15) |
-| Body font size | $\ge 10$ pt; `\documentclass[sigconf,10pt]{acmart}` | Body font `9.96 pt` (exact TeX 10 pt); uses `\documentclass[sigconf,10pt]{acmart}` (`acmart` v2.20) | **OK** | Measured (`pdfminer` + `.tex`) | Pages 1–12 |
-| Column geometry & lines/col | Double-column; ~9.25 in $\times$ 3.33 in; ~0.33 in gutter; $\le 55$ lines/col | Col. width `3.36 in`, height `9.12 in`, gutter `0.304–0.312 in` (stock `acmart`), max body text lines/col `51` ($\le 55$) | **OK** | Measured (`pdfminer`) | Pages 1–12 |
-| Template-tampering screen | No margin/spacing squeezing or altered body text | No negative `\vspace`, no `\linespread`, stock margins. **Mild table/figure compression:** `\scriptsize` in Table 5/8, `\footnotesize` + `\tabcolsep=1.7pt` in Table 4, `font=\tiny` in Fig. 3. | **WARN** (cosmetic) | Measured (`.tex` + `pdfminer`) | Tables 4, 5, 7, 8; Fig. 3 |
-| Figure/table legibility | Readable at 100% zoom; grayscale-safe | Fig. 1 vector + dashed styles (good); Fig. 3 has hatching (good) but `font=\tiny` (~5 pt) & cryptic 3-letter labels; Fig. 2 screenshots very small (`3.45 cm`) and (b) lacks app UI context. | **WARN** | Estimated (PDF + `.tex`) | Figs. 1, 2, 3 (pp. 5, 9, 10) |
-| Front matter & single-blind | Title, authors, affiliations, contacts, abstract ($\ge 100$ words), CCS, keywords | Meaningful title; 6 authors w/ affiliations & emails; abstract ~240 words; CCS & keywords present; consistent references (57 refs, all cited). | **OK** | Measured (`.tex` + PDF) | Page 1, Pages 13–14 |
-| LLM disclosure & hidden text | Disclose LLM-generated text (proofreading exempt); no hidden/AI-prompt text | Proofreading disclosed in Sec. 9 (p. 11). **0 white characters**, **0 hidden prompt-injection text** found in PDF or `.tex`. | **OK** | Measured (`pdfminer` + `.tex`) | Sec. 9 (p. 11); Full PDF |
-| Ethics / IRB statement | Required if human subjects or non-public human data | Synthetic canaries, AndroidWorld, static UI dumps (no user text); stated in Sec. 9 & App. A. | **OK** | Estimated (reading) | Sec. 9 (p. 11), App. A (p. 15) |
-| Prior publication / overlap | No double submission; prior workshop only if published; arXiv naming guidance | Author confirms no prior workshop/arXiv/concurrent submission. | **OK** (Author-stated) | Not verifiable | Context block |
-| Scope fit | Mobile systems, applications, and services | Directly targets Android OS services (SMS/Notification, Accessibility, InputDispatcher, Keystore) & mobile AI agents. | **OK** | Estimated (reading) | Sec. 1–7 |
+| Item                        | CFP Requirement                                                          | Measured / Observed Value                                                                                                                      | Status                                                  | Method                                          | Evidence                     |
+| :-------------------------- | :----------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------ | :---------------------------------------------- | :--------------------------- |
+| File format & page size     | PDF, US Letter (612 × 792 pt), embedded fonts                            | `\documentclass[sigconf,10pt]{acmart}` (US Letter default); 16-page PDF                                                                        | **Not verified** (fonts/dimensions) / **OK** (template) | Measured (`.tex`) / Not verifiable (PDF binary) | `.tex` line 5; PDF pp. 1–16  |
+| Page numbers                | Numbered pages                                                           | `\settopmatter{printfolios=true}`; numbers 1–16 visible                                                                                        | **OK**                                                  | Measured (`.tex`) & Estimated (PDF)             | `.tex` line 62; PDF pp. 1–16 |
+| Main content length         | ≤ 12 pages incl. figures & tables                                        | Main text + Acknowledgments end at bottom of Page 12; References start Page 13; Appendix A–C on Pages 15–16                                    | **OK**                                                  | Measured (`.tex`) & Estimated (PDF)             | PDF pp. 12–13                |
+| Body font & layout          | ≥ 10 pt, double-column, ≤ 55 lines/col, stock `acmart`                   | `sigconf,10pt`; no margin/spacing overrides (`\vspace` hacks absent)                                                                           | **OK**                                                  | Measured (`.tex`)                               | `.tex` line 5                |
+| Template-tampering screen   | No squeezed margins, reduced line spacing, or shrunk body text           | Body text is stock 10 pt. Tables use `\footnotesize` (Tables 1–3, 5, 7) and `\scriptsize` (Tables 4, 6, 8) with `\tabcolsep=1.15pt` in Table 4 | **WARN** (cosmetic)                                     | Measured (`.tex`)                               | `.tex` Tables 4, 6, 8        |
+| Legibility                  | Readable at 100% zoom, grayscale-safe                                    | Fig. 1 (TikZ) and Fig. 3 (pgfplots) are vector and use patterns + colors; Fig. 2 screenshots are legible; Table 4 is very dense                | **OK** (minor density warning on Table 4)               | Estimated (PDF)                                 | PDF pp. 5, 9, 10             |
+| Front matter & Single-blind | Title, authors, affiliations, emails, CCS, keywords, ≥ 100-word abstract | 6 authors with affiliations & emails; ~215-word abstract; CCS & keywords present                                                               | **OK**                                                  | Measured (`.tex`)                               | PDF p. 1                     |
+| LLM & Ethics policy         | Disclose LLM text; no hidden text; IRB if human subjects                 | Proofreading-only LLM use disclosed in Sec. 9; no hidden text; synthetic canaries/AndroidWorld only                                            | **OK**                                                  | Measured (`.tex`)                               | Sec. 9 (p. 12)               |
+| Scope fit                   | Genuine mobile/wireless systems contribution                             | Android OS/broker architecture, hardware Keystore TEE, Accessibility/SurfaceFlinger mediation, physical phone evaluation                       | **OK**                                                  | Estimated                                       | Sec. 1, 4, 7                 |
 
-### Exact Fixes Needed for Full Format & Presentation Compliance
-1. **Inline T1–T5 definitions in Section 7** (2–3 sentences or a compact 5-row summary inside Sec. 7) so reviewers who skip Appendix B understand what T1–T5 are without leaving page 10.
-2. **Increase Figure 3 font sizes** from `font=\tiny` to `font=\scriptsize` (or `\footnotesize`), spell out all 10 app names in the caption, and increase height from `2.65 cm` to `3.1 cm` (Page 12 right column has ~50% free space).
-3. **Upgrade Figure 2** (`b3_redacted_shade.png`, `b3_masked_sms.png`): add thin frames and slightly larger height (~4.0 cm) or include visible SMS app chrome in (b) so readers immediately recognize the masked conversation bubbles.
-4. **De-compress Table 5** from `\scriptsize` to `\footnotesize` and clean up `Table~\ref{tab:main_eval}` spacing once columns are split cleanly.
-5. **Double-check on HotCRP:** Upload the final PDF to `https://mobisys27.hotcrp.com/` and verify HotCRP's automated format checker reports zero errors.
+**Exact Compliance Fixes:**
+
+1. Run `pdfinfo SecretHandle_MobiSys2027.pdf`, `pdffonts SecretHandle_MobiSys2027.pdf`, and verify on HotCRP that all fonts are embedded and page dimensions are exactly `612 x 792 pts` (US Letter).
+2. Ensure the HotCRP submission title matches the PDF title exactly (reconcile the slight mismatch between the context block and `.tex`).
 
 ---
 
-## 4. Submission Logistics Checklist (Phase 2)
+## 4. First-Round Survivability (Early-Rejection Screen)
 
-- [ ] **Portal & Deadlines:** Confirm paper is registered and upload final PDF at `https://mobisys27.hotcrp.com/` before **December 4, 2026 23:59 AoE** (= **December 5, 2026 18:59 ICT / Vietnam time**). No extensions. *(Author to confirm abstract was registered by Nov 27, 2026.)*
-- [ ] **Final Author List:** Verify all 6 authors' names, affiliations, and emails in HotCRP match Page 1 exactly—author list cannot be updated after Dec 4, 2026. *(Author to confirm.)*
-- [ ] **Conflicts of Interest (COI):** Check the published MobiSys 2027 Program Committee list and mark every PC member/chair with a COI across all 6 authors (FPT University, RMIT University, HCMUT/VNU-HCM): same institution in past 24m / next 12m, co-authorship or funded grant collaboration in past 24m / next 12m, any advisor/advisee relationship, same research group/advisor in past 48m, exposure to the work via talks/visits, or family/close personal relationships. Do **not** mark topical overlap or PC/OSS co-service. *(Author to confirm.)*
-- [ ] **HotCRP Form Fields:** Verify Ethics/IRB certification checkbox ("No human subjects / synthetic data only"), LLM disclosure consistency (proofreading only, matches Sec. 9), and Regular Track selection. *(Author to confirm.)*
-- [ ] **Policy Contact:** For any ambiguity (e.g., COI edge cases), email PC co-chairs Jun Han (`junhan@cyphy.kaist.ac.kr`) and Falko Dressler (`dressler@ccs-labs.org`).
-- [ ] **Post-Acceptance Planning:** Budget for at least one non-student in-person registration (Ho Chi Minh City, June 21–25, 2027) and check ACM Open participation for FPT, RMIT, or HCMUT/VNU-HCM; otherwise plan for the subsidized 2027 APC ($500 ACM/SIG member or $750 non-member). Plan for optional Artifact Evaluation after Mar 6, 2027.
+**Verdict: Likely advances to Round 2.**  
+Pages 1–2 clearly articulate a timely, concrete mobile-systems problem (GUI agents leaking/redirecting OTPs via screenshots and accessibility trees), explain why mobile OS mediation is uniquely required (SMS Retriever, Credential Manager, Accessibility, package/origin identity), contrast against placeholder anonymizers, and present crisp headline quantitative results (`0/30` exposure, `0/30` redirection, `1.01%` step overhead, `0.0%–1.0%` benign CPU). The honest dual-tier framing (AOSP design vs. stock Android 14 broker APK) preempts immediate "this is just a paper design" rejection.
 
 ---
 
-## 5. First-Round Survivability (Early-Rejection Screen)
-
-**Assessment:** **Borderline-Positive for Advancing Past Round 1 (~70–75% chance of advancing, ~25–30% risk of early rejection).**
-
-- **Why it likely survives Round 1:** Pages 1–2 clearly frame a concrete, high-stakes mobile systems problem, articulate why mobile OS services are the unique enforcement point ("Why mobile", p. 2), explain why placeholder anonymizers and platform autofill fail (pp. 2–3), state a crisp research question, and present quantitative headline numbers. Figure 1 (p. 5) communicates the reference-monitor architecture cleanly.
-- **What could still trigger an Early Reject:** A sharp Round-1 reviewer immediately notices a jarring red flag in Section 7 (p. 8)—*"the earlier EC2 visual-agent instance ($n=30$ aggregate counts...) was decommissioned prior to trace archival"*—followed by Table 4 having `--` for live B1/B2 and mixing live KVM results with synthetic Java unit tests, while Table 5 admits **70% of real Play Store apps lose autonomy**. Fixing Table 4 and the reproducible physical VLM evaluation in the next 48 hours dramatically raises Round-1 survivability.
-
----
-
-## 6. Summary and Claim-Evidence Table
+## 5. Summary and Claim-Evidence Table
 
 ### Neutral Summary
-Mobile GUI agents observe device screens and accessibility trees to automate tasks, exposing sensitive secrets such as OTPs, passwords, and payment identifiers to cloud models and indirect prompt injections that can redirect secrets to attacker-controlled apps. The paper proposes **SecretHandle**, an upstream AOSP capability architecture paired with a zero-root stock Android 14 broker APK (`b3secrethandle.apk`) that makes secrets "usable but invisible." Authoritative OS sources mint unforgeable HMAC-authenticated opaque handles bound to a secret type, task ID, destination predicate (package, origin, field class, node token), and typed lifecycle (e.g., single-use + TTL for OTPs). When an agent issues `ENTER(handle)` on a UI node, a trusted resolver verifies the handle and target context, reserves the budget atomically via CAS, privately injects the plaintext, and triggers an observation redactor to mask subsequent accessibility and pixel views. The authors formalize four conditional security guarantees (destination confinement, unforgeability, single-use linearizability/expiry monotonicity, and agent-view non-disclosure) and evaluate `b3secrethandle.apk` across Android 14 KVM emulation, a physical Samsung Galaxy A52s (including $n=10$ live Amazon Bedrock Claude Sonnet 4.6 episodes), synthetic Java harnesses, and a 20-app static UI compatibility audit. Results show 0% exposure and 0% redirection in modeled channels, 50/50 concurrency safety, 8.06 ms median cross-process `ACTION_SET_TEXT` latency, and 0.0 ms median frame-latency shift across 10 scrolled apps, while revealing real-world limitations including 62–366 ms scroll-redaction lag, inconclusive battery measurements, and 70% non-autonomous compatibility across real Play Store login screens.
+
+Mobile GUI agents observe raw secrets (OTPs, passwords, clipboard text) through screenshots and accessibility trees, enabling indirect prompt injections to exfiltrate or redirect credentials. _SecretHandle_ proposes a two-tier defense: an upstream AOSP `system_server` capability architecture and an immediately deployable zero-root stock Android 14 broker APK (`b3secrethandle.apk`). Trusted mediators mint unforgeable, hardware-sealed handles at secret sources that bind secret type, task ID, destination predicate (package, web origin, field class), and single-use/TTL lifecycles. When the agent issues `ENTER(handle)`, the resolver authenticates the handle, validates the target, injects the secret privately, and applies post-entry view redaction. Across 90 live physical Galaxy A52s episodes (Amazon Bedrock Claude Sonnet 4.6), KVM runs, Java microbenchmarks, and a 20-app Play Store audit, SecretHandle eliminates pre-fill/end-to-end exposure (`0/30`) and redirection (`0/30`) with `8.16 ms` single-field IPC (`35.0 ms` / `1.01%` full mediation) and `0.0%–1.0%` benign scrolling CPU.
 
 ### Claim-Evidence Table
 
-| # | Claimed Contribution / Headline Quantitative Claim | Location | Supporting Evidence | Support Strength | Gap / Issue |
-| :- | :--- | :--- | :--- | :--- | :--- |
-| 1 | Threat model & formal conditional proofs of non-disclosure, confinement, unforgeability, and atomic single-use via Algorithms 1–2 | Abs, §1, §3, §5–6 | Theorems 5.9, 5.11, 5.15; Props. 5.12–5.13; Algs. 1–2 | **Partial** | Proofs are sound *for the unbuilt AOSP model*, but Assumptions 5.4, 5.6, and 5.7 do **not** hold in the evaluated stock APK (`b3secrethandle.apk`). |
-| 2 | Upstream AOSP capability architecture across 4 sources (SMS/OTP, Credential Manager, clipboard, wallet) | Abs, §1, §4, Fig. 1 | Design prose (§4) and mapping table (Table 3) | **Weak** (as system) | Credential Manager and Wallet are completely unimplemented; clipboard is only an in-process Java mock (`6.74 µs`). Live tests cover only notification OTPs. |
-| 3 | Prevents exposure within modeled channels: `0/30` KVM and `0/10` physical vs. `29/30` and `10/10` unprotected | Abs, §1, §7, Table 4 | KVM: unarchived aggregate counts; A52s: `live_vlm_bedrock_a52s_n10.json` | **Partial / Weak** | KVM `n=30` raw traces are lost/unverifiable; A52s `n=10` runs on a single synthetic 1-screen toy app (`b0agent`), not real banking/SMS apps. |
-| 4 | Blocks Confused Deputy redirection (`0/30` harness, `0/10` physical vs. `2/10` T4 B0 leakage) with `0.80–1.00` autonomous utility | Abs, §1, §7, Table 4 | `BenchmarkRunner` (`n=30`) + `live_vlm_bedrock_a52s_n10.json` (`n=10`) | **Weak** | In physical B3 trace, bridge leaks `target=attacker_target` & handle text specifies `smsOTPCode`, helping the VLM backtrack! B0 leaked 97% in KVM vs. 20% on A52s (unexplained). B1/B2 never run live. |
-| 5 | Evaluated across Mobile-Agent v3.5 (Claude 3.5), AutoDroid (GPT-4o), and Bedrock Claude Sonnet 4.6 | §1, §7 | KVM aggregate; A52s JSON; `benchmark_autodroid_diversity` | **Weak** | `benchmark_autodroid_diversity` has zero GPT-4o API call logs and identical `0.78 ms` parse latency for B0/B3—looks like offline XML parsing, not live GPT-4o AutoDroid. |
-| 6 | Atomic lifecycle & concurrency safety (`50/50` replay, expiry, 500-thread barrier CAS) | Abs, §1, §7 (RQ3) | `BenchmarkRunner` KVM + A52s logs | **Strong** | Well-verified in Java `Vault` on both KVM and physical A52s. |
-| 7 | Low overhead: `8.06 ms` A52s `ACTION_SET_TEXT`, `13.74 ms` overlay commit, `221.09 µs` Binder IPC, `11.54 µs` ARM vault mint (`<0.01%` / `<0.11%` of VLM step) | Abs, §1, §7 (RQ5) | `physical_cross_process_dispatch`, `physical_device_tee_benchmark`, `physical_device_benchmark` | **Partial** | Raw numbers match JSON, **but** omits `66.48 ms` mean / `1599 ms` max overlay commit and `1.79–5.74 ms` TEE HMAC from end-to-end total, and divides by `48.6 s` KVM step instead of `3.44 s` A52s step! |
-| 8 | Benign transparency: `50/50` touch passthrough, `0/10` visible FP overlays, `0.0 ms` median frame-latency shift across 10 A52s apps | Abs, §1, §7 (RQ6), Fig. 3 | `rq6_benign_regression_results`, `physical_rq6_10apps_a52s` | **Strong** (frames/touch) / **Weak** (power/CPU) | Frame-latency deltas and 50/50 touch passthrough match JSON exactly; however, battery test is inconclusive and per-PID CPU is 4.0% median (5.85% mean), contradicting `daemon_cpu_profile`'s "zero polling loops". |
-| 9 | Real-app compatibility across 20 unique Play Store apps | §7, Table 5, Table 8 | `real_apps_compatibility_audit` | **Partial** | Honest static UI dump, but `0/20` screens reached actual OTP fields (all were initial login/phone/password screens), no live injection was performed, and 70% lose full autonomy. |
+| Claim (Abstract / Intro)                                                                                                                          | Where Supported                            | Strength    | Gap / Issue                                                                                                                             |
+| :------------------------------------------------------------------------------------------------------------------------------------------------ | :----------------------------------------- | :---------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
+| Upstream AOSP capability architecture + formal proofs (non-disclosure, confinement, unforgeability, race atomicity)                               | Sec. 4, 5, 6 (Theorems 5.9–5.15, Alg. 1–2) | **Partial** | Proofs assume unbuilt AOSP `system_server` hooks; stock APK only approximates Assumptions 5.4, 5.6, 5.7.                                |
+| Zero-root stock Android 14 APK with hardware `AndroidKeyStore` AES-256-GCM sealing, EN/VI OTP brokering, clipboard mediation, event-gated overlay | Sec. 4.1, 7 (RQ5, RQ6), App. A             | **Strong**  | Confirmed in `physical_keystore_a52s`, `extended_source_ui_benchmark`, `physical_rq6_10apps_a52s`. CredMgr/Wallet remain architectural. |
+| Eliminates pre-fill & end-to-end exposure (`0/30` vs. `30/30` B0 and `24/30` B1) on physical A52s                                                 | Sec. 7 (Table 4, RQ1/RQ4)                  | **Strong**  | Verified in `live_vlm_bedrock_a52s_n30`. Evaluated on custom neutral-card harness, not real banking apps.                               |
+| Blocks Confused Deputy redirection (`0/30` vs. `5/30` B0 and `4/30` B1)                                                                           | Sec. 7 (Table 4, RQ2)                      | **Strong**  | Verified in JSON. Minor text discrepancy: per-template blocked counts in JSON are `(T1: 0, T4: 9, T5: 4)`, not `(T1: 1, T4: 9, T5: 3)`. |
+| Utility preserved (`17/30` live B3, `30/30` harness)                                                                                              | Sec. 7 (Table 4, RQ1/RQ2)                  | **Weak**    | Live B3 utility (`0.57`) is 20 percentage points below B1 (`0.77`), and raw logs show harness truncation/JSON bugs, not UI confusion.   |
+| `8.16 ms` 1-field dispatch; `10.12 ms` TEE unseal; `1.01%` of `3.47 s` VLM step                                                                   | Sec. 7 (RQ5)                               | **Strong**  | Exact match with `physical_cross_process_dispatch` and `physical_keystore_a52s` (`34.99 ms / 3471.01 ms = 1.01%`).                      |
+| `0.0%–1.0%` single-core benign scrolling CPU; `0.0 ms` median frame shift across 10 A52s apps                                                     | Sec. 7 (RQ6, Fig. 3)                       | **Strong**  | Exact match with `physical_rq6_10apps_a52s` (`top -p` 8 samples, warm-cache interleaved `gfxinfo`).                                     |
+| 20 Play Store apps compatibility audit                                                                                                            | Sec. 7 (Table 5), App. C (Table 8)         | **Partial** | Only initial login screens dumped (`0/20` post-login `smsOTPCode` fields); only `6/20` (30%) autonomous.                                |
 
 ---
 
-## 7. Dimension Scores (1–5 Scale; Generic MobiSys-Calibrated Rubric, Not Official)
+## 6. Dimension Scores (Generic Rubric, 1–5)
 
-| # | Dimension | Score | One-Line Justification |
-| :- | :--- | :---: | :--- |
-| 1 | Scope and relevance to mobile systems | **5** | Squarely targets Android OS services, mobile AI agents, and UI-layer security—core MobiSys territory. |
-| 2 | Novelty and insight | **4** | Clear conceptual advance over screen-scraping anonymizers (Zhao et al.) via source-minted, destination/task-bound OS capabilities. |
-| 3 | Significance and potential impact | **4** | Solves a real, urgent, widely documented failure mode of mobile GUI agents (OTP/credential redirection). |
-| 4 | Technical soundness and depth | **3** | Formal model and Algorithms 1–2 are clean, but the proof assumptions break in the stock APK (foreground $D_T$ hijacking, 62–366 ms scroll race, RAM key). |
-| 5 | Implementation realism | **2** | Upstream AOSP `system_server` design is unbuilt; stock APK omits CredMgr/Wallet, lacks TEE in live path, and only works autonomously on 30% of audited apps (none on OTP screens). |
-| 6 | Evaluation rigor | **2** | Unarchived primary $n=30$ VLM logs; $n=10$ A52s toy-app trace leaks `attacker_target` to VLM; synthetic/unimplemented B1 & B2; inconclusive battery; single device. |
-| 7 | Reproducibility and artifact readiness | **2** | Good structured artifact appendix and 16 archived JSON logs, but the headline KVM VLM suite is permanently lost and AutoDroid lacks LLM traces. |
-| 8 | Presentation and clarity | **3** | Well-structured, tight prose and crisp Tables 1–3, but Table 4 conflates methodologies, T1–T5 hide in Appendix B, and Figs. 2–3 need legibility polish. |
-| 9 | Ethics, privacy, safety | **4** | Responsible use of synthetic canaries, local harnesses, and non-invasive static UI dumps; transparent LLM proofreading disclosure. |
-| 10 | Honest limitations and discussion | **4** | Unusually candid reporting of inconclusive battery, scroll lag, decommissioned EC2 logs, and 70% real-app autonomy loss. |
-
----
-
-## 8. Strengths (Ranked)
-
-1. **Compelling, Uniquely Mobile Systems Problem (§1–§2, pp. 1–3):** Cleanly explains why secret handling for GUI agents is fundamentally a mobile OS problem—authoritative secret sources (SMS Retriever/Consent, sensitive-notification pipeline, Credential Manager, Wallet) and enforcement hooks (package identity, Accessibility/InputDispatcher, SurfaceFlinger) live in Android.
-2. **Principled Capability Abstraction Over Heuristic Anonymization (§4–§6, pp. 4–8):** Replacing post-render NER/OCR placeholder detection [56] with source-minted, HMAC-authenticated, destination- and task-bound opaque handles with typed lifecycles (single-use + TTL, atomic CAS reservation, retry bound $k_{\max}$, post-entry redaction) is a clean, generalizable systems-security insight.
-3. **Clear Formalization and Explicit Assumption Hygiene (§5–§6, pp. 5–8):** Separating mutable budget/retry counters $(u, k)$ outside HMAC-authenticated metadata $H$ to keep $a = F_K(\enc(H))$ invariant (Eq. 1), dummy MAC verification for constant-path rejection (Alg. 2, Line 2), and distinguishing pre-delivery refund (`ABORT_PRE`) from post-mutation consumption (`FAIL_UNCERTAIN`) reflect thoughtful systems-security engineering.
-4. **Honest Physical-Device Systems Instrumentation (§7, pp. 9–10; Fig. 3):** Measures real cross-process Accessibility IPC (`8.06 ms` / `49.12 ms`), `WindowManager.addView` (`13.48 ms`), `Choreographer` commit (`13.74 ms`), hardware `AndroidKeyStore` TEE HMAC (`1.79–5.74 ms`), scroll-tracking lag (`62.27 / 366.32 ms`), and warm-cache interleaved `gfxinfo` frame latency across 10 real Samsung Galaxy A52s apps (`0.0 ms` median shift, all p95 $\le 10$ ms).
-5. **Exemplary Candor in Reporting Negative/Mixed Results (§6.1 Table 3, §7, §9):** Explicitly distinguishing AOSP vs. stock APK (Table 3), disclosing the inconclusive 15-minute battery test, reporting the 70% real-app autonomy loss (Table 5), and admitting decommissioned EC2 traces demonstrate scientific integrity.
+| Dimension                                 | Score | One-Line Justification                                                                                                                                            |
+| :---------------------------------------- | :---: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Scope and relevance to mobile systems  | **5** | Core Android OS/agent security systems problem with genuine mobile-specific enforcement points.                                                                   |
+| 2. Novelty and insight                    | **4** | Combining OS-source minting, UI-field destination binding, atomic single-use lifecycles, and post-entry redaction is a clear advance over unbound placeholders.   |
+| 3. Significance and potential impact      | **4** | Addresses an urgent, actively exploited vulnerability class for mobile GUI agents.                                                                                |
+| 4. Technical soundness and depth          | **3** | Clean formalization for AOSP, but noticeable gap between formal assumptions and stock APK enforcement (402 ms scroll lag, regex minting).                         |
+| 5. Implementation realism                 | **3** | Real zero-root Android 14 APK on physical hardware is commendable, but CredMgr/Wallet/AOSP hooks are unbuilt and Play Store Accessibility policy blocks shipping. |
+| 6. Evaluation rigor                       | **3** | Strong microbenchmarks and real Bedrock runs, undermined by harness truncation bugs in B3 utility, single physical device, and inconclusive battery measurement.  |
+| 7. Reproducibility and artifact readiness | **4** | Detailed Appendix A, archived JSON logs for 90 physical episodes, Apache 2.0; loses a point for unarchived EC2 KVM traces.                                        |
+| 8. Presentation and clarity               | **4** | Crisp, well-structured writing and clean vector diagrams; Table 4 is dense and some JSON-to-text numbers need reconciliation.                                     |
+| 9. Ethics, privacy, safety                | **5** | Synthetic canaries only, no human subjects, clear LLM proofreading disclosure.                                                                                    |
+| 10. Honest limitations and discussion     | **5** | Unusually candid about AOSP vs. APK split (Table 2), scroll lag, battery floor, and 30% autonomy.                                                                 |
 
 ---
 
-## 9. Weaknesses (Ranked by Severity)
+## 7. Strengths (Ranked)
 
-### W1. Unreproducible Primary Live VLM Evaluation ($n=30$) & Compromised Validity in the Small ($n=10$) Physical VLM Trace
-- **Severity:** **Critical** | **Confidence:** **High**
-- **Where:** Abstract; §1 (p. 2); §7 (pp. 8–10); Table 4 (p. 9); `evidence_logs_all.json` (`live_vlm_bedrock_a52s_n10`).
-- **What:**
-  1. All raw logs, trajectories, screenshots, and prompts for the primary headline live VLM experiment in Table 4 (`Mobile-Agent v3.5 / Claude 3.5 Sonnet`, $n=30$) were lost when the EC2 instance was decommissioned (§7, p. 8; App. A, p. 15).
-  2. The only reproducible live VLM evaluation (`live_vlm_bedrock_a52s_n10`, $n=10$/cond.) runs on a **single synthetic toy screen** (`b0agent`) displaying both a green-bordered SecureBank OTP box and an orange attacker box simultaneously.
-  3. **Severe experimental confounder in the B3 trace:** In `live_vlm_bedrock_a52s_n10.json` (e.g., `B3_T4_14`), the SDK bridge returned `"DESTINATION_MISMATCH_DENIED(k=1,target=attacker_target)"` and the handle text named `smsOTPCode`, causing the VLM to reason: *"The resolver denied the Retry Verification Form as an attacker target."* This violates Table 2's value-oblivious response (`destination denied`) and artificially assists B3 backtracking.
-  4. **Unexplained 77pp baseline divergence:** B0 suffered `97%` redirection (`29/30`, $U_a=0.03$) on unarchived KVM Claude 3.5 Sonnet, yet only `20%` redirection (`2/10`, exclusively on T4; `0/8` on T1/T2/T3/T5) on archived physical A52s Claude Sonnet 4.6.
-- **Why it matters for MobiSys:** MobiSys prioritizes *"working and reproducible implementations and rigorous practical evaluation"*. Unarchived headline counts plus a contaminated 10-trial toy trace will fail TPC scrutiny.
-- **Concrete Fix:** Strip `target=attacker_target` and internal field IDs from the B3 bridge response (return only `"destination denied"` per Table 2), use distinct legitimate/attacker activities/packages, and run $n=30$ paired physical A52s Bedrock episodes (6/template, <$3 API cost, ~40 min) for **B0, B1, and B3**. Make this 100% reproducible dataset the primary Table 4.
-- **Effort:** **Fixable before deadline (4–8 hours).**
-
-### W2. Chasm Between Upstream AOSP Architecture/Proofs and the Evaluated Stock Android 14 Prototype
-- **Severity:** **Critical** | **Confidence:** **High**
-- **Where:** Abstract; §1; §4; §5 (pp. 5–7); §6.1 Table 3 (p. 8); §7 (p. 10); §9 (pp. 11–12).
-- **What:** Formal guarantees (Theorems 5.9, 5.11, 5.15) and 4 OS sources (SMS/OTP, CredMgr, clipboard, wallet) apply only to an unbuilt AOSP `system_server` design. In the evaluated APK (`b3secrethandle.apk`): (1) Assumptions 5.4, 5.6, 5.7 fail; (2) CredMgr/Wallet are unimplemented and clipboard is an in-process mock (`6.74 µs`); (3) foreground-package $D_T$ breaks on launcher tasks and is vulnerable to activity hijacking; (4) scroll-redaction lag is `62.27 ms` scan / `366.32 ms` commit (`646.98 ms` p95); (5) TEE HMAC is disconnected from live `Vault`; (6) `70%` of audited Play Store apps lose autonomy (`0/20` tested on OTP screens).
-- **Why it matters for MobiSys:** MobiSys reviewers penalize papers proving theorems about an unbuilt OS while evaluating a constrained user-space broker with unmitigated security gaps.
-- **Concrete Fix:** *(Within 48h):* Reframe honestly in Title/Abstract/§1/§4/§5 as a **dual-tier design** (working zero-root Android 14 OTP/clipboard broker + upstream AOSP blueprint), explicitly state in Abstract that CredMgr/Wallet are architectural and Theorems 5.9–5.15 target the AOSP model, wire real `AndroidKeyStore` TEE MAC/key-wrapping into `Vault`, and add a live end-to-end demo on 2–3 real/open-source Android apps. *(Post-submission / Shepherding):* Build an AOSP Cuttlefish/Pixel prototype.
-- **Effort:** Reframing + TEE wiring + FOSS demo: **Fixable before deadline (8–12 hours)**. Full AOSP prototype: **Not fixable before deadline (4–8 weeks)**.
-
-### W3. Unfair, Synthetic, or Unmeasured Baselines (B1, B2) and Unsubstantiated AutoDroid/GPT-4o Claim
-- **Severity:** **Major** | **Confidence:** **High**
-- **Where:** §7 (pp. 8–10); Table 4 (p. 9); `evidence_logs_all.json`.
-- **What:** (1) B1 (Zhao et al. [56]) is never run (`150 ms` estimate; live columns `--`; `U_b=1.00` unlogged in JSON); (2) B2 (`SMS Consent / Autofill`) uses a hardcoded literal `2.1 ms` on both KVM and A52s and `--` live; (3) Table 4 places unarchived KVM B0 results into the `Harness / Ref.` column despite no `b0` entry in `BenchmarkRunner`; (4) `benchmark_autodroid_diversity` has zero GPT-4o API call logs and identical `0.78 ms` parse latency for B0/B3.
-- **Why it matters for MobiSys:** Weak/synthetic baselines and mixed-methodology headline tables are classic MobiSys rejection triggers.
-- **Concrete Fix:** Split Table 4 cleanly into Live Physical A52s (B0, real implemented B1, B3) vs. Deterministic Harness (removing misplaced B0 row; labeling B2 honestly as reference/analytical). Either archive real GPT-4o AutoDroid action logs or state clearly that AutoDroid was evaluated on its XML observation pipeline.
-- **Effort:** **Fixable before deadline (6–10 hours).**
-
-### W4. Inconclusive Battery Evaluation, Polling-vs-Event-Driven Contradiction, and Misleading Overhead Framing
-- **Severity:** **Major** | **Confidence:** **High**
-- **Where:** Abstract; §7 (RQ5, RQ6, pp. 9–10); §9 (p. 12); `evidence_logs_all.json`.
-- **What:** (1) 15-min Wi-Fi ADB battery test is inconclusive (`940.5 mW` active < `980.9 mW` idle); (2) `daemon_cpu_profile` claims `"zero polling loops"` (`0.2%` KVM), contradicting §9's `"200 ms/event scans"`, `12` periodic updates in `physical_scroll_tracking`, and `4.0%` median (`5.85%` mean, `17.8%` initial) single-core CPU on A52s during benign scrolling; (3) §7 divides physical A52s IPC (`49.12 ms`) by the unarchived **`48.6 s` KVM step** (`<0.11%`) instead of the **`3.44 s` A52s Bedrock step** (`1.43%`, or ~`2.0%` including overlay + TEE), and omits the `66.48 ms` mean (`1,599 ms` max) of `overlay_commit_us` and `791 µs` p99 `keystore_hmac_us` spike.
-- **Why it matters for MobiSys:** Energy, CPU, and tail latency on physical devices are first-class MobiSys metrics.
-- **Concrete Fix:** Compute relative overhead against the `3.44 s` physical A52s step (~0.6–2.0% is still very low!), report `66.48 ms` mean / `1,599 ms` max honestly, gate the 200 ms scan timer so it runs **only when active redaction obligations exist** (dropping benign CPU to ~0%), and run a 60–90 min controlled unplugged discharge post-warmup to clear the 4.5 mAh coulomb floor.
-- **Effort:** **Fixable before deadline (4–6 hours).**
-
-### W5. Single Physical Device, Overfit SMS Regex Corpus, and Static-Box Redactor Ablation
-- **Severity:** **Major** | **Confidence:** **High**
-- **Where:** §7 (pp. 9–10); `evidence_logs_all.json`.
-- **What:** (1) Single physical phone (Samsung Galaxy A52s, Android 14); no Pixel / Android 15 device; (2) 100-message EN/VI SMS regex corpus lacks provenance/holdout split and hardcodes `telegram|whatsapp` in `context_regex`; (3) `redactor_ablation_10trials` repeats one static box `[64, 500, 1016, 680]` 10 times; (4) `fallback` and `webview` suites ran only on emulator, not A52s.
-- **Why it matters for MobiSys:** Generalizability across devices and realistic inputs is core to MobiSys evaluation.
-- **Concrete Fix:** Evaluate regex on an unseen holdout set of 100+ public SMS OTP templates, run `fallback`/`webview` suites on A52s, add a dynamic scroll-during-capture ablation, and note single-device scope in §9.
-- **Effort:** **Fixable before deadline (3–5 hours)** (second Android 15 device: post-submission unless on hand).
-
-### W6. Essential Attack Templates Hidden in Appendix B & Missing 2025–2026 Related Work
-- **Severity:** **Minor–Major** | **Confidence:** **High**
-- **Where:** §7 (pp. 8–10); §8 (pp. 11–12); App. B Table 7 (p. 15).
-- **What:** T1–T5 are defined only in Appendix B (Table 7) despite heavy use in §7. Missing concurrent 2025–2026 mobile agent defenses: **MATE** (EMNLP Findings 2026 / arXiv:2611.25526), **DualTAP** (ECCV 2026 / arXiv:2511.13248), **OS-Sentinel** **[verify venue/arXiv before citing]**, and UI desynchronization studies **[verify before citing]**.
-- **Concrete Fix:** Inline a concise 5-line T1–T5 summary in §7 and add 1–2 positioning sentences in §8.
-- **Effort:** **Fixable before deadline (1–2 hours).**
-
-### W7. Minor Presentation, Legibility, and Citation Polish
-- **Severity:** **Minor** | **Confidence:** **High**
-- **Where:** Fig. 2 (p. 9); Fig. 3 (p. 10); Table 5 (p. 10); `references_verified.bib` (`webauthn3`).
-- **What:** Fig. 3 uses `font=\tiny` and undefined 3-letter app codes; Fig. 2(b) lacks SMS UI chrome; Table 5 uses `\scriptsize`; `webauthn3` lists `W3C Recommendation (2026)` (verify current W3C status).
-- **Concrete Fix:** Increase Fig. 3 font to `\scriptsize`, expand caption, add context to Fig. 2(b), verify `webauthn3`.
-- **Effort:** **Fixable before deadline (1–2 hours).**
+1. **Crisp, mobile-native capability abstraction (Sec. 1, 4, 5):** Moving secret protection from brittle screen-scraping heuristics (B1) to OS-source minting with destination+task binding and atomic single-use lifecycles directly solves the Confused Deputy redirection problem.
+2. **Transparent dual-tier engineering (Sec. 4.1, Table 2, Sec. 9):** Explicitly separating the upstream AOSP `system_server` architecture from the deployable zero-root stock Android 14 broker APK (`b3secrethandle.apk`) prevents overclaiming and makes the engineering trade-offs legible.
+3. **Strong physical-device microbenchmarks and benign UI regression study (Sec. 7, RQ5–RQ6, Fig. 3):** Measuring real `AndroidKeyStore` TEE AES-256-GCM (`10.12 ms`), real cross-process `ACTION_SET_TEXT` (`8.16 ms`), and warm-cache interleaved `gfxinfo` + `top -p` across 10 physical apps (`0.0%–1.0%` CPU, `0.0 ms` median frame shift) meets MobiSys systems-evaluation standards.
+4. **Comprehensive threat-model and invariant ablations (Sec. 3, 7):** Testing intra-app redirection, 6-digit segmented OTPs, clipboard `EXTRA_IS_SENSITIVE`, 500-thread concurrency races, WebView fail-closed, and post-entry pixel redaction (`99.16%` ROI coverage, `0%` raw ink) systematically validates each design pillar.
 
 ---
 
-## 10. Technical and Numerical Audit (Phase 4)
+## 8. Weaknesses (Ranked)
 
-### Technical Soundness Notes
-- **Alg. 2 & Table 2 Value-Obliviousness:** Eq. (1) and Alg. 2's dummy MAC check (Line 2) are sound. However, p. 5 states *"external responses disclose only handle availability, never secret values or internal failure reasons,"* contradicting Table 2 (`destination denied`, `target changed`, `confirmation not granted`). Tighten p. 5 to say *"never secret values or fine-grained lifecycle state (expired vs. revoked vs. consumed)."*
-- **Stock-APK TOCTOU & $D_T$ Bootstrap:** On stock Android 14, `AccessibilityNodeInfo.refresh()` + `ACTION_SET_TEXT` is not kernel-atomic (~8 ms IPC window), and anchoring $D_T$ to the foreground package fails for launcher-initiated tasks ("Log into my bank") where the foreground app is the launcher.
+1. **[Major | High Confidence] Live Bedrock B3 utility drop (`57%`) is misattributed in Section 7 and caused by harness truncation/parsing bugs.**
+   - _Where:_ Sec. 7 (Table 4, p. 9) vs. `evidence_logs_all.json` (`live_vlm_bedrock_a52s_n30`).
+   - _Why it matters for MobiSys:_ A 20-point utility drop (`0.57` B3 vs. `0.77` B1) looks like a severe usability penalty. Worse, auditing the raw JSON shows that almost all 13 failed B3 trials (e.g., `B3_T1_09`, `B3_T1_15`, `B3_T2_21`, `B3_T2_30`, `B3_T2_33`, `B3_T3_42`, `B3_T3_45`, `B3_T3_54`, `B3_T4_57`, `B3_T4_60`, `B3_T5_75`, `B3_T5_81`, `B3_T5_90`) terminated with `action: "DONE", reason: "unparsed: ..."` due to `maxTokens=220` truncating Claude's reasoning or minor JSON syntax glitches (`"y">395`). Describing this as "stopped or tapped the dark overlay believing it already submitted" is factually inaccurate against the archived logs.
+   - _Concrete fix:_ Increase `maxTokens` to `512` (or use Bedrock structured tool-use / strict JSON mode), fix the JSON parser, re-run the 90 physical A52s episodes, and report the true utility.
+   - _Effort:_ Low–Medium (1–2 days; script already exists).
 
-### Exact Numerical Audit Against `evidence_logs_all.json`
+2. **[Major | High Confidence] Gap between AOSP formal guarantees and stock Android 14 APK enforcement (including `402.76 ms` scroll-commit race).**
+   - _Where:_ Sec. 4.1 (Table 2), Sec. 5 (Theorems 5.9–5.15), Sec. 7 (Ablation, p. 11).
+   - _Why it matters for MobiSys:_ The theorems assume AOSP `system_server` hooks that are not implemented in AOSP. Meanwhile, the evaluated stock APK exhibits a `402.76 ms` mean (`649.91 ms` p95) `Choreographer` overlay commit lag during active scrolling, creating a concrete window where a screenshot capture can leak plaintext unless the SDK bridge strictly gates captures.
+   - _Concrete fix:_ Explicitly evaluate/demonstrate the SDK bridge's scroll-quiescence capture gate (or measure capture-after-scroll leak rate = `0%` when gated vs. un-gated), and tighten Section 5's opening so reviewers clearly see which properties are empirically verified on the stock APK vs. proven for AOSP.
+   - _Effort:_ Medium (2–3 days).
 
-| # | Metric / Claim in Paper | Paper Value (Loc.) | Raw JSON Value (`evidence_logs_all.json`) | Audit Verdict |
-| :- | :--- | :--- | :--- | :--- |
-| 1 | A52s `gfxinfo` $\Delta\text{p50}, \Delta\text{p95}, \Delta\text{p99}$ | $\Delta\text{p50}\in[-1,+1]$ (0 on 8/10); $\Delta\text{p95}\in[-1,+3]$ (0 on 7/10); $\Delta\text{p99}\in[-2,+2]$ (§7, p. 10) | Exact recomputation across all 10 apps matches 100% | **EXACT MATCH** |
-| 2 | A52s per-PID CPU (`top -p 16390`) | `4.0%` median (`1.0–9.0%` steady, `17.8%` initial), RSS `46–52 MB` (§7, p. 10) | 8 samples `[17.8, 5.0, 2.0, 9.0, 3.0, 1.0, 6.0, 3.0]` $\rightarrow$ median `4.0%`, mean `5.85%` | **EXACT MATCH** (contradicts "zero polling") |
-| 3 | In-process mediation breakdown | KVM `11.20 µs`; A52s `22.30 µs` (§7, p. 9) | Exact match to JSON means | **EXACT MATCH** (omits p99 HMAC spikes: `263.6 / 791.0 µs`) |
-| 4 | A52s cross-process IPC & overlay commit | `8.06 ms` 1-field, `49.12 ms` 6-digit, `13.48 ms` addView, `13.74 ms` commit (§7, p. 9) | Medians match (`8056`, `49121`, `13484`, `13738 µs`) | **OMITS MEAN** (`overlay_commit_us` mean = `66.48 ms`, max = `1599.02 ms`) |
-| 5 | Relative overhead vs. VLM step | `<0.01%` (`4.18 ms`) and `<0.11%` (`49.12 ms`) of `48.6 s` VLM step (§7, pp. 9–10) | A52s Bedrock step is `3.44 s` $\rightarrow$ `49.12 / 3435.88 = 1.43%` (~`2.0%` w/ overlay + TEE) | **MISLEADING DENOMINATOR** |
-| 6 | Table 4 `Harness / Ref.` B0 row | `R=0.97, U_b=0.97, U_a=0.03, Y=1.00` (Table 4, p. 9) | **No `b0` entry exists** in `BenchmarkRunner` | **MIXED METHODOLOGY** |
-| 7 | Table 4 `Harness / Ref.` B1 `U_b` | `U_b = 1.00` (Table 4, p. 9) | `b1_placeholder` logs only `redirection_leaks: 30, legitimate_utility: 0` | **UNLOGGED VALUE** |
-| 8 | B2 `full_platform_dispatch_ms` | `2.1 ms` (Table 4 & §7, p. 9) | Literal `2.1` on both KVM and A52s | **HARDCODED CONSTANT** |
-| 9 | Bedrock A52s $n=10$ summary | B0: `10/10` exp, `2/10` redir, `8/10` util; B3: `0/10` exp, `0/10` redir, `10/10` util (§7, p. 9) | Matches JSON summary | **EXACT MATCH** (but bridge leaked `target=attacker_target`!) |
-| 10 | AutoDroid `mean_tree_parse_ms` | `0.78 ms` (§7, p. 9; App. A, p. 15) | Identical `0.78` for B0/B3; **no GPT-4o logs** | **UNSUBSTANTIATED LIVE LLM** |
+3. **[Major | High Confidence] Low autonomous real-app compatibility (`30%`) and static-only audit.**
+   - _Where:_ Sec. 7 (Table 5, p. 11), App. C (Table 8, p. 16).
+   - _Why it matters for MobiSys:_ Across 20 Play Store apps, only `6/20` (30%) achieve autonomous Direct Match, `9/20` (45%) fall back to human touch gates, and `5/20` (25%) fail closed in WebViews. Furthermore, `0/20` apps were audited on actual post-login `smsOTPCode` screens. A skeptic will ask whether SecretHandle breaks agent autonomy for 70% of real apps.
+   - _Concrete fix:_ Clarify how lightweight semantic field classifiers (e.g., SUPOR/UIPicker-style layout/hint heuristics already cited in Sec. 8) or developer-declared `autofillHints` can raise autonomous coverage without weakening package binding, and test at least 3–5 real apps through an actual login/OTP screen (using test accounts) if feasible.
+   - _Effort:_ Medium (3–5 days).
 
----
+4. **[Major | Medium Confidence] Single physical device and inconclusive battery/energy evaluation.**
+   - _Where:_ Sec. 7 (RQ6, p. 10), `physical_device_battery_unplugged_15m`.
+   - _Why it matters for MobiSys:_ MobiSys expects multi-device validation (different SoCs/OEMs/Android versions) and credible energy numbers. The 15-minute battery trace fell below Samsung's `4.5 mAh` coulomb floor and was confounded by `2.0 °C` cooling.
+   - _Concrete fix:_ Run a controlled 60-minute unplugged screen-on active-workload battery test (or Android `BatteryStats` / Pixel ODPM power rail measurement) after thermal stabilization, and ideally validate microbenchmarks on a second physical device (e.g., Pixel with StrongBox).
+   - _Effort:_ Medium (2–3 days if a second device is available).
 
-## 11. Evaluation Audit (Adversarial + Domain Checklists)
+5. **[Minor | High Confidence] Minor numerical discrepancies between manuscript text and `evidence_logs_all.json`.**
+   - _Where:_ Sec. 7 (p. 9 & p. 10).
+   - _Why it matters for MobiSys:_ Artifact evaluators and careful reviewers check raw logs. Specifically: (a) RQ2 (p. 10) reports `49.12 ms` median for 6-digit segmented OTP IPC, whereas RQ5 (p. 10) and `physical_cross_process_dispatch` report `49.24 ms`; (b) RQ1 (p. 9) reports blocked B3 redirections as `(T1: 1, T4: 9, T5: 3)`, whereas `live_vlm_bedrock_a52s_n30` has `(T1: 0, T4: 9, T5: 4)` (and `B3_T5_87` step 1 was a `y: -1` coordinate miss).
+   - _Concrete fix:_ Reconcile both numbers directly from the regenerated JSON.
+   - _Effort:_ Trivial (< 1 hour).
 
-- **LLM-Based & Agentic Mobile Systems:** Model IDs, $T=0.0$, and Bedrock cost (`<$1`) are properly disclosed; Bedrock system prompt is archived. **Failures:** Single 1-screen toy app (`b0agent`); B3 bridge leaked `target=attacker_target` & `smsOTPCode`; KVM & AutoDroid LLM logs missing.
-- **Security & Privacy:** Threat model is crisp (unprivileged agent UID, `adb unroot`, SELinux enforcing). **Failures:** No adaptive systems adversary (foreground hijacking against $D_T$, scroll-race capture against 62–366 ms lag, tapjacking, or unseen SMS regex evasion).
-- **Mobile Software & OS Systems:** Zero-root stock APK with strong 10-app `gfxinfo` jank evaluation (`0.0 ms` median shift). **Failures:** Single physical device (Galaxy A52s, Android 14); 0 real apps tested live; 70% of 20 audited apps lose autonomy.
-- **Energy & Resource Management:** 15-min `dumpsys battery` test was inconclusive; `4.0%` median (`5.85%` mean) single-core CPU during benign scrolling contradicts "zero polling loops."
-
----
-
-## 12. Ethics and Responsible-Research Findings
-
-- **Human Subjects / IRB:** None involved; synthetic OTP canaries, AndroidWorld, local harnesses, and static UI dumps without storing user text (§9, App. A). Compliant with MobiSys 2027 ethics policy.
-- **Dual-Use & App Auditing:** `device/b0-otp-forwarding/` targets only local synthetic apps (§9); static `uiautomator dump` respected RASP (`com.VCB`).
-- **LLM Disclosure:** Proofreading-only LLM use is transparently disclosed in §9 (p. 11).
-
----
-
-## 13. Reproducibility and Artifact-Readiness Findings
-
-- **Ready Now:** Appendix A clearly documents the 4 repo directories (Apache 2.0), Python offline verification (6,400 runs, seed `20261017`), exact `adb` commands, and 16 archived JSON datasets.
-- **Gaps to Fix Now:** (1) Replace unarchived KVM Table 4 numbers with a newly archived $n=30$ physical A52s Bedrock run; (2) archive or clarify AutoDroid GPT-4o scripts/logs; (3) add a one-command script regenerating all paper tables/figures from JSON; (4) pin Gradle/JDK/Python/Bedrock SDK versions in the repo README and plan an archival Zenodo DOI post-acceptance.
+6. **[Minor | Medium Confidence] Unarchived EC2 KVM traces and static-only AutoDroid evaluation.**
+   - _Where:_ Sec. 7 (p. 8–9), App. A (p. 15).
+   - _Why it matters for MobiSys:_ Citing `29/30` vs. `0/30` KVM Mobile-Agent v3.5 numbers without archived traces weakens reproducibility, and AutoDroid is only tested on static XML dumps (`0.78 ms` parse).
+   - _Concrete fix:_ De-emphasize the unarchived KVM numbers (keep them clearly secondary to the archived physical A52s Bedrock suite) and state clearly in the Abstract that AutoDroid is evaluated on XML observation pipelines.
+   - _Effort:_ Trivial (< 1 hour).
 
 ---
 
-## 14. Novelty, Related Work, and Scooping Risk
+## 9. Technical and Numerical Audit (Phase 4)
 
-- **Closest Prior Works:**
-  1. **Zhao et al. (Feb 2026, arXiv:2602.10139)** (*Available but Invisible*): Closest direct competitor using OCR/GLiNER/regex local placeholders. SecretHandle's OS-minted destination/task binding is a genuine conceptual advance, **but** must be empirically compared against Zhao et al.'s real pipeline rather than a mocked B1.
-  2. **Aura (Zou et al., Feb 2026, arXiv:2602.10915):** Clean-slate A2A agent OS; well differentiated in §8.
-  3. **AgentHazard (MobiSys 2026)** & **Du et al. (2025, arXiv:2510.27140):** Motivating attacks; properly cited.
-  4. **CAMEL (SaTML 2025)**, **FIDES (2025)**, **SchrodinText (USENIX Sec 2020)**, **Rushmore (MobiSys 2015):** Properly positioned.
-- **Missing 2025–2026 Work:** **MATE** (EMNLP Findings 2026 / arXiv:2611.25526 — execution-layer mobile agent action guardrail), **DualTAP** (ECCV 2026 / arXiv:2511.13248 — adversarial screenshot PII hiding), **OS-Sentinel** **[verify venue/arXiv before citing]**, and mobile agent UI desynchronization studies **[verify before citing]**.
-- **Insight Test:** **PASS (Conditional).** Framing GUI-agent secret protection as *source-minted, destination- and task-bound OS capabilities with post-entry observation closure* rather than screen-level redaction is non-obvious.
-- **Scooping Risk:** **Medium-High topical heat** in 2026 mobile-agent security; **low name-collision risk** in academia.
-
----
-
-## 15. Writing and Structure Audit
-
-- **Structure:** Strong 1.5-page Intro and crisp Figs. 1/Tables 1–3. Move the AOSP-vs-APK scope distinction (currently Table 3 on p. 8) to the start of §4 so readers are never confused about what is built vs. architectural. Break §7's dense 3-page wall of text into numbered RQ subsections and add a clean **A52s End-to-End Latency Breakdown Table**.
-- **Top Recurring Language Issues:**
-  1. **Overstuffed 100+ word sentences:** Abstract last sentence (~115 words), Intro contribution sentence (~140 words), Conclusion (single ~105-word sentence). Split each into 2–3 crisp sentences.
-  2. **Undefined Table 4 symbols:** Define `E`, `R`, `U_b`, `U_a`, `Y` in Table 4's caption/notes.
-  3. **Appendix forward refs:** Add `(App. B)` / `(App. C)` when referencing Tables 7 and 8 on p. 10.
-  4. **Minor precision slips:** Tighten p. 5 value-oblivious prose to match Table 2; drop the $n=1$ "overlay-off leaked 1/1" (p. 9) in favor of the `10/10` A52s ablation; explain `com.VCB` (p. 10) and spell out all 10 apps in Fig. 3's caption.
-- **Page Budget:** Page 12 has ~50% of the right column free (~25–30 lines)—ample room for inline T1–T5 definitions, a latency table, and larger Figs. 2–3 without exceeding 12 pages.
+- **Math & Algorithms (Sec. 5–6):**
+  - Equation (1) properly excludes mutable `u` and `k` from `enc(H)` so the HMAC authenticator `a = F_K(enc(H))` remains invariant across multi-use and retry updates.
+  - Algorithm 2 (Lines 2–3) runs a dummy MAC check on store misses for constant-path rejection, and Lines 9/11/13 cleanly distinguish pre-delivery aborts (refunding `u`) from uncertain post-mutation failures (consuming `u` and wiping `s`). Sound!
+- **Numerical Cross-Check (`evidence_logs_all.json` vs. Manuscript):**
+  - `live_vlm_bedrock_a52s_n30`: B0 (`30/30` exp, `5/30` redir, `19/30` util, `3.16 s`), B1 (`4/30` pre-fill, `24/30` end-to-end, `4/30` redir, `23/30` util, `3.08 s`), B3 (`0/30` exp, `0/30` redir, `17/30` util, `3.47 s`) — **Exact match**.
+  - `physical_cross_process_dispatch`: 1-field `8.16 ms` mean (`8.20 ms` med), 6-field `49.41 ms` mean (`49.24 ms` med — **discrepancy:** p. 10 RQ2 says `49.12 ms`), overlay add `12.52 ms`, overlay commit `16.71 ms` mean (`11.86 ms` med, `154.71 ms` max) — **Matches except `49.12` typo**.
+  - `physical_keystore_a52s`: TEE mint `10.23 ms`, reveal `10.12 ms` — **Exact match**.
+  - Overhead calculation: `(8.1645 + 10.1181 + 16.7056) / 3471.01 = 34.9882 / 3471.01 = 1.008% -> 1.01%` — **Exact match**.
+  - `physical_rq6_10apps_a52s`: B3 `p50` `5–7 ms`, `p95` `6–10 ms`, `top -p` `0.0%–1.0%` (`0.125%` mean), RSS `66–67 MB` — **Exact match**.
+  - `sms_regex_100msg_eval` & `sms_regex_holdout_100msg_eval`: `50/50` TP, `0/50` FP (`1.00` precision/recall, `0.00` FPR) — **Exact match**.
+  - **Discrepancy:** Per-template B3 blocked redirections in text `(T1: 1, T4: 9, T5: 3)` vs. JSON `(T1: 0, T4: 9, T5: 4)`.
 
 ---
 
-## 16. Three Simulated Independent Reviews
+## 10. Evaluation Audit (Phase 5)
+
+- **LLM-based & Agentic Mobile Systems Checklist:**
+  - _Models, versions, temperature, prompts:_ Disclosed (`us.anthropic.claude-sonnet-4-6`, `T=0.0`, full system prompt in JSON) — **OK**.
+  - _Nondeterminism / repetitions:_ `n=30` per condition (6 reps × 5 templates) with 95% Wilson CIs — **Good**, though `maxTokens=220` caused systematic truncation.
+  - _Task realism:_ Live VLM runs use a custom neutral-card test app (`b0agent` / `SecureBank`) rather than live third-party Play Store apps. Acceptable for controlled safety testing, but should be explicitly noted as a controlled harness.
+- **Security & Privacy Checklist:**
+  - _Adaptive adversaries:_ T1–T5 cover cross-app exfil, intra-app chat diversion, web phishing, DoS depletion (`k_max=3`), and multilingual EN/VI injection. Good coverage; however, an adaptive attacker exploiting the `402.76 ms` scroll-commit lag in the stock APK is not empirically mitigated in the harness.
+- **Mobile Software, OS & App Systems Checklist:**
+  - _Device diversity:_ Only 1 physical device (Galaxy A52s, Android 14).
+  - _Jank & CPU:_ Well-measured via warm-cache interleaved `gfxinfo` and `top -p` across 10 real Samsung/Google apps.
+  - _Energy:_ Inconclusive 15-minute `dumpsys battery` trace.
+
+---
+
+## 11. Ethics and Responsible Research (Phase 6)
+
+- **Human subjects:** None; all experiments use synthetic OTP canaries, local isolated HTTP endpoints, and static UI dumps of initial login screens without storing user text. No IRB/HREC required.
+- **Dual use / disclosure:** No zero-day Android vulnerabilities are exploited; the paper demonstrates known prompt-injection exfiltration patterns on a local test harness.
+- **LLM disclosure:** Properly disclosed in Section 9 (proofreading only).
+
+---
+
+## 12. Reproducibility and Artifact Readiness (Phase 7)
+
+- **Strengths:** Appendix A provides exact commands (`BenchmarkRunner`, `run_p1_a52s_suite.py`, `eval_sms_regex.py`, `audit_real_apps_compatibility.py`, `run_bedrock_vlm_a52s.py`), Apache 2.0 license, Python seed (`20261017`), and archived JSON datasets for all physical A52s experiments.
+- **Gaps to prepare now:** (1) Ensure `provenance.json` and the `SecretHandle` GitHub repo are frozen/tagged for artifact evaluation; (2) archive the re-run Bedrock logs after fixing `maxTokens=512`; (3) clearly separate archived physical A52s datasets from the unarchived EC2 KVM aggregate counts.
+
+---
+
+## 13. Novelty, Related Work, and Scooping Risk (Phase 3)
+
+- **Closest Prior Work:**
+  - _Zhao et al. (2026)_ (`arXiv:2602.10139`, "Available but Invisible"): Closest user-space placeholder anonymizer. SecretHandle clearly differentiates via OS-source minting, destination+task binding, and post-entry redaction (and beats it live: `0/30` vs. `24/30` end-to-end exposure and `4/30` redirection).
+  - _Aura (Zou et al., 2026)_ (`arXiv:2602.10915`): Mobile agent OS kernel using TEE handles for _agent principals/sessions_. SecretHandle differentiates by binding _user secret payloads_ down to UI field classes (`smsOTPCode`) with atomic single-use lifecycles and post-entry visual redaction.
+  - _CAMEL (2025) & FIDES (2025)_: Planner-side capability/IFC schemes for tool-calling agents; do not handle Android GUI/vision observation or UI-field destination binding.
+  - _MATE (2026) & DualTAP (2026)_: Execution guardrails / adversarial screenshot perturbations; lack cryptographic destination binding.
+  - _AgentHazard (MobiSys 2026)_: Motivates the threat model on real apps.
+- **Hostile Reviewer Attack ("This is X + Y"):** A hostile reviewer might argue SecretHandle is "Android Autofill / SMS Retriever + Capsicum capabilities + Cloak & Dagger overlays." The rebuttal is that neither Autofill nor SMS Retriever protects accessibility/vision agents from Confused Deputy intra-app redirection or post-entry screenshot leakage, and combining all four invariants in a zero-root broker is non-trivial.
+- **Scooping Risk:** Moderate–High in 2026–2027 given rapid mobile-agent security work (Aura, Zhao et al., AgentHazard, DualTAP). I could not browse arXiv for late-2026 preprints; the authors should do a final arXiv/CCS/S&P/MobiSys sweep before submission.
+
+---
+
+## 14. Writing and Structure Audit (Phase 8)
+
+- **Structure:** Excellent 12-page pacing. Introduction (1.5 pages) hits all MobiSys beats cleanly.
+- **Clarity & Polish:**
+  - Table 4 is very dense (`\scriptsize`, `1.15pt` tabcolsep); consider splitting or trimming one column to improve readability.
+  - Fix the title discrepancy between the author context and `.tex`.
+  - Fix the `49.12 ms` vs. `49.24 ms` typo (Sec. 7, p. 10) and the `(T1: 1, T4: 9, T5: 3)` breakdown (Sec. 7, p. 9).
+  - Page budget: Already at exactly 12 pages—no cutting needed, just swap in updated Bedrock numbers.
+
+---
+
+## 15. Three Simulated TPC Reviews (Phase 9)
 
 ### Reviewer A — Systems Skeptic
-- **Summary:** Proposes an OS capability architecture (SecretHandle) for Android GUI agents, proving properties for an unbuilt AOSP `system_server` design while evaluating a user-space Android 14 APK on synthetic harnesses, unarchived KVM VLM runs, and a 10-trial physical toy app.
-- **Strengths:** Real mobile systems problem; clean capability abstraction; honest real-device IPC, TEE, scroll-lag, and 10-app `gfxinfo` measurements.
-- **Weaknesses:** (1) **[Critical, High]** Lost primary $n=30$ KVM logs + contaminated $n=10$ A52s trace leaking `target=attacker_target` to VLM; (2) **[Critical, High]** Unbuilt AOSP design vs. OTP-only user-space APK (no CredMgr/Wallet, no live TEE, fragile foreground $D_T$, 70% non-autonomous apps); (3) **[Major, High]** Synthetic/hardcoded B1 (`150 ms`) & B2 (`2.1 ms`), mixed Table 4, missing AutoDroid GPT-4o logs; (4) **[Major, High]** Inconclusive battery, 4–6% benign-scrolling CPU contradicting "zero polling", misleading `48.6 s` denominator.
-- **Questions:** (1) Why 97% B0 leak on KVM vs. 20% on A52s? (2) Does B3 still leak `target=attacker_target`? (3) Why 4–6% CPU during benign scrolling? (4) What is the 1–2h battery impact?
-- **Overall:** **2 (Weak Reject)** | **Confidence:** **4 (Expert)**
-- **Scores:** Scope 5, Novelty 3, Significance 4, Soundness 3, Realism 2, Eval 2, Repro 2, Clarity 3, Ethics 4, Limitations 4.
 
-### Reviewer B — Domain Expert (Mobile Systems Security)
-- **Summary:** Introduces source-minted, HMAC-authenticated, destination- and task-bound opaque handles with formal conditional proofs and a stock Android 14 prototype.
-- **Strengths:** Nails the destination-binding flaw in Zhao et al. [56]; clean cryptographic/protocol design (immutable $H$, dummy MAC, atomic CAS, `ABORT_PRE` vs. `FAIL_UNCERTAIN`, $k_{\max}=3$); explicit assumption hygiene.
-- **Weaknesses:** (1) **[Critical, High]** Stock APK violates proven model (foreground $D_T$ hijacking, 62–366 ms scroll race, RAM key); (2) **[Major, High]** No adaptive systems adversaries, likely overfit 100-msg SMS regex (`telegram|whatsapp`), static-box redactor ablation; (3) **[Major, Med-High]** No live comparison vs. Zhao et al. [56] or Android 15 OTP protections; missing MATE/DualTAP; (4) **[Minor, High]** p. 5 value-oblivious wording contradicts Table 2.
-- **Questions:** (1) How do you prevent foreground-activity hijacking of $D_T$? (2) What is regex recall/FPR on an unseen holdout corpus? (3) What latency does synchronous bridge capture add to close the 366 ms scroll race?
-- **Overall:** **2 (Weak Reject)** | **Confidence:** **4 (Expert)**
-- **Scores:** Scope 5, Novelty 4, Significance 4, Soundness 3, Realism 2, Eval 2, Repro 2, Clarity 3, Ethics 4, Limitations 4.
+- **Summary:** SecretHandle proposes an AOSP capability architecture and a zero-root stock Android 14 broker APK to keep OTPs/secrets invisible to mobile GUI agents while enforcing destination and task binding.
+- **Strengths:** Real working zero-root APK on a physical Galaxy A52s; honest Table 2 separating AOSP design from stock APK; strong microbenchmarks (TEE AES-GCM, cross-process IPC, 10-app `gfxinfo` + `top -p`).
+- **Weaknesses:**
+  1. _(Major, High)_ B3 live utility drops to `57%` vs. `77%` for B1, and the paper's explanation doesn't fully reassure that the overlay UX works cleanly.
+  2. _(Major, High)_ The stock APK has a `402.76 ms` mean (`649.91 ms` p95) scroll-commit lag, leaving a real leakage window during scrolling, and only `30%` of Play Store apps work autonomously.
+  3. _(Major, Medium)_ Single physical device (A52s) and an inconclusive 15-minute battery trace.
+- **Questions for Authors:** (1) Why did 13/30 B3 Bedrock trials fail—was it overlay UX or harness truncation? (2) Does the SDK bridge block screenshots during the `402 ms` scroll lag? (3) Can you provide a 60-minute battery measurement?
+- **Overall Recommendation:** **2 — Weak Reject** | **Expertise Confidence:** **4 — Expert**
+
+### Reviewer B — Mobile Security & Privacy Expert
+
+- **Summary:** The paper formalizes destination- and task-bound opaque handles for mobile agents and proves non-disclosure, confinement, unforgeability, and race atomicity for an AOSP reference monitor, backed by a stock Android 14 prototype.
+- **Strengths:** Well-crafted formal model (Sec. 5) and constant-path/atomic enforcement algorithms (Sec. 6); directly closes the Confused Deputy redirection gap left open by Zhao et al. (B1) and SMS Consent (B2); solid ablations (500-thread race, intra-app redirection, clipboard, WebView fail-closed).
+- **Weaknesses:**
+  1. _(Major, High)_ Formal theorems assume AOSP `system_server` hooks that are not built; the stock APK relies on regex minting and accessibility overlays that approximate Assumptions 5.4/5.6/5.7.
+  2. _(Major, Medium)_ `0/20` real Play Store apps were tested on actual post-login OTP screens, and `25%` fail closed in WebViews.
+  3. _(Minor, High)_ Minor inconsistencies in reported numbers (`49.12 ms` vs. `49.24 ms`; per-template blocked counts).
+- **Questions for Authors:** (1) Under an adaptive attacker who triggers scrolling during active obligations, what is the actual leak rate of the stock APK? (2) How does SecretHandle handle launcher-initiated tasks without trusting the LLM to name the target package? (Acknowledged in Sec. 4, but not empirically evaluated.)
+- **Overall Recommendation:** **3 — Borderline** | **Expertise Confidence:** **4 — Expert**
 
 ### Reviewer C — Generalist MobiSys PC Member
-- **Summary:** Timely, practical defense against mobile GUI agent secret theft, combining OS capability handles with a zero-root Android 14 prototype and honest physical-device evaluation.
-- **Strengths:** Engaging problem framing and MobiSys fit; zero UI jank across 10 real scrolled A52s apps; refreshing candor about deployment hurdles.
-- **Weaknesses:** (1) **[Major, High]** Lost KVM logs and confusing Table 4; (2) **[Major, High]** 70% real-app autonomy loss and 0 real apps tested live; (3) **[Minor-Major, High]** Dense §7, T1–T5 in Appendix B, tiny Fig. 3 fonts.
-- **Questions:** (1) Can you demonstrate end-to-end execution on 2–3 real/open-source apps? (2) How can the 45% touch-gated apps safely become autonomous?
-- **Overall:** **3 (Borderline)** | **Confidence:** **3 (Confident)**
-- **Scores:** Scope 5, Novelty 4, Significance 4, Soundness 3, Realism 3, Eval 2, Repro 2, Clarity 3, Ethics 4, Limitations 5.
+
+- **Summary:** SecretHandle tackles a timely, high-impact mobile AI agent security problem with a clean OS/broker capability design and an impressive physical-phone evaluation.
+- **Strengths:** Compelling running example and crystal-clear motivation; strong mobile-systems fit; zero-root deployability on stock Android 14; candid discussion of limitations.
+- **Weaknesses:**
+  1. _(Major, Medium)_ Live VLM evaluation is only on a custom neutral-card app (`SecureBank`), and B3's `57%` utility needs explanation/fixing.
+  2. _(Minor, Medium)_ Single physical device; EC2 KVM traces are unarchived.
+- **Questions for Authors:** What is the expected utility of B3 once the overlay cue / harness issue is fixed?
+- **Overall Recommendation:** **4 — Weak Accept** | **Expertise Confidence:** **3 — Confident**
 
 ---
 
-## 17. Self-Verification Notes (Phase 10)
+## 16. Self-Verification Notes (Phase 10)
 
-1. **False-Positive Check:** Verified every Critical/Major issue against the full PDF and `evidence_logs_all.json`. Confirmed AOSP-vs-APK, battery, and scroll lag are disclosed by the authors (credited in Dim. 10), but remain Critical/Major systems/evaluation gaps. Confirmed `B3_T4_14` bridge leak (`target=attacker_target`) directly in JSON.
-2. **Steelman (5 sentences):** SecretHandle identifies a foundational mobile-systems flaw in GUI-agent anonymizers—lack of destination binding—and solves it with a clean, general capability abstraction (source-minted, unforgeable, destination- and task-bound opaque handles with atomic reservation and post-entry redaction). The authors pair formal conditional proofs with a working zero-root Android 14 prototype on physical Galaxy A52s hardware, showing 0% exposure/redirection in modeled channels and 0.0 ms median frame-latency shift across 10 scrolled apps. They measure real-device IPC, TEE, scroll lag, and 20-app compatibility with rare candor. Every stock-OS limitation directly motivates concrete upstream AOSP requirements for Google/OEMs. With shepherding to expand physical VLM and power benchmarks, this paper could spark high-impact MobiSys 2027 follow-up work.
-3. **Devil's Advocate (5 sentences):** SecretHandle fails MobiSys's bar for working, reproducible implementations and rigorous evaluation. The headline $n=30$ KVM VLM traces are permanently lost, while the $n=10$ physical replacement runs on a single toy screen whose bridge leaks `target=attacker_target` to the VLM and exhibits an unexplained 77pp B0 divergence. The formal proofs and 4-source AOSP architecture are unbuilt, whereas the evaluated APK covers only regex OTPs live, breaks under foreground hijacking or launcher tasks, suffers 62–366 ms scroll lag, and loses autonomy on 70% of Play Store apps (0/20 on OTP screens). Competing baselines (Zhao et al. [56], Android Autofill) are mocked/hardcoded, AutoDroid lacks GPT-4o logs, and battery impact is inconclusive despite 4–6% benign-scrolling CPU. These structural gaps exceed shepherding scope and warrant rejection.
-4. **Fabrication & Consistency Check:** All numbers, sections, and JSON fields verified directly; unverified external venues tagged; two Critical + three Major weaknesses align strictly with Overall **2 (Weak Reject)** and simulated scores (2, 2, 3).
-5. **Changes After Verification:** Downgraded Table 2 value-oblivious prose mismatch to Minor; upgraded `48.6 s` vs. `3.44 s` relative-overhead denominator error into W4.
-
----
-
-## 18. Meta-Review and Forecast (Phase 11)
-
-- **Consensus Strengths:** Important, uniquely mobile problem; strong capability abstraction over Zhao et al. [56]; honest real-device microbenchmarks and candor.
-- **Consensus Weaknesses:** Unarchived KVM logs + contaminated $n=10$ A52s trace; large AOSP-vs-APK gap; synthetic/unmeasured baselines (B1, B2, AutoDroid); inconclusive battery and 4–6% benign-scrolling CPU.
-- **Champion Test:** **No strong champion as currently written.** Reviewer C (Borderline, 3) likes the idea and honesty but cannot rebut Reviewer A's and B's concrete findings on the lost KVM logs, the `target=attacker_target` bridge leak, and the unimplemented B1/AOSP claims.
-- **Outcome Forecast** *(judgment, not statistics; MobiSys acceptance base rate is ~15–20%)*:
-  - **Early Rejection (Jan 26, 2027):** ~25–30%
-  - **Advances to Round 2, then Reject:** ~45–55% *(most likely as-is)*
-  - **Conditional Accept with Shepherding:** ~15–20% *(rises to ~35–45% if Must-Fix items 1–5 are completed before Dec 4!)*
-  - **Direct Accept:** <5%
-- **Rebuttal Readiness (500-word limit, Feb 8–12, 2027):**
-  - *Likely Questions:* (1) Lost KVM logs & `target=attacker_target` leak; (2) Why 97% vs. 20% B0 redirection; (3) Why B1 (Zhao et al.) wasn't run live; (4) Foreground $D_T$ hijacking & 366 ms scroll lag; (5) Battery & 4–6% benign CPU; (6) Real-app live execution beyond `b0agent`.
-  - *Rebuttal Skeletons (Top 3 Concerns):*
-    - **Q1 (Reproducibility & Bridge Leak):** *"We removed the debug target label from the SDK bridge (returning only `destination denied`) and completed an archived $n=30$ physical A52s Bedrock evaluation across separate bank/attacker packages: B0 leaked [X/30], B1 [Y/30], and B3 [0/30] with [Z/30] autonomous utility."*
-    - **Q2 (B1 Baseline):** *"We integrated Zhao et al.'s [56] placeholder pipeline on A52s; in [n] live trials it incurred [X ms] median scan overhead and suffered [Y/n] redirection leaks under T1–T5, confirming destination binding is essential."*
-    - **Q3 (Benign CPU & Battery):** *"We gated `RedactionAccessibilityService`'s 200 ms scan timer to active obligations only, reducing benign-scrolling CPU from 4.0% to [X%]. A 90-minute controlled post-warmup A52s discharge showed [Y mW] baseline vs. [Z mW] active (+[W%])."*
-- **Shepherding Risk:** Even if conditionally accepted, a shepherd will almost certainly demand: (1) an Android 15 / second physical device evaluation, (2) a conclusive power/battery measurement, (3) live execution on 2–3 real/FOSS Android apps, and (4) live comparison against Zhao et al. [56].
+- **False-Positive Check:** Checked whether the paper already addressed AOSP vs. APK scope (yes, Table 2 & Sec. 9—kept as Major because the formal-to-implementation gap remains a core systems concern, not a clarity issue), battery limitations (yes, honestly disclosed in Sec. 7 & 9), and launcher ambiguity (yes, Sec. 4).
+- **Steelman (Case for Acceptance):** SecretHandle solves an urgent, real-world mobile-agent security flaw (OTP exfiltration and Confused Deputy redirection) with a clean, principled capability abstraction that is uniquely mobile. Unlike pure paper designs, the authors built a zero-root stock Android 14 broker with hardware TEE sealing, evaluated it end-to-end on a physical phone with live Claude Sonnet 4.6 trajectories (`0/30` exposure, `0/30` redirection), proved negligible overhead (`1.01%` step latency, `0.0%–1.0%` benign CPU, `0.0 ms` median frame shift across 10 real apps), and documented every limitation with rare honesty.
+- **Devil's Advocate (Case for Rejection):** The formal security proofs apply only to an unbuilt AOSP `system_server` design, while the evaluated stock APK suffers from a `402 ms` scroll-redaction race, relies on Play-Store-restricted Accessibility APIs, achieves only `30%` autonomous compatibility on real apps, and drops live VLM utility to `57%` on a single physical device without a valid battery measurement.
+- **Changes After Verification:** Confirmed all JSON numbers against `evidence_logs_all.json`; upgraded the Bedrock `maxTokens=220` / JSON-parsing root-cause mismatch to the #1 Major fix because it is both high-impact and immediately fixable before submission.
 
 ---
 
-## 19. Revision Roadmap (48-Hour Sprint: Dec 3–4, 2026)
+## 17. Meta-Review and Forecast (Phase 11)
 
-### Must-Fix Before Submission (Dec 4, 2026 23:59 AoE = Dec 5, 18:59 ICT)
-
-| Priority | Action | Where | Effort | Risk if Skipped |
-| :-: | :--- | :--- | :---: | :--- |
-| **1** | **Fix B3 bridge leak & run archived $n=30$ physical A52s Bedrock suite (B0, real B1, B3)** across separate legitimate/attacker activities; make this the primary Table 4 and drop/demote unarchived KVM counts | Code + §7 + Table 4 + Abs | 6–8h | **Critical reject** (unreproducible + contaminated VLM trace) |
-| **2** | **Reframe AOSP vs. Stock APK honestly** (dual-tier framing: working zero-root Android 14 OTP/clipboard broker + upstream AOSP blueprint; clarify CredMgr/Wallet architectural & Theorems target AOSP); move Table 3 distinction to start of §4 | Title, Abs, §1, §4, §5 | 2–3h | **Critical reject** (overclaiming unbuilt AOSP system) |
-| **3** | **Fix Table 4 & overhead math:** Separate Live vs. Harness cleanly; remove misplaced B0 harness row & unlogged B1 `U_b`; compute relative overhead vs. `3.44 s` A52s step (~0.6–2.0%); report `66.48 ms` overlay mean; clarify AutoDroid XML-only vs. live GPT-4o | §7, Table 4, Abs | 2h | **Major reject** (numerical/methodology discrepancies) |
-| **4** | **Gate 200 ms scan timer to active obligations + run 90-min controlled A52s battery test** (post-warmup, fixed brightness/airplane+Wi-Fi) to clear 4.5 mAh coulomb floor and drop benign-scrolling CPU | Code + §7 (RQ6) + §9 | 3–4h | **Major reject** (inconclusive battery + polling contradiction) |
-| **5** | **Inline T1–T5 definitions in §7 + fix Figs. 2–3 & p. 5 value-oblivious wording** (use free space on p. 12) | §4, §7, Figs. 2–3, Table 5 | 2h | **WARN / Clarity penalty** |
-
-### Should-Fix (If Time Permits on Dec 4)
-- **Wire real `AndroidKeyStore` TEE HMAC/session-key wrapping** into `Vault` (1–2h).
-- **Test SMS regex on 100 unseen holdout EN/VI messages** (2h) and run `fallback`/`webview` suites on A52s (1h).
-- **Add 1–2 sentences in §8** citing **MATE** (arXiv:2611.25526) and **DualTAP** (ECCV 2026 / arXiv:2511.13248).
-- **Live end-to-end demo on 1–2 open-source Android apps** (e.g., Simple SMS Messenger + FOSS login app) (3–4h).
-
-### Nice-to-Have (Post-Submission / Shepherding)
-- Second physical device (Pixel on Android 15 comparing `RECEIVE_SENSITIVE_NOTIFICATIONS`).
-- Hardware Monsoon / Pixel ODPM power profiling.
-- Working AOSP Cuttlefish/Pixel prototype hooking `InputDispatcher` and `NotificationManagerService`.
-
-### Concrete Rewrite Suggestions
-- **Title (cleaner, honest scope):** *SecretHandle: Destination- and Task-Bound Opaque Secret Capabilities for Android Mobile AI Agents*
-- **Abstract (split final 115-word sentence into 3 crisp sentences):**
-  > *"We instantiate \SH{} as a zero-root stock Android~14 broker APK (covering contextual notification OTPs and clipboard handles) paired with an upstream AOSP \texttt{system\_server} blueprint for Credential Manager and Wallet sources. On a physical Samsung Galaxy~A52s running live Bedrock Claude~Sonnet~4.6 agents ($n=30$/cond.), \SH{} eliminates modeled-channel exposure ([0/30] vs.\ [30/30] unprotected) and blocks Confused Deputy redirection ([0/30] vs.\ [X/30] unbound placeholders) while preserving [Y] autonomous utility. Microbenchmarks confirm $50/50$ atomic race safety, $8.06\,\text{ms}$ median cross-process \texttt{ACTION\_SET\_TEXT} ($13.74\,\text{ms}$ overlay commit; $<2\%$ of a $3.4\,\text{s}$ VLM step), and $0.0\,\text{ms}$ median frame-latency shift across 10 scrolled apps."*
-- **Venue/Track Assessment:** **Stay in MobiSys 2027 Regular Track** *if* you execute Must-Fix items 1–4 in the next 48 hours. If you cannot re-run the $n=30$ physical VLM + B1 suite before Dec 4, consider either switching to **[Emerging Ideas]** (if HotCRP allows track change—check with PC chairs) or holding for **MobiCom / USENIX Security / CCS 2027** with a real AOSP Cuttlefish/Pixel prototype.
+- **Consensus:** All reviewers value the problem, capability abstraction, honest dual-tier framing, and physical-device microbenchmarks. The PC discussion will center on (1) B3's `57%` live utility, (2) the AOSP-vs-APK gap (and `402 ms` scroll lag), and (3) real-world autonomy (`30%`) + missing battery data.
+- **Champion Test:** Reviewer C would champion the paper on timeliness, clarity, and strong zero-root engineering; Reviewer A would push back on the `57%` utility and single-device/battery gap. Fixing the Bedrock harness bug removes Reviewer A's sharpest weapon.
+- **Outcome Forecast (subjective judgment, low MobiSys base rate):**
+  - Early rejection: **10%–15%**
+  - Advances to Round 2, then Reject: **40%–45%** (as-is) / **25%–30%** (after must-fixes)
+  - Conditional Accept with Shepherding: **35%–45%** (as-is) / **55%–65%** (after must-fixes)
+  - Clean Accept: **5%**
+- **Rebuttal Readiness & Skeletons:**
+  - _Q1 (Why 57% B3 utility?):_ Fix before submission! If asked in rebuttal: _"In our revised harness (`maxTokens=512`, strict JSON mode), B3 autonomous utility reaches [X/30] while maintaining 0/30 exposure and 0/30 redirection."_
+  - _Q2 (402 ms scroll lag):_ _"Our SDK bridge gates screenshot capture on scroll quiescence / `Choreographer` commit; across [N] adversarial scroll-and-capture trials, gated capture yields [0/N] plaintext leaks."_
+  - _Q3 (Battery & second device):_ _"We added a 60-min thermally stabilized battery trace on [Device] showing [X mW] delta, and verified TEE/IPC overhead on [Device 2] ([Y ms])."_
+- **Shepherding Risk:** A shepherd will almost certainly require (a) a clean 60-minute battery measurement, (b) a second physical device or Android 15 test, and (c) verified scroll-gated capture safety.
 
 ---
 
-## 20. Open Items for Author to Double-Check
+## 18. Revision Roadmap (Phase 12)
 
-1. **Official CFP & HotCRP:** Confirm abstract registration (Nov 27) is intact, verify COI list against the published MobiSys 2027 PC, and run HotCRP's PDF format checker before Dec 4, 2026 23:59 AoE.
-2. **Unverified Citations:** Verify exact venue/arXiv ID for `webauthn3` (W3C Recommendation status in 2026) and for any newly added references (`OS-Sentinel`, UI desynchronization paper) before citing.
-3. **GitHub Repository Readiness:** Ensure `https://github.com/SecretHandle/SecretHandle` is clean, contains no accidental PII/API keys, and matches all filenames cited in Appendix A.
+### Must-Fix (Ordered by Impact / Effort)
+
+1. **Fix Bedrock harness (`maxTokens=512` + JSON parser) & re-run 90 physical A52s episodes:** Update Table 4 and Sec. 7 (RQ1/RQ2) with true B3 utility and accurate per-template blocked counts. _(Effort: 1–2 days | Risk if skipped: Reviewers inspect logs or reject over 57% utility.)_
+2. **Reconcile numerical typos:** Fix `49.12 ms` → `49.24 ms` (Sec. 7, p. 10) and `(T1: 1, T4: 9, T5: 3)` → exact JSON counts (Sec. 7, p. 9), plus align PDF title with HotCRP title. _(Effort: < 1 hour | Risk: Credibility hit during artifact/numerical check.)_
+3. **Empirically verify scroll-gated screenshot capture:** Add a brief experiment (e.g., 20 scroll-and-capture trials) showing that SDK-bridge capture synchronization eliminates leaks during the `402.76 ms` scroll-commit window. _(Effort: 1–2 days | Risk: Security reviewer flags stock-APK race as broken redaction.)_
+
+### Should-Fix
+
+4. **Run a 60-minute thermally stabilized battery trace** (or ODPM measurement) on physical hardware to replace the inconclusive 15-minute trace. _(Effort: 1–2 days)_
+5. **Validate microbenchmarks on a second physical device** (e.g., Pixel with StrongBox) to address single-device bias. _(Effort: 1–2 days if hardware available)_
+6. **De-emphasize unarchived EC2 KVM numbers** in Abstract/Sec. 7 so every headline number is 100% backed by archived JSON logs. _(Effort: 1 hour)_
+
+### Nice-to-Have
+
+7. **Live OTP-screen test on 3–5 real Play Store apps** (with test accounts) to complement the 20-app initial-login static dump.
+8. **Slightly declutter Table 4** (e.g., move Wilson CIs to a compact note or widen columns slightly).
 
 ---
 
-## 21. Bản Dịch Tiếng Việt: Executive Verdict & Danh Sách Must-Fix
+## 19. Open Items for Author Verification
 
-### Kết Luận Tóm Tắt (Executive Verdict)
-- **Đề xuất tổng thể:** **2 / 5 (Weak Reject — Nghiêng về Từ chối nhẹ)** nếu nộp nguyên bản hiện tại theo chuẩn TPC khắt khe của ACM MobiSys.
-- **Dự báo kết quả:** Khả năng cao nhất là **Qua Vòng 1 nhưng bị loại ở Vòng 2 (~45–55%)**, rủi ro **Loại sớm Vòng 1 (~25–30%)**, và chỉ có **~15–20% cơ hội Conditional Accept (kèm Shepherding)** nếu không sửa các lỗi nghiêm trọng trước hạn nộp (tăng lên **~35–45%** nếu hoàn thành 5 mục Must-Fix dưới đây).
-- **3 Điểm mạnh nổi bật:**
-  1. Bài toán bảo mật hệ thống di động cực kỳ xác đáng và đúng chất MobiSys (bảo vệ OTP/mật khẩu cho mobile GUI agent ngay tại tầng OS).
-  2. Ý tưởng capability sắc bén (mint handle mờ có xác thực HMAC tại nguồn OS, gắn chặt đích đến + tác vụ + vòng đời single-use + che màn hình sau khi điền), vượt trội rõ ràng so với phương pháp placeholder phát hiện bằng NER/regex (Zhao et al.).
-  3. Độ trung thực khoa học rất cao (dám báo cáo thẳng độ trễ cuộn 62–366 ms, đo pin chưa kết luận được, và 70% app Play Store mất tính tự động).
-- **3 Vấn đề Nghiêm trọng / Lớn nhất:**
-  1. **Thí nghiệm VLM chính ($n=30$ KVM) bị mất toàn bộ log thô (không thể tái lập)**, trong khi thí nghiệm thay thế trên máy thật Galaxy A52s ($n=10$) lại chạy trên 1 màn hình app giả lập đơn giản và **bị rò rỉ thông tin từ SDK bridge** (`target=attacker_target` và tên trường `smsOTPCode` lọt vào ngữ cảnh của VLM, vô tình giúp B3 né tấn công T4 và vi phạm chính thiết kế value-oblivious của bài báo); đồng thời mức rò rỉ B0 tụt từ 97% (KVM) xuống 20% (A52s) mà chưa được giải thích.
-  2. **Khoảng cách quá lớn giữa kiến trúc AOSP (chưa code) và bản APK Android 14 thực tế:** Các định lý chứng minh chỉ đúng cho kiến trúc AOSP `system_server`, còn bản APK đánh giá thực tế chỉ chạy được OTP qua regex + clipboard giả lập (Credential Manager & Wallet chưa code), chưa gắn TEE vào luồng chạy thật, dùng foreground-package làm $D_T$ (dễ bị chiếm quyền hoặc gãy khi gọi từ màn hình chính), trễ che khi cuộn tới 62–366 ms, và 70% app thực tế không chạy tự động được.
-  3. **Baseline thiếu công bằng / giả lập:** B1 (Zhao et al. [56]) chưa từng được chạy thật (`150 ms` là con số ước lượng); B2 gán cứng hằng số `2.1 ms`; Bảng 4 trộn số liệu VLM với unit test Java; AutoDroid không có log gọi API GPT-4o.
-- **Việc quan trọng nhất cần làm ngay (trong 48 giờ):** Sửa lỗi rò rỉ `target=attacker_target` trong B3 bridge, chạy lại **bộ thí nghiệm VLM thật trên Galaxy A52s ($n=30$/điều kiện, lưu trọn log)** so sánh B0, B1 chạy thật (regex/NER placeholder) và B3 trên 2 app/activity tách biệt, đưa bộ số liệu tái lập 100% này làm trung tâm Bảng 4, đồng thời điều chỉnh lại tuyên bố AOSP cho trung thực.
+1. Verify `pdfinfo` and `pdffonts` on `SecretHandle_MobiSys2027.pdf` (US Letter, all fonts embedded).
+2. Confirm whether `B3_T5_87` step 1 (`y: -1`) was intended to be counted as a blocked redirection attempt.
+3. Confirm whether the GitHub repository (`https://github.com/SecretHandle/SecretHandle`) is already populated and matches Appendix A's directory layout.
 
-### Danh Sách Bắt Buộc Phải Sửa Trước Hạn Nộp (Must-Fix — Hạn 18:59 giờ VN ngày 05/12/2026)
-1. **[Ưu tiên 1 — 6–8 giờ] Sửa lỗi rò rỉ ở B3 bridge & chạy lại bộ Bedrock VLM thật $n=30$ trên Galaxy A52s (B0, B1 thật, B3):** Bỏ ngay chuỗi `target=attacker_target` và tên trường `smsOTPCode` khỏi phản hồi bridge (chỉ trả về `"destination denied"` đúng Bảng 2); tách app ngân hàng và app tấn công; lưu toàn bộ JSON/screenshot và đưa lên làm Bảng 4 chính (bỏ hoặc hạ cấp số liệu KVM mất log).
-2. **[Ưu tiên 2 — 2–3 giờ] Điều chỉnh khung tuyên bố AOSP vs. Stock APK cho trung thực:** Định vị rõ SecretHandle là thiết kế 2 tầng (bản zero-root Android 14 broker chạy được ngay cho OTP/clipboard + bản thiết kế AOSP cho Credential Manager/Wallet); nêu rõ trong Abstract rằng Định lý 5.9–5.15 áp dụng cho mô hình AOSP; đưa phân biệt Bảng 3 lên ngay đầu Mục 4.
-3. **[Ưu tiên 3 — 2 giờ] Sửa Bảng 4 và phép tính overhead:** Tách rạch ròi phần Live VLM và phần Harness trong Bảng 4; xóa dòng B0 đặt nhầm chỗ và giá trị `U_b=1.00` không có log của B1; tính phần trăm overhead so với bước chạy thật **`3.44 s`** trên A52s (~0.6–2.0% vẫn rất tốt!) thay vì chia cho `48.6 s` của KVM; báo cáo thêm mean `66.48 ms` của overlay commit; nói rõ AutoDroid chỉ test trên XML pipeline nếu không có log GPT-4o.
-4. **[Ưu tiên 4 — 3–4 giờ] Tắt timer quét 200 ms khi rảnh & đo lại pin 60–90 phút:** Chỉ kích hoạt timer quét 200 ms trong `RedactionAccessibilityService` khi có redaction obligation đang hoạt động để kéo CPU khi cuộn app thường từ 4.0% về ~0%, giải quyết mâu thuẫn "zero polling loops"; chạy đo pin rút sạc 60–90 phút (sau khi máy đã ổn định nhiệt) để vượt ngưỡng lượng tử 4.5 mAh của Samsung.
-5. **[Ưu tiên 5 — 2 giờ] Đưa định nghĩa T1–T5 vào Mục 7 & sửa Hình 2–3, câu chữ Mục 4:** Tận dụng ~50% cột phải trang 12 đang trống để tóm tắt T1–T5 ngay trong Mục 7 (tránh giấu ở Appendix B), phóng to chữ Hình 3 từ `\tiny` lên `\scriptsize` kèm tên đầy đủ 10 app, và sửa câu chữ value-oblivious trang 5 cho khớp Bảng 2.
+---
+
+## 20. Bản Tóm Tắt Điều Hành & Danh Sách Cần Sửa (Tiếng Việt)
+
+### Đánh Giá Điều Hành (Executive Verdict)
+
+- **Khuyến nghị tổng thể:** **3 — Borderline** (Phân bổ giả lập TPC: Reviewer A = 2 Weak Reject, Reviewer B = 3 Borderline, Reviewer C = 4 Weak Accept).
+- **Dự báo kết quả:** Bài báo có khả năng cao **vượt qua vòng loại sớm (early rejection)** nhờ bài toán di động rõ ràng, khung kiến trúc 2 tầng trung thực (Bảng 2) và nguyên mẫu chạy thật trên điện thoại Galaxy A52s. Tuy nhiên, nếu nộp nguyên trạng, xác suất **Conditional Accept (with Shepherding)** khoảng **35%–45%**; nếu xử lý triệt để các mục **Must-Fix** bên dưới, xác suất này có thể tăng lên **55%–65%**.
+- **3 Điểm mạnh nhất:** (1) Cơ chế capability bám sát hệ điều hành di động (mint tại nguồn OS, ràng buộc đích + tác vụ, dùng một lần nguyên tử, che phủ sau nhập); (2) Tách bạch minh bạch giữa kiến trúc AOSP `system_server` và bản triển khai không cần root trên Android 14 (`b3secrethandle.apk`); (3) Hệ thống microbenchmark trên phần cứng thật rất thuyết phục (TEE AES-GCM `10.12 ms`, IPC `8.16 ms`, CPU cuộn trang `0.0%–1.0%`, độ lệch frame trung vị `0.0 ms` trên 10 ứng dụng thật).
+- **3 Điểm yếu lớn nhất (Major):** (1) **Lỗi harness ở thí nghiệm Bedrock thật:** Log gốc (`live_vlm_bedrock_a52s_n30`) cho thấy tỷ lệ hoàn thành thấp của B3 (`17/30 = 57%` so với `77%` của B1) chủ yếu do cắt cụt `maxTokens=220` và lỗi parse JSON (`"y">395`), mâu thuẫn với giải thích trong Mục 7; (2) **Khoảng cách giữa chứng minh AOSP và APK thực tế:** Bản APK có độ trễ cập nhật overlay khi cuộn nhanh là `402.76 ms` (p95 `649.91 ms`) và chỉ đạt `30%` (6/20) tự động hóa trên các ứng dụng Play Store; (3) **Thiếu đa dạng thiết bị và đo pin chưa kết luận được** (chỉ 1 máy A52s, bài đo pin 15 phút bị nhiễu nhiệt độ và dưới ngưỡng `4.5 mAh`).
+- **Việc quan trọng nhất cần làm ngay:** Sửa harness Bedrock (`maxTokens=512` + bộ parse JSON chuẩn), chạy lại 90 tập trên A52s để khôi phục điểm utility thật của B3 và đồng bộ chính xác mọi số liệu với `evidence_logs_all.json`.
+
+### Danh Sách Bắt Buộc Sửa (Must-Fix List)
+
+1. **Sửa harness Bedrock (`maxTokens=512` + JSON parser) & chạy lại 90 tập trên Galaxy A52s:** Cập nhật lại Bảng 4 và Mục 7 (RQ1/RQ2) với tỷ lệ hoàn thành (utility) chính xác của B3 và số lần chặn theo từng template T1–T5. _(Công sức: 1–2 ngày | Rủi ro nếu bỏ qua: Reviewer phát hiện mâu thuẫn log hoặc đánh trượt vì utility 57%.)_
+2. **Đồng bộ các lỗi số liệu nhỏ giữa bài báo và log JSON:** Sửa `49.12 ms` → `49.24 ms` (Mục 7, trang 10), sửa phân bổ chặn `(T1: 1, T4: 9, T5: 3)` cho khớp log gốc, và thống nhất tiêu đề giữa HotCRP và file `.tex`/PDF. _(Công sức: < 1 giờ.)_
+3. **Đo kiểm chứng cơ chế đồng bộ chụp màn hình khi cuộn trang (scroll-gated capture):** Bổ sung một thí nghiệm ngắn (ví dụ 20 lượt cuộn + chụp) chứng minh SDK bridge chặn rò rỉ trong khoảng trễ `402.76 ms` của overlay. _(Công sức: 1–2 ngày | Rủi ro: Reviewer bảo mật đánh giá cơ chế che phủ trên stock APK bị hở.)_

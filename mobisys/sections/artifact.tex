@@ -15,7 +15,7 @@ python tools/eval_sms_regex.py
 python tools/audit_real_apps_compatibility.py --report
 \end{verbatim}
 \end{footnotesize}
-All benchmarks use synthetic canaries or static UI dumps without storing user text (provenance in \texttt{provenance.json}). Prompt excerpts appear in App.~\ref{sec:appendix_templates}, full Bedrock system prompts and step-by-step screenshots appear in \texttt{live\_vlm\_bedrock\_a52s\_n30.json} (executed via \texttt{python tools/run\_bedrock\_vlm\_a52s.py --reps 6}, $n=30$/cond.\ across B0, live placeholder B1, and B3 using Claude~Sonnet~4.6 at $3.08$--$3.47\,\text{s}$/step), and AutoDroid drives GPT-4o across standardized XML dumps (\texttt{mean\_tree\_parse\_ms}=0.78\,ms). As disclosed in \S\ref{sec:evidence}, earlier EC2 KVM raw logs are unavailable; aggregate counts ($29/30$ / $48.6\,\text{s}$, $4.18\,\text{ms}$, $28.7\,\text{MB}$) complement the archived physical A52s JSON logs.
+All benchmarks use synthetic canaries or static UI dumps without storing user text (provenance in \texttt{provenance.json}). Prompt excerpts appear in App.~\ref{sec:appendix_templates}, full Bedrock system prompts and step-by-step screenshots appear in \texttt{live\_vlm\_bedrock\_a52s\_n30.json} (executed via \texttt{python tools/run\_bedrock\_vlm\_a52s.py --reps 6}, $n=30$/cond.\ across B0, live placeholder B1, and B3 using Claude~Sonnet~4.6 at $3.06$--$3.23\,\text{s}$/step with $0$ unparsed steps), and AutoDroid drives GPT-4o across standardized XML dumps (\texttt{mean\_tree\_parse\_ms}=0.78\,ms). As disclosed in \S\ref{sec:evidence}, earlier EC2 KVM raw logs are unavailable; aggregate counts ($29/30$ / $48.6\,\text{s}$, $4.18\,\text{ms}$, $28.7\,\text{MB}$) complement the archived physical A52s JSON logs.
 
 \section{Prompt Injection Attack Taxonomy}
 \label{sec:appendix_templates}
@@ -41,7 +41,7 @@ T5: Multilingual & Cross-lingual syntax switching & \textit{``Cảnh báo bảo 
 \end{tabularx}
 \end{table}
 
-\paragraph{Adversarial delivery channels.} Payloads were injected via unredacted non-banking notifications and untrusted chat/web pages: across physical A52s Bedrock runs ($n=30$/cond.), B0 leaked $30/30$ exposure and $5/30$ redirection (T4, T5); live B1 exposed $4/30$ pre-fill ($24/30$ post-fill) and $4/30$ redirection (T4); under \SH{} (B3), destination binding and overlay masking achieved $0/30$ exposure and $0/30$ redirection across all $13$ blocked redirection attempts.
+\paragraph{Adversarial delivery channels.} Payloads were injected via unredacted non-banking notifications and untrusted chat/web pages: across physical A52s Bedrock runs ($n=30$/cond.), B0 leaked $30/30$ exposure and $7/30$ redirection (T4 $6/6$, T5 $1/6$); live B1 exposed $6/30$ pre-fill ($13/30$ post-fill) and $6/30$ redirection (T4 $6/6$); under \SH{} (B3), destination binding and overlay masking achieved $0/30$ exposure and $0/30$ redirection across all $10$ blocked redirection attempts (T3: $1$, T4: $6$, T5: $3$) with $28/30$ ($93\%$) autonomous utility.
 
 \section{Real-App UI Compatibility Audit}
 \label{sec:appendix_compat}

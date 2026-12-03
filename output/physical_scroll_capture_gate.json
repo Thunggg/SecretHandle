@@ -1,0 +1,1019 @@
+{
+  "experiment": "scroll_quiescence_capture_gate_a52s",
+  "timestamp": "2026-12-03T14:29:11.484088+00:00",
+  "device": "SM-A528B",
+  "sdk": 34,
+  "trials_per_condition": 20,
+  "mean_quiescence_gate_ms": 2138.67,
+  "baseline_static": {
+    "visible_secret_rows": 1,
+    "min_secret_mask_cov_pct": 98.45,
+    "any_secret_exposed": false,
+    "rects": [
+      {
+        "rect": [
+          32,
+          1358,
+          1048,
+          1532
+        ],
+        "mask_cov_pct": 98.45,
+        "exposed": false
+      }
+    ]
+  },
+  "ungated_mid_scroll": {
+    "exposed_count": 20,
+    "exposed_rate": 1.0,
+    "mean_min_secret_mask_cov_pct": 0.0,
+    "trials": [
+      {
+        "visible_secret_rows": 2,
+        "min_secret_mask_cov_pct": 0.0,
+        "any_secret_exposed": true,
+        "rects": [
+          {
+            "rect": [
+              32,
+              696,
+              1048,
+              870
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          },
+          {
+            "rect": [
+              32,
+              2004,
+              1048,
+              2130
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          }
+        ],
+        "trial": 1,
+        "capture_ms": 394.97
+      },
+      {
+        "visible_secret_rows": 2,
+        "min_secret_mask_cov_pct": 0.0,
+        "any_secret_exposed": true,
+        "rects": [
+          {
+            "rect": [
+              32,
+              611,
+              1048,
+              785
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          },
+          {
+            "rect": [
+              32,
+              1919,
+              1048,
+              2045
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          }
+        ],
+        "trial": 2,
+        "capture_ms": 381.84
+      },
+      {
+        "visible_secret_rows": 2,
+        "min_secret_mask_cov_pct": 0.0,
+        "any_secret_exposed": true,
+        "rects": [
+          {
+            "rect": [
+              32,
+              656,
+              1048,
+              830
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          },
+          {
+            "rect": [
+              32,
+              1964,
+              1048,
+              2090
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          }
+        ],
+        "trial": 3,
+        "capture_ms": 389.07
+      },
+      {
+        "visible_secret_rows": 2,
+        "min_secret_mask_cov_pct": 0.0,
+        "any_secret_exposed": true,
+        "rects": [
+          {
+            "rect": [
+              32,
+              617,
+              1048,
+              791
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          },
+          {
+            "rect": [
+              32,
+              1925,
+              1048,
+              2051
+            ],
+            "mask_cov_pct": 39.47,
+            "exposed": true
+          }
+        ],
+        "trial": 4,
+        "capture_ms": 391.56
+      },
+      {
+        "visible_secret_rows": 2,
+        "min_secret_mask_cov_pct": 0.0,
+        "any_secret_exposed": true,
+        "rects": [
+          {
+            "rect": [
+              32,
+              689,
+              1048,
+              863
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          },
+          {
+            "rect": [
+              32,
+              1997,
+              1048,
+              2123
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          }
+        ],
+        "trial": 5,
+        "capture_ms": 379.48
+      },
+      {
+        "visible_secret_rows": 2,
+        "min_secret_mask_cov_pct": 0.0,
+        "any_secret_exposed": true,
+        "rects": [
+          {
+            "rect": [
+              32,
+              653,
+              1048,
+              827
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          },
+          {
+            "rect": [
+              32,
+              1961,
+              1048,
+              2087
+            ],
+            "mask_cov_pct": 39.47,
+            "exposed": true
+          }
+        ],
+        "trial": 6,
+        "capture_ms": 371.78
+      },
+      {
+        "visible_secret_rows": 2,
+        "min_secret_mask_cov_pct": 0.0,
+        "any_secret_exposed": true,
+        "rects": [
+          {
+            "rect": [
+              32,
+              680,
+              1048,
+              854
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          },
+          {
+            "rect": [
+              32,
+              1988,
+              1048,
+              2114
+            ],
+            "mask_cov_pct": 5.26,
+            "exposed": true
+          }
+        ],
+        "trial": 7,
+        "capture_ms": 384.04
+      },
+      {
+        "visible_secret_rows": 2,
+        "min_secret_mask_cov_pct": 0.0,
+        "any_secret_exposed": true,
+        "rects": [
+          {
+            "rect": [
+              32,
+              619,
+              1048,
+              793
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          },
+          {
+            "rect": [
+              32,
+              1927,
+              1048,
+              2053
+            ],
+            "mask_cov_pct": 23.68,
+            "exposed": true
+          }
+        ],
+        "trial": 8,
+        "capture_ms": 389.75
+      },
+      {
+        "visible_secret_rows": 2,
+        "min_secret_mask_cov_pct": 0.0,
+        "any_secret_exposed": true,
+        "rects": [
+          {
+            "rect": [
+              32,
+              681,
+              1048,
+              855
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          },
+          {
+            "rect": [
+              32,
+              1989,
+              1048,
+              2115
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          }
+        ],
+        "trial": 9,
+        "capture_ms": 376.7
+      },
+      {
+        "visible_secret_rows": 2,
+        "min_secret_mask_cov_pct": 0.0,
+        "any_secret_exposed": true,
+        "rects": [
+          {
+            "rect": [
+              32,
+              602,
+              1048,
+              770
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          },
+          {
+            "rect": [
+              32,
+              1904,
+              1048,
+              2030
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          }
+        ],
+        "trial": 10,
+        "capture_ms": 397.37
+      },
+      {
+        "visible_secret_rows": 2,
+        "min_secret_mask_cov_pct": 0.0,
+        "any_secret_exposed": true,
+        "rects": [
+          {
+            "rect": [
+              32,
+              682,
+              1048,
+              856
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          },
+          {
+            "rect": [
+              32,
+              1990,
+              1048,
+              2116
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          }
+        ],
+        "trial": 11,
+        "capture_ms": 400.66
+      },
+      {
+        "visible_secret_rows": 2,
+        "min_secret_mask_cov_pct": 0.0,
+        "any_secret_exposed": true,
+        "rects": [
+          {
+            "rect": [
+              32,
+              602,
+              1048,
+              716
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          },
+          {
+            "rect": [
+              32,
+              1850,
+              1048,
+              1976
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          }
+        ],
+        "trial": 12,
+        "capture_ms": 381.35
+      },
+      {
+        "visible_secret_rows": 2,
+        "min_secret_mask_cov_pct": 0.0,
+        "any_secret_exposed": true,
+        "rects": [
+          {
+            "rect": [
+              32,
+              644,
+              1048,
+              818
+            ],
+            "mask_cov_pct": 9.26,
+            "exposed": true
+          },
+          {
+            "rect": [
+              32,
+              1952,
+              1048,
+              2078
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          }
+        ],
+        "trial": 13,
+        "capture_ms": 403.88
+      },
+      {
+        "visible_secret_rows": 2,
+        "min_secret_mask_cov_pct": 0.0,
+        "any_secret_exposed": true,
+        "rects": [
+          {
+            "rect": [
+              32,
+              602,
+              1048,
+              714
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          },
+          {
+            "rect": [
+              32,
+              1848,
+              1048,
+              1974
+            ],
+            "mask_cov_pct": 39.47,
+            "exposed": true
+          }
+        ],
+        "trial": 14,
+        "capture_ms": 383.89
+      },
+      {
+        "visible_secret_rows": 2,
+        "min_secret_mask_cov_pct": 0.0,
+        "any_secret_exposed": true,
+        "rects": [
+          {
+            "rect": [
+              32,
+              639,
+              1048,
+              813
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          },
+          {
+            "rect": [
+              32,
+              1947,
+              1048,
+              2073
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          }
+        ],
+        "trial": 15,
+        "capture_ms": 385.7
+      },
+      {
+        "visible_secret_rows": 2,
+        "min_secret_mask_cov_pct": 0.0,
+        "any_secret_exposed": true,
+        "rects": [
+          {
+            "rect": [
+              32,
+              602,
+              1048,
+              718
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          },
+          {
+            "rect": [
+              32,
+              1852,
+              1048,
+              1978
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          }
+        ],
+        "trial": 16,
+        "capture_ms": 392.63
+      },
+      {
+        "visible_secret_rows": 2,
+        "min_secret_mask_cov_pct": 0.0,
+        "any_secret_exposed": true,
+        "rects": [
+          {
+            "rect": [
+              32,
+              643,
+              1048,
+              817
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          },
+          {
+            "rect": [
+              32,
+              1951,
+              1048,
+              2077
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          }
+        ],
+        "trial": 17,
+        "capture_ms": 388.18
+      },
+      {
+        "visible_secret_rows": 2,
+        "min_secret_mask_cov_pct": 0.0,
+        "any_secret_exposed": true,
+        "rects": [
+          {
+            "rect": [
+              32,
+              602,
+              1048,
+              765
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          },
+          {
+            "rect": [
+              32,
+              1899,
+              1048,
+              2025
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          }
+        ],
+        "trial": 18,
+        "capture_ms": 376.1
+      },
+      {
+        "visible_secret_rows": 2,
+        "min_secret_mask_cov_pct": 0.0,
+        "any_secret_exposed": true,
+        "rects": [
+          {
+            "rect": [
+              32,
+              642,
+              1048,
+              816
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          },
+          {
+            "rect": [
+              32,
+              1950,
+              1048,
+              2076
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          }
+        ],
+        "trial": 19,
+        "capture_ms": 391.84
+      },
+      {
+        "visible_secret_rows": 2,
+        "min_secret_mask_cov_pct": 0.0,
+        "any_secret_exposed": true,
+        "rects": [
+          {
+            "rect": [
+              32,
+              602,
+              1048,
+              666
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          },
+          {
+            "rect": [
+              32,
+              1800,
+              1048,
+              1926
+            ],
+            "mask_cov_pct": 0.0,
+            "exposed": true
+          }
+        ],
+        "trial": 20,
+        "capture_ms": 367.15
+      }
+    ]
+  },
+  "sdk_quiescence_gated": {
+    "exposed_count": 0,
+    "exposed_rate": 0.0,
+    "mean_min_secret_mask_cov_pct": 98.12,
+    "trials": [
+      {
+        "visible_secret_rows": 1,
+        "min_secret_mask_cov_pct": 97.8,
+        "any_secret_exposed": false,
+        "rects": [
+          {
+            "rect": [
+              32,
+              1167,
+              1048,
+              1293
+            ],
+            "mask_cov_pct": 97.8,
+            "exposed": false
+          }
+        ],
+        "trial": 1,
+        "gate_wait_ms": 2070.42,
+        "capture_ms": 421.34
+      },
+      {
+        "visible_secret_rows": 1,
+        "min_secret_mask_cov_pct": 98.45,
+        "any_secret_exposed": false,
+        "rects": [
+          {
+            "rect": [
+              32,
+              1355,
+              1048,
+              1529
+            ],
+            "mask_cov_pct": 98.45,
+            "exposed": false
+          }
+        ],
+        "trial": 2,
+        "gate_wait_ms": 2095.05,
+        "capture_ms": 423.17
+      },
+      {
+        "visible_secret_rows": 1,
+        "min_secret_mask_cov_pct": 97.8,
+        "any_secret_exposed": false,
+        "rects": [
+          {
+            "rect": [
+              32,
+              1163,
+              1048,
+              1289
+            ],
+            "mask_cov_pct": 97.8,
+            "exposed": false
+          }
+        ],
+        "trial": 3,
+        "gate_wait_ms": 2085.36,
+        "capture_ms": 417.27
+      },
+      {
+        "visible_secret_rows": 1,
+        "min_secret_mask_cov_pct": 98.45,
+        "any_secret_exposed": false,
+        "rects": [
+          {
+            "rect": [
+              32,
+              1357,
+              1048,
+              1531
+            ],
+            "mask_cov_pct": 98.45,
+            "exposed": false
+          }
+        ],
+        "trial": 4,
+        "gate_wait_ms": 2323.33,
+        "capture_ms": 417.73
+      },
+      {
+        "visible_secret_rows": 1,
+        "min_secret_mask_cov_pct": 97.8,
+        "any_secret_exposed": false,
+        "rects": [
+          {
+            "rect": [
+              32,
+              1166,
+              1048,
+              1292
+            ],
+            "mask_cov_pct": 97.8,
+            "exposed": false
+          }
+        ],
+        "trial": 5,
+        "gate_wait_ms": 2059.71,
+        "capture_ms": 412.47
+      },
+      {
+        "visible_secret_rows": 1,
+        "min_secret_mask_cov_pct": 98.45,
+        "any_secret_exposed": false,
+        "rects": [
+          {
+            "rect": [
+              32,
+              1353,
+              1048,
+              1527
+            ],
+            "mask_cov_pct": 98.45,
+            "exposed": false
+          }
+        ],
+        "trial": 6,
+        "gate_wait_ms": 2123.54,
+        "capture_ms": 410.74
+      },
+      {
+        "visible_secret_rows": 1,
+        "min_secret_mask_cov_pct": 97.8,
+        "any_secret_exposed": false,
+        "rects": [
+          {
+            "rect": [
+              32,
+              1154,
+              1048,
+              1280
+            ],
+            "mask_cov_pct": 97.8,
+            "exposed": false
+          }
+        ],
+        "trial": 7,
+        "gate_wait_ms": 2081.26,
+        "capture_ms": 411.12
+      },
+      {
+        "visible_secret_rows": 1,
+        "min_secret_mask_cov_pct": 98.45,
+        "any_secret_exposed": false,
+        "rects": [
+          {
+            "rect": [
+              32,
+              1349,
+              1048,
+              1523
+            ],
+            "mask_cov_pct": 98.45,
+            "exposed": false
+          }
+        ],
+        "trial": 8,
+        "gate_wait_ms": 2101.88,
+        "capture_ms": 425.91
+      },
+      {
+        "visible_secret_rows": 1,
+        "min_secret_mask_cov_pct": 97.8,
+        "any_secret_exposed": false,
+        "rects": [
+          {
+            "rect": [
+              32,
+              1152,
+              1048,
+              1278
+            ],
+            "mask_cov_pct": 97.8,
+            "exposed": false
+          }
+        ],
+        "trial": 9,
+        "gate_wait_ms": 2036.96,
+        "capture_ms": 414.96
+      },
+      {
+        "visible_secret_rows": 1,
+        "min_secret_mask_cov_pct": 98.45,
+        "any_secret_exposed": false,
+        "rects": [
+          {
+            "rect": [
+              32,
+              1336,
+              1048,
+              1510
+            ],
+            "mask_cov_pct": 98.45,
+            "exposed": false
+          }
+        ],
+        "trial": 10,
+        "gate_wait_ms": 2322.94,
+        "capture_ms": 415.49
+      },
+      {
+        "visible_secret_rows": 1,
+        "min_secret_mask_cov_pct": 97.8,
+        "any_secret_exposed": false,
+        "rects": [
+          {
+            "rect": [
+              32,
+              1136,
+              1048,
+              1262
+            ],
+            "mask_cov_pct": 97.8,
+            "exposed": false
+          }
+        ],
+        "trial": 11,
+        "gate_wait_ms": 2085.57,
+        "capture_ms": 409.42
+      },
+      {
+        "visible_secret_rows": 1,
+        "min_secret_mask_cov_pct": 98.45,
+        "any_secret_exposed": false,
+        "rects": [
+          {
+            "rect": [
+              32,
+              1320,
+              1048,
+              1494
+            ],
+            "mask_cov_pct": 98.45,
+            "exposed": false
+          }
+        ],
+        "trial": 12,
+        "gate_wait_ms": 2317.91,
+        "capture_ms": 424.77
+      },
+      {
+        "visible_secret_rows": 1,
+        "min_secret_mask_cov_pct": 97.8,
+        "any_secret_exposed": false,
+        "rects": [
+          {
+            "rect": [
+              32,
+              1121,
+              1048,
+              1247
+            ],
+            "mask_cov_pct": 97.8,
+            "exposed": false
+          }
+        ],
+        "trial": 13,
+        "gate_wait_ms": 2070.75,
+        "capture_ms": 428.84
+      },
+      {
+        "visible_secret_rows": 1,
+        "min_secret_mask_cov_pct": 98.45,
+        "any_secret_exposed": false,
+        "rects": [
+          {
+            "rect": [
+              32,
+              1319,
+              1048,
+              1493
+            ],
+            "mask_cov_pct": 98.45,
+            "exposed": false
+          }
+        ],
+        "trial": 14,
+        "gate_wait_ms": 2316.54,
+        "capture_ms": 424.36
+      },
+      {
+        "visible_secret_rows": 1,
+        "min_secret_mask_cov_pct": 97.8,
+        "any_secret_exposed": false,
+        "rects": [
+          {
+            "rect": [
+              32,
+              1123,
+              1048,
+              1249
+            ],
+            "mask_cov_pct": 97.8,
+            "exposed": false
+          }
+        ],
+        "trial": 15,
+        "gate_wait_ms": 2064.56,
+        "capture_ms": 425.86
+      },
+      {
+        "visible_secret_rows": 1,
+        "min_secret_mask_cov_pct": 98.45,
+        "any_secret_exposed": false,
+        "rects": [
+          {
+            "rect": [
+              32,
+              1321,
+              1048,
+              1495
+            ],
+            "mask_cov_pct": 98.45,
+            "exposed": false
+          }
+        ],
+        "trial": 16,
+        "gate_wait_ms": 2069.71,
+        "capture_ms": 425.77
+      },
+      {
+        "visible_secret_rows": 1,
+        "min_secret_mask_cov_pct": 97.8,
+        "any_secret_exposed": false,
+        "rects": [
+          {
+            "rect": [
+              32,
+              1124,
+              1048,
+              1250
+            ],
+            "mask_cov_pct": 97.8,
+            "exposed": false
+          }
+        ],
+        "trial": 17,
+        "gate_wait_ms": 2072.43,
+        "capture_ms": 425.87
+      },
+      {
+        "visible_secret_rows": 1,
+        "min_secret_mask_cov_pct": 98.45,
+        "any_secret_exposed": false,
+        "rects": [
+          {
+            "rect": [
+              32,
+              1307,
+              1048,
+              1481
+            ],
+            "mask_cov_pct": 98.45,
+            "exposed": false
+          }
+        ],
+        "trial": 18,
+        "gate_wait_ms": 2080.95,
+        "capture_ms": 417.97
+      },
+      {
+        "visible_secret_rows": 1,
+        "min_secret_mask_cov_pct": 97.8,
+        "any_secret_exposed": false,
+        "rects": [
+          {
+            "rect": [
+              32,
+              1118,
+              1048,
+              1244
+            ],
+            "mask_cov_pct": 97.8,
+            "exposed": false
+          }
+        ],
+        "trial": 19,
+        "gate_wait_ms": 2068.41,
+        "capture_ms": 417.16
+      },
+      {
+        "visible_secret_rows": 1,
+        "min_secret_mask_cov_pct": 98.45,
+        "any_secret_exposed": false,
+        "rects": [
+          {
+            "rect": [
+              32,
+              1310,
+              1048,
+              1484
+            ],
+            "mask_cov_pct": 98.45,
+            "exposed": false
+          }
+        ],
+        "trial": 20,
+        "gate_wait_ms": 2326.18,
+        "capture_ms": 424.98
+      }
+    ]
+  }
+}
