@@ -1,0 +1,12 @@
+# Local secrets (NEVER commit)
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Python / LaTeX scratch
+__pycache__/
+*.pyc
+mobisys/build*/
+*.log

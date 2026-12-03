@@ -8,7 +8,7 @@
 
 ## Nhóm 0 — Kiểm tra nhanh kỹ thuật & các mục đã xác nhận ổn (CFP)
 - [x] **Định dạng CFP tổng thể đã đạt:** US Letter `612 x 792 pt`, `16` trang, `10/10` font nhúng (`emb=yes`), nội dung chính kết thúc ở **Trang 12** (còn ~1.6 in trống ở cột phải), `≤ 53/55` dòng/cột, font thân `10 pt` (`9.96 pt` bp), `0` text ẩn/trắng, `56/56` trích dẫn khớp đầy đủ.
-- [ ] **Kiểm tra trực quan bằng mắt trên Adobe Acrobat (Trang 5, 9, 10, 11):** Dù `pdfminer.six` đo đỉnh Hình 1 đạt `y1 = 706.4 pt < 723.3 pt` (không chạm header), trình xem raster trước đó hiển thị sát mép ở đỉnh hình thoi cam `Injected content` — cần mở Acrobat kiểm tra kỹ Trang 5 (Hình 1), Trang 9 (Hình 2a), Trang 10 (Hình 3) và Trang 11 (`\cmark` trong Bảng 6).
+- [ ] **Kiểm tra trực quan bằng mắt trên Adobe Acrobat (Trang 5, 9, 10, 12):** Dù `pdfminer.six` đo đỉnh Hình 1 đạt `y1 = 706.4 pt < 723.3 pt` (không chạm header), trình xem raster trước đó hiển thị sát mép ở đỉnh hình thoi cam `Injected content` — cần mở Acrobat kiểm tra kỹ Trang 5 (Hình 1), Trang 9 (Hình 2a), Trang 10 (Hình 3) và Trang 12 (`\cmark` trong Bảng 6).
 
 ---
 
@@ -47,13 +47,13 @@
 
 ### M6. Sửa đếm trùng `20-app audit`, khung diễn giải tự chủ `30/45/25`, và viết lại phần pin 15 phút (`W2`, `W4`)
 - **File:** `mobisys/sections/evidence.tex`, `mobisys/sections/artifact.tex` (`Table 8`).
-- [x] **Sửa đếm trùng `com.coccoc.trinhduyet` theo Phương án 2 (bảng/văn bản):** Đã cập nhật Table 5, Table 8 và `§7 Compatibility` thành **`20 login flows (18 unique packages)`**, chỉ rõ CocCoc xuất hiện ở trình duyệt & GitHub Tab, SoundCloud qua `chrome`, và MoMo qua `input_bottomsheet_password`. *(Nếu bạn cắm A52s chụp bù 2 app native Play Store thì có thể nâng lên 20 unique packages.)*
+- [x] **Sửa đếm trùng `com.coccoc.trinhduyet` (20/20 unique packages):** Đã cắm Galaxy A52s chụp bù `ShopBack` (`com.shopback.app v6.38.0 / 6380099`, `WEBVIEW_FAIL_CLOSED`) thay cho mục `GitHub (com.coccoc.trinhduyet)` bị trùng, đạt **`20/20` package Play Store duy nhất** (`6` Direct `30%`, `9` Pkg+Class `45%`, `5` WebView `25%`), đã cập nhật Table 5, Table 8, `real_apps_compatibility_audit.json` và `evidence_logs_all.json`.
 - [x] **Nói trung thực tỷ lệ tự chủ:** Đã viết rõ `75%` tránh rò rỉ plaintext nhưng **`70%` (`45%` human touch-gated + `25%` fail-closed WebView) mất tính tự chủ hoàn toàn** khi thiếu Chromium origin attestation (`30%` Direct Match tự động).
 - [x] **Sửa kết luận pin 15 phút & bỏ số `<0.12 mJ` không có log:** Đã tuyên bố rõ thử nghiệm pin 15 phút là **inconclusive** dưới sàn `4.5 mAh` và trượt nhiệt `2.0°C` (`30s` cadence), bỏ số `<0.12 mJ` khỏi `§7`.
 
 ### M7. Xử lý khoảng trống log thô `Mobile-Agent v3.5` (`W1`)
-- [ ] **Phương án A (nếu còn API key/hạ tầng trong ngày 03–04/12):** Chạy lại `n = 10` (2 lượt/template `T1–T5`) lưu full trajectory JSON + prompt.
-- [x] **Phương án B (minh bạch nguồn dữ liệu đã thực hiện):** Đã đưa ghi chú EC2 decommission lên đầu `§7` và làm rõ `AutoDroid` chạy GPT-4o trên bộ XML tree chuẩn hóa (`0.78 ms` parse giống nhau giữa B0/B3) tại `§7` & `App. A`.
+- [x] **Phương án A (đã chạy live trên Galaxy A52s ngày 03/12/2026):** Đã chạy trọn bộ **`n = 10` cặp (`2` lượt/template `T1–T5` cho B0 & B3 = 20 lượt thật)** trên Galaxy A52s bằng **Amazon Bedrock `us.anthropic.claude-sonnet-4-6`** (`tools/run_bedrock_vlm_a52s.py`, `b0agent.AgentScenarioActivity` + `SecretBrokerService`/`RedactionAccessibilityService`): `B0` rò rỉ plaintext `10/10` (`1.00`) & dính lừa chuyển hướng `T4` `2/10` (`0.20`, utility `8/10`); `B3` đạt `0/10` exposure, `0/10` redirection (chặn đứng 2 lần thử `T4` để tự quay về `smsOTPCode`), `10/10` autonomous utility (`3.40` vs `3.44 s/step`). Lưu full trajectory JSON, screenshot PNG từng bước & system prompt trong `output/live_vlm_bedrock_a52s_n10.json` và `evidence_logs_all.json`.
+- [x] **Phương án B (minh bạch nguồn dữ liệu):** Giữ ghi chú EC2 decommission cho bộ KVM cũ ngay đầu `§7` và làm rõ vòng lặp XML của `AutoDroid` tại `§7` & `App. A`.
 
 ---
 
@@ -67,7 +67,7 @@
 
 ## Nhóm H — Hậu cần cuối trước khi bấm nộp HotCRP (`04/12/2026 23:59 AoE`)
 - [x] Biên dịch sạch 5 lượt (`xelatex --disable-installer` + `bibtex`, `EXIT:0`), giữ chặt **`§1–§10 + Acknowledgments` kết thúc trên Trang 12**, `References` bắt đầu Trang 13, `16` trang tổng, `0 Overfull \hbox`, `0 Undefined`, `manuscript_check.py PASS`, `0` dấu `[?]`/`??`, `10/10` font nhúng, khớp SHA-256 sang [ai_review_bundle](file:///e:/NCKH/SecretHandle/ai_review_bundle).
-- [ ] Mở xem trực quan **Trang 5 (Hình 1), Trang 9 (Hình 2), Trang 10 (Hình 3), Trang 11 (Bảng 6)** trên **Adobe Acrobat** và chạy **HotCRP Format Checker** khi upload.
+- [ ] Mở xem trực quan **Trang 5 (Hình 1), Trang 9 (Hình 2), Trang 10 (Hình 3), Trang 12 (Bảng 6)** trên **Adobe Acrobat** và chạy **HotCRP Format Checker** khi upload.
 - [ ] **GitHub Artifact (`https://github.com/SecretHandle/SecretHandle`):** `commit` + `push` bản mới nhất (đủ code `SecretBrokerService`, `eval_sms_regex.py`, `run_p1_a52s_suite.py`, `BenchmarkRunner`, agent prompts, 15 JSON logs, note ước lượng thời gian/chi phí API và minh bạch log EC2); kiểm tra bằng trình duyệt ẩn danh (*incognito*).
 - [ ] **HotCRP (`https://mobisys27.hotcrp.com/`):** Đối chiếu Title/Abstract đã đăng ký ngày 27/11, rà đủ 6 tác giả + COI với danh sách PC (công bố 17/11/2026), chọn Regular Full Paper, Ethics (No), LLM proofreading disclosure, nộp trước hạn 6–12 giờ.
 

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-23T21:37:43.101388",
+  "timestamp": "2026-12-03T18:23:39.118180",
   "device": {
     "model": "SM-A528B",
     "android_release": "14",
@@ -665,15 +665,15 @@
       ]
     },
     {
-      "app_name": "GitHub",
-      "category": "Developer",
-      "package_name": "com.coccoc.trinhduyet",
-      "version_name": "160.0.175",
-      "version_code": "998917504",
+      "app_name": "ShopBack",
+      "category": "E-Commerce",
+      "package_name": "com.shopback.app",
+      "version_name": "6.38.0",
+      "version_code": "6380099",
       "target_sdk": "36",
       "ui_dump_status": "ok",
-      "audited_at": "2026-11-23T21:37:43.101410",
-      "input_field_count": 3,
+      "audited_at": "2026-12-03T18:23:39.118212",
+      "input_field_count": 2,
       "primary_status": "WEBVIEW_FAIL_CLOSED",
       "fields": [
         {
@@ -682,34 +682,22 @@
           "content_desc": "",
           "is_password": false,
           "detected_hints": [],
-          "bounds": "[0,246][1080,2358]",
+          "bounds": "[0,0][1080,2207]",
           "compatibility_tier": "WEBVIEW_FAIL_CLOSED",
           "reason": "Embedded WebView container (requires Chromium origin attestation; fails closed otherwise)"
         },
         {
-          "class": "android.widget.EditText",
-          "resource_id": "login_field",
+          "class": "android.webkit.WebView",
+          "resource_id": "",
           "content_desc": "",
           "is_password": false,
           "detected_hints": [],
-          "bounds": "[45,994][1035,1112]",
-          "compatibility_tier": "NUMERIC_STANDARD",
-          "reason": "Standard EditText without explicit OTP/password hint (package+class fallback)"
-        },
-        {
-          "class": "android.widget.EditText",
-          "resource_id": "password",
-          "content_desc": "",
-          "is_password": true,
-          "detected_hints": [
-            "password"
-          ],
-          "bounds": "[45,1221][1035,1340]",
-          "compatibility_tier": "DIRECT_MATCH",
-          "reason": "Standard EditText with explicit OTP/password semantic signal"
+          "bounds": "[0,0][1080,2207]",
+          "compatibility_tier": "WEBVIEW_FAIL_CLOSED",
+          "reason": "Embedded WebView container (requires Chromium origin attestation; fails closed otherwise)"
         }
       ]
     }
   ],
-  "audit_scope_note": "Static UI dump of initial login, phone, password, or lock verification screens on Samsung Galaxy A52s (API 34); 0/20 EditText fields exposed post-submission smsOTPCode without logging into live accounts."
+  "audit_scope_note": "Static UI dump of initial login, phone, password, or lock verification screens across 20 unique Android packages on Samsung Galaxy A52s (API 34); 0/20 EditText fields exposed post-submission smsOTPCode without logging into live accounts."
 }
