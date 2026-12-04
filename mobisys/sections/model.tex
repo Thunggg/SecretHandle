@@ -3,7 +3,7 @@
 
 This section formalizes handle lifecycles (Defs.~\ref{def:match}, \ref{def:nd}) and four security properties for the upstream AOSP \texttt{system\_server} architecture (Theorems~\ref{thm:confinement}--\ref{thm:nd} hold strictly when Assumptions~\ref{ass:tcb}--\ref{ass:oblivious} are enforced inside the OS). In our deployable zero-root stock Android~14 broker (\texttt{b3secrethandle.apk}), notification regex extraction, foreground-package $D_T$ derivation, and accessibility overlay redaction approximate Assumptions~\ref{ass:source}, \ref{ass:identity}, and~\ref{ass:redaction} across the isolated broker/SDK-bridge IPC boundary (\S\ref{sec:aosp_vs_stock}, \S\ref{sec:limitations}).
 
-\paragraph{Records and handles.} By Eq.~\eqref{eq:record}, the store maps each identifier $n$ to $\Omega[n]=(s,H,a,z,r,u,k)$ with
+\paragraph{Records and handles} By Eq.~\eqref{eq:record}, the store maps each identifier $n$ to $\Omega[n]=(s,H,a,z,r,u,k)$ with
 \begin{equation}
 H=(n,q,\sigma,d,\tau,t_i,t_e,u_0,c),\qquad a=F_K(\enc(H)),
 \label{eq:record}
@@ -20,7 +20,7 @@ For a trusted target context $x=(p,o,f,v)$---package, document origin, field cla
 A record is \emph{eligible} at time $t$ for task $\tau'$ and target $x$ if its authenticator verifies, its state is live, $t_i\le t<t_e$, $u>0$, $\tau'=\tau$, $\Match(d,x)=1$, and the confirmation precondition $c$ is satisfied.
 \end{definition}
 
-\paragraph{Reference-monitor assumptions.} The guarantees below hold only under the following.
+\paragraph{Reference-monitor assumptions} The guarantees below hold only under the following.
 
 \begin{assumption}[Reference-monitor integrity]
 \label{ass:tcb}
@@ -52,7 +52,7 @@ Before $s$ becomes observable in a target field an obligation is active, and eve
 For equal-length $s_0,s_1$ with equal declared leakage, minting, policy decisions, error messages, public timing buckets, and handle distributions are identically distributed.
 \end{assumption}
 
-\paragraph{Guarantees.} We now state the four properties that answer the attacker goals of Table~\ref{tab:goals}.
+\paragraph{Guarantees} We now state the four properties that answer the attacker goals of Table~\ref{tab:goals}.
 
 \begin{theorem}[Destination confinement]
 \label{thm:confinement}
@@ -84,7 +84,7 @@ Assume the live-to-reserved transition is an atomic CAS without post-delivery ro
 Evaluating expiry against a monotonic clock with terminal $\mathsf{expired}$ states ensures a handle rejected for $t\ge t_e$ remains permanently ineligible under wall-clock adjustments.
 \end{proposition}
 
-\paragraph{Non-disclosure.} Let $\View_A(\pi)$ be the agent-visible trace projection (screenshots, accessibility trees, handle labels, action results, rounded timing) excluding TCB memory, private buffers, and protected confirmation; let $\ell$ be the declared leakage ($q$, coarse destination, age/TTL buckets, status), never $s$.
+\paragraph{Non-disclosure} Let $\View_A(\pi)$ be the agent-visible trace projection (screenshots, accessibility trees, handle labels, action results, rounded timing) excluding TCB memory, private buffers, and protected confirmation; let $\ell$ be the declared leakage ($q$, coarse destination, age/TTL buckets, status), never $s$.
 \begin{definition}[Agent-view non-disclosure]
 \label{def:nd}
 For equal-length, equal-leakage secrets $s_0,s_1$ and any PPT adversary $\mathcal{A}$, the distinguishing advantage is
