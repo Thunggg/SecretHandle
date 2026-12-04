@@ -3,27 +3,27 @@
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[x=1cm,y=1cm]
 % ---- Bounding box ----
-\path (-1.4, -3.3) rectangle (19.3, 7.75);
+\path (-1.4, -3.3) rectangle (20.4, 7.75);
 
 % ==== PANEL (a): Implemented Zero-Root Android 14 Broker (x in 0..12.6) ====
-\node[sh/attack]   (inj)   at (10.6, 6.25) {Injected content};
-\node[sh/component, text width=11.4cm, minimum height=0.95cm] (agent) at (5.6, 4.65)
+\node[sh/attack]   (inj)   at (11.5, 6.25) {Injected content};
+\node[sh/component, text width=12.4cm, minimum height=0.95cm] (agent) at (6.1, 4.65)
   {\textbf{Unprivileged Agent UID}\quad sees \texttt{SH-XXXXXX} ($k_{\max}{=}3$) + masked frames; no \texttt{READ\_FRAME\_BUFFER}};
 
 \node[sh/defense, minimum width=24mm]        (mint)     at ( 0.0, 1.9) {\textbf{SecretBrokerSvc}\\EN/VI regex + clipb.\\$\rightarrow$ \texttt{SH-XXXXXX}};
-\node[sh/infrastructure, minimum width=24mm] (keys)     at ( 3.7, 1.9) {\textbf{AndroidKeyStore}\\TEE AES-256-GCM\\SHA-256 + \texttt{Vault}};
-\node[sh/defense, minimum width=24mm]        (resolver) at ( 7.4, 1.9) {\textbf{SDK Bridge / Resolver}\\Binder IPC + bind\\atomic CAS ($k_{\max}{=}3$)};
-\node[sh/defense, minimum width=25mm]        (redactor) at (11.2, 1.9) {\textbf{RedactionA11ySvc}\\overlay + touch pass\\quiescence gate};
+\node[sh/infrastructure, minimum width=24mm] (keys)     at ( 4.0, 1.9) {\textbf{AndroidKeyStore}\\TEE AES-256-GCM\\SHA-256 + \texttt{Vault}};
+\node[sh/defense, minimum width=24mm]        (resolver) at ( 8.2, 1.9) {\textbf{SDK Bridge / Resolver}\\Binder IPC + bind\\atomic CAS ($k_{\max}{=}3$)};
+\node[sh/defense, minimum width=25mm]        (redactor) at (12.2, 1.9) {\textbf{RedactionA11ySvc}\\overlay + touch pass\\quiescence gate};
 
 \node[sh/source, minimum width=24mm, minimum height=1.55cm] (src) at (0.0,-0.95)
   {\textbf{Stock Android~14}\\NotifListener (API~34),\\clipboard w/ flag};
-\node[sh/infrastructure, minimum width=24mm] (confirm) at (3.7,-0.95) {\textbf{Touch Gate}\\Pkg+Class confirm};
-\node[sh/component, minimum width=24mm]      (app)     at (7.4,-0.95) {\textbf{Target App / WebView}\\native \texttt{EditText}\\or fail-closed WebView};
+\node[sh/infrastructure, minimum width=24mm] (confirm) at (4.0,-0.95) {\textbf{Touch Gate}\\Pkg+Class confirm};
+\node[sh/component, minimum width=24mm]      (app)     at (8.2,-0.95) {\textbf{Target App / WebView}\\native \texttt{EditText}\\or fail-closed WebView};
 
 \begin{scope}[on background layer]
   \node[sh/group, draw=shgreen, very thick, solid, fit=(mint)(keys)(resolver)(redactor)] (trusted) {};
 \end{scope}
-\node[font=\scriptsize\bfseries, anchor=south, text=shgreen!80!black, fill=white, inner sep=1.5pt] at ($(keys.north |- trusted.north)+(0.0,0.03)$)
+\node[font=\scriptsize\bfseries, anchor=south, text=shgreen!80!black, fill=white, inner sep=1.5pt] at ($(keys.north |- trusted.north)+(0.2,0.03)$)
   {(a) Zero-Root Broker (\texttt{b3secrethandle.apk}, API~34)};
 
 \draw[sh/secureflow] (src.north) -- node[sh/label,midway]{raw text} (mint.south);
@@ -31,18 +31,18 @@
 \draw[sh/flow] (agent.south -| resolver.north) -- node[sh/label,pos=0.38]{TYPE(\texttt{SH-XXXXXX}, $x,y$)} (resolver.north);
 \draw[sh/flow] (redactor.north) -- node[sh/label,pos=0.62]{overlay mask} (agent.south -| redactor.north);
 \draw[sh/attackflow] (inj.south) -- node[sh/label,midway]{steers plan} (agent.north -| inj.south);
-\draw[sh/control] (keys.east) -- node[above,font=\scriptsize]{unseal} (resolver.west);
+\draw[sh/control] (keys.east) -- node[above,font=\scriptsize,inner sep=1.5pt]{unseal} (resolver.west);
 \draw[sh/secureflow] (resolver.east) -- (redactor.west);
 \draw[sh/secureflow] (resolver.south) -- node[sh/label,midway]{\texttt{ACTION\_SET\_TEXT}} (app.north);
-\draw[sh/control] (confirm.east) -- node[above,font=\scriptsize]{approve} (app.west);
+\draw[sh/control] (confirm.east) -- node[above,font=\scriptsize,inner sep=1.5pt]{approve} (app.west);
 \draw[sh/secureflow] (app.east) -| node[sh/label,pos=.3]{mask settled\\view} (redactor.south);
 
-% ==== PANEL (b): Upstream AOSP Target Blueprint (x in 13.7..18.8) ====
-\node[sh/source, minimum width=36mm, minimum height=1.1cm] (aosp_src) at (16.2, 4.65)
+% ==== PANEL (b): Upstream AOSP Target Blueprint (x in 14.8..19.9) ====
+\node[sh/source, minimum width=36mm, minimum height=1.1cm] (aosp_src) at (17.3, 4.65)
   {\textbf{OS Source Hooks}\\SMS/CredMgr/Wallet};
-\node[sh/defense, minimum width=36mm, minimum height=1.25cm] (aosp_ss) at (16.2, 1.9)
+\node[sh/defense, minimum width=36mm, minimum height=1.25cm] (aosp_ss) at (17.3, 1.9)
   {\textbf{\texttt{system\_server} TCB}\\MAC $(n,q,a)$ + StrongBox\\\texttt{mlock()}/\texttt{explicit\_bzero}};
-\node[sh/defense, minimum width=36mm, minimum height=1.25cm] (aosp_disp) at (16.2, -0.95)
+\node[sh/defense, minimum width=36mm, minimum height=1.25cm] (aosp_disp) at (17.3, -0.95)
   {\textbf{In-Tree Enforcement}\\\texttt{InputDispatcher} inject\\+ \texttt{SurfaceFlinger} redact};
 
 \begin{scope}[on background layer]

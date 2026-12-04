@@ -6,7 +6,7 @@ A \emph{secret handle} is an unforgeable capability object minted by the OS at t
 \subsection{Dual-Tier Scope: Upstream AOSP vs.\ Stock Android~14 Broker}
 \label{sec:aosp_vs_stock}
 
-Table~\ref{tab:aosp_vs_stock} distinguishes our evaluated zero-root stock Android~14 broker (\texttt{b3secrethandle.apk}, App.~\ref{sec:artifact}) from our upstream AOSP \texttt{system\_server} design blueprint. Because API~34 predates Android~15's OTP classifier~\cite{android15privacy} and in-tree \texttt{InputDispatcher} hooks, \texttt{b3secrethandle.apk} enforces UID privilege separation and \texttt{AndroidKeyStore} TEE sealing~\cite{shekhar2012adsplit,xu2012aurasium,backes2015boxify,cooijmans2014keystore} across broker/agent UIDs; the AOSP \texttt{system\_server} tier (CredMgr/Wallet hooks and compositor redaction) remains an unimplemented blueprint.
+Table~\ref{tab:aosp_vs_stock} distinguishes our evaluated zero-root stock Android~14 broker (\texttt{b3secrethandle.apk}, App.~\ref{sec:artifact}) from our upstream AOSP \texttt{system\_server} design blueprint. Because API~34 predates Android~15's OTP classifier~\cite{android15privacy} and in-tree \texttt{InputDispatcher} hooks (introducing inter-process time-of-check/time-of-use, TOCTOU, races), \texttt{b3secrethandle.apk} enforces UID privilege separation and \texttt{AndroidKeyStore} TEE sealing~\cite{shekhar2012adsplit,xu2012aurasium,backes2015boxify,cooijmans2014keystore} across broker/agent UIDs; the AOSP \texttt{system\_server} tier (CredMgr/Wallet hooks and compositor redaction) remains an unimplemented blueprint.
 
 \begin{table}[t]
 \centering

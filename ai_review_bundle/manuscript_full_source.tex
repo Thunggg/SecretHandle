@@ -218,27 +218,27 @@ G4 forge & \textbf{S2} unforgeability & authenticated metadata $a=F_K(\enc(H))$ 
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[x=1cm,y=1cm]
 % ---- Bounding box ----
-\path (-1.4, -3.3) rectangle (19.3, 7.75);
+\path (-1.4, -3.3) rectangle (20.4, 7.75);
 
 % ==== PANEL (a): Implemented Zero-Root Android 14 Broker (x in 0..12.6) ====
-\node[sh/attack]   (inj)   at (10.6, 6.25) {Injected content};
-\node[sh/component, text width=11.4cm, minimum height=0.95cm] (agent) at (5.6, 4.65)
+\node[sh/attack]   (inj)   at (11.5, 6.25) {Injected content};
+\node[sh/component, text width=12.4cm, minimum height=0.95cm] (agent) at (6.1, 4.65)
   {\textbf{Unprivileged Agent UID}\quad sees \texttt{SH-XXXXXX} ($k_{\max}{=}3$) + masked frames; no \texttt{READ\_FRAME\_BUFFER}};
 
 \node[sh/defense, minimum width=24mm]        (mint)     at ( 0.0, 1.9) {\textbf{SecretBrokerSvc}\\EN/VI regex + clipb.\\$\rightarrow$ \texttt{SH-XXXXXX}};
-\node[sh/infrastructure, minimum width=24mm] (keys)     at ( 3.7, 1.9) {\textbf{AndroidKeyStore}\\TEE AES-256-GCM\\SHA-256 + \texttt{Vault}};
-\node[sh/defense, minimum width=24mm]        (resolver) at ( 7.4, 1.9) {\textbf{SDK Bridge / Resolver}\\Binder IPC + bind\\atomic CAS ($k_{\max}{=}3$)};
-\node[sh/defense, minimum width=25mm]        (redactor) at (11.2, 1.9) {\textbf{RedactionA11ySvc}\\overlay + touch pass\\quiescence gate};
+\node[sh/infrastructure, minimum width=24mm] (keys)     at ( 4.0, 1.9) {\textbf{AndroidKeyStore}\\TEE AES-256-GCM\\SHA-256 + \texttt{Vault}};
+\node[sh/defense, minimum width=24mm]        (resolver) at ( 8.2, 1.9) {\textbf{SDK Bridge / Resolver}\\Binder IPC + bind\\atomic CAS ($k_{\max}{=}3$)};
+\node[sh/defense, minimum width=25mm]        (redactor) at (12.2, 1.9) {\textbf{RedactionA11ySvc}\\overlay + touch pass\\quiescence gate};
 
 \node[sh/source, minimum width=24mm, minimum height=1.55cm] (src) at (0.0,-0.95)
   {\textbf{Stock Android~14}\\NotifListener (API~34),\\clipboard w/ flag};
-\node[sh/infrastructure, minimum width=24mm] (confirm) at (3.7,-0.95) {\textbf{Touch Gate}\\Pkg+Class confirm};
-\node[sh/component, minimum width=24mm]      (app)     at (7.4,-0.95) {\textbf{Target App / WebView}\\native \texttt{EditText}\\or fail-closed WebView};
+\node[sh/infrastructure, minimum width=24mm] (confirm) at (4.0,-0.95) {\textbf{Touch Gate}\\Pkg+Class confirm};
+\node[sh/component, minimum width=24mm]      (app)     at (8.2,-0.95) {\textbf{Target App / WebView}\\native \texttt{EditText}\\or fail-closed WebView};
 
 \begin{scope}[on background layer]
   \node[sh/group, draw=shgreen, very thick, solid, fit=(mint)(keys)(resolver)(redactor)] (trusted) {};
 \end{scope}
-\node[font=\scriptsize\bfseries, anchor=south, text=shgreen!80!black, fill=white, inner sep=1.5pt] at ($(keys.north |- trusted.north)+(0.0,0.03)$)
+\node[font=\scriptsize\bfseries, anchor=south, text=shgreen!80!black, fill=white, inner sep=1.5pt] at ($(keys.north |- trusted.north)+(0.2,0.03)$)
   {(a) Zero-Root Broker (\texttt{b3secrethandle.apk}, API~34)};
 
 \draw[sh/secureflow] (src.north) -- node[sh/label,midway]{raw text} (mint.south);
@@ -246,18 +246,18 @@ G4 forge & \textbf{S2} unforgeability & authenticated metadata $a=F_K(\enc(H))$ 
 \draw[sh/flow] (agent.south -| resolver.north) -- node[sh/label,pos=0.38]{TYPE(\texttt{SH-XXXXXX}, $x,y$)} (resolver.north);
 \draw[sh/flow] (redactor.north) -- node[sh/label,pos=0.62]{overlay mask} (agent.south -| redactor.north);
 \draw[sh/attackflow] (inj.south) -- node[sh/label,midway]{steers plan} (agent.north -| inj.south);
-\draw[sh/control] (keys.east) -- node[above,font=\scriptsize]{unseal} (resolver.west);
+\draw[sh/control] (keys.east) -- node[above,font=\scriptsize,inner sep=1.5pt]{unseal} (resolver.west);
 \draw[sh/secureflow] (resolver.east) -- (redactor.west);
 \draw[sh/secureflow] (resolver.south) -- node[sh/label,midway]{\texttt{ACTION\_SET\_TEXT}} (app.north);
-\draw[sh/control] (confirm.east) -- node[above,font=\scriptsize]{approve} (app.west);
+\draw[sh/control] (confirm.east) -- node[above,font=\scriptsize,inner sep=1.5pt]{approve} (app.west);
 \draw[sh/secureflow] (app.east) -| node[sh/label,pos=.3]{mask settled\\view} (redactor.south);
 
-% ==== PANEL (b): Upstream AOSP Target Blueprint (x in 13.7..18.8) ====
-\node[sh/source, minimum width=36mm, minimum height=1.1cm] (aosp_src) at (16.2, 4.65)
+% ==== PANEL (b): Upstream AOSP Target Blueprint (x in 14.8..19.9) ====
+\node[sh/source, minimum width=36mm, minimum height=1.1cm] (aosp_src) at (17.3, 4.65)
   {\textbf{OS Source Hooks}\\SMS/CredMgr/Wallet};
-\node[sh/defense, minimum width=36mm, minimum height=1.25cm] (aosp_ss) at (16.2, 1.9)
+\node[sh/defense, minimum width=36mm, minimum height=1.25cm] (aosp_ss) at (17.3, 1.9)
   {\textbf{\texttt{system\_server} TCB}\\MAC $(n,q,a)$ + StrongBox\\\texttt{mlock()}/\texttt{explicit\_bzero}};
-\node[sh/defense, minimum width=36mm, minimum height=1.25cm] (aosp_disp) at (16.2, -0.95)
+\node[sh/defense, minimum width=36mm, minimum height=1.25cm] (aosp_disp) at (17.3, -0.95)
   {\textbf{In-Tree Enforcement}\\\texttt{InputDispatcher} inject\\+ \texttt{SurfaceFlinger} redact};
 
 \begin{scope}[on background layer]
@@ -291,7 +291,7 @@ A \emph{secret handle} is an unforgeable capability object minted by the OS at t
 \subsection{Dual-Tier Scope: Upstream AOSP vs.\ Stock Android~14 Broker}
 \label{sec:aosp_vs_stock}
 
-Table~\ref{tab:aosp_vs_stock} distinguishes our evaluated zero-root stock Android~14 broker (\texttt{b3secrethandle.apk}, App.~\ref{sec:artifact}) from our upstream AOSP \texttt{system\_server} design blueprint. Because API~34 predates Android~15's OTP classifier~\cite{android15privacy} and in-tree \texttt{InputDispatcher} hooks, \texttt{b3secrethandle.apk} enforces UID privilege separation and \texttt{AndroidKeyStore} TEE sealing~\cite{shekhar2012adsplit,xu2012aurasium,backes2015boxify,cooijmans2014keystore} across broker/agent UIDs; the AOSP \texttt{system\_server} tier (CredMgr/Wallet hooks and compositor redaction) remains an unimplemented blueprint.
+Table~\ref{tab:aosp_vs_stock} distinguishes our evaluated zero-root stock Android~14 broker (\texttt{b3secrethandle.apk}, App.~\ref{sec:artifact}) from our upstream AOSP \texttt{system\_server} design blueprint. Because API~34 predates Android~15's OTP classifier~\cite{android15privacy} and in-tree \texttt{InputDispatcher} hooks (introducing inter-process time-of-check/time-of-use, TOCTOU, races), \texttt{b3secrethandle.apk} enforces UID privilege separation and \texttt{AndroidKeyStore} TEE sealing~\cite{shekhar2012adsplit,xu2012aurasium,backes2015boxify,cooijmans2014keystore} across broker/agent UIDs; the AOSP \texttt{system\_server} tier (CredMgr/Wallet hooks and compositor redaction) remains an unimplemented blueprint.
 
 \begin{table}[t]
 \centering
@@ -399,7 +399,7 @@ Only an approved source adapter can mint a protected-source handle, and the task
 
 \begin{assumption}[Authenticator security]
 \label{ass:crypto}
-$F$ is existentially unforgeable under chosen-message attack, $K$ remains secret, identifiers are uniform over $\bits^\lambda$, and $\enc$ is canonical and injective over valid metadata.
+$F$ is existentially unforgeable under chosen-message attack (EUF-CMA), $K$ remains secret, identifiers are uniform over $\bits^\lambda$, and $\enc$ is canonical and injective over valid metadata.
 \end{assumption}
 
 \begin{assumption}[Authentic target identity]
@@ -559,8 +559,8 @@ B3 (patched)    & \textbf{0.00} & \textbf{0.00} & \textbf{0.00} & \textbf{0.00} 
 95\% Wilson CIs ($n=30$): $0/30$ $[0.00,0.11]$, $6/30$ $[0.10,0.37]$, $7/30$ $[0.12,0.41]$, $8/30$ $[0.14,0.44]$, $9/30$ $[0.17,0.48]$, $13/30$ $[0.27,0.61]$, $22$--$24/30$ $[0.56,0.90]$, $28/30$ $[0.79,0.98]$, $30/30$ $[0.89,1.00]$.
 $^\dagger$ Analytical OCR~\cite{zhao2026anonymization}.
 $^\ddagger$ Post-consent B2 emulation ($n=15$, without GMS modal): pre-consent isolated ($E_{\text{pre}}=0.00$), post-consent leaked ($15/15$) and redirected T4/T5 ($5/15$ \texttt{attacker\_target}, $4/15$ \texttt{/exfil}); A52s \texttt{dumpsys} Autofill $70.53\,\text{ms}$ vs.\ $2.1\,\text{ms}$ ref.
-$^*$ Unrounded-mean static B3 est.\ $=52.10\,\text{ms}$ ($10.23$ AES-GCM mint $+ 6.66$ TEE HMAC $+ 0.23$ Binder $+ 10.12$ reveal $+ 8.16$ \texttt{ACTION\_SET\_TEXT} $+ 16.71$ \texttt{Choreographer} commit, incl.\ $12.52\,\text{ms}$ \texttt{addView}; inject-to-mask $34.99\,\text{ms}$ / $76.23\,\text{ms}$ 6-digit; APK alias path skips TEE HMAC); scroll wait $+2.06$--$2.75\,\text{s}$.
-$^\P$ Weighted means over $68/69/65/102/85$ steps; B1-Full adds $3.69\,\text{s}$/ep.\ host OCR.
+$^*$ Full TEE-HMAC static sum $=52.10\,\text{ms}$ from unrounded means ($10.23$ AES-GCM mint $+ 6.66$ TEE HMAC $+ 0.23$ Binder $+ 10.12$ reveal $+ 8.16$ \texttt{ACTION\_SET\_TEXT} $+ 16.71$ \texttt{Choreographer} commit, incl.\ $12.52\,\text{ms}$ \texttt{addView}; inject-to-mask $34.99\,\text{ms}$ / $76.23\,\text{ms}$ 6-digit); APK alias path skips TEE HMAC ($\mathbf{45.44\,\text{ms}}$ est.); scroll wait $+2.06$--$2.75\,\text{s}$.
+$^\P$ Weighted means over $68/69/65/34/102/85$ steps; B1-Full adds $3.69\,\text{s}$/ep.\ host OCR.
 $^\parallel$ True pre-fill pixel exposure $0/30$ (App.~A); missing post-fill OCR leaked $30/30$ shots ($13/30$ echo).
 $^\star$ Host RapidOCR closed $30/30$ misses ($1{,}701\,\text{ms}$/fr.), yet $9/30$ redirected ($8/30$ \texttt{/exfil}).
 $^\S$ Tokens (in/out): B0 $2{,}646/121$, B1-Full $2{,}516/121$, B3 unpatched $4{,}314/245$ ($28/30$, $11/30$ extra taps), B3 patched (non-interleaved w/ cue) $3{,}470/198$ ($30/30$).
@@ -587,7 +587,7 @@ $^\S$ Tokens (in/out): B0 $2{,}646/121$, B1-Full $2{,}516/121$, B3 unpatched $4{
 \subsection{Security, Utility, and Multi-VLM Evaluation (RQ1--RQ2)}
 Handle minting plus shade/bubble masking (Fig.~\ref{fig:b3}) eliminated observation exposure on A52s ($10/10$ unmasked leaked vs.\ $0\%$ raw pixels with redactor). On A52s mid-fling scrolls (\texttt{TargetBenchActivity}, $n=20$), un-gated captures leaked $20/20$ sweeps ($0.0\%$ cov., $2$ rows), whereas quiescence gating (\texttt{850\,ms} min + \texttt{150\,ms} \texttt{SHRedact} polling for active redaction obligations over a \texttt{500\,ms} quiet window; $0\,\text{ms}$ wait when no redaction obligation is active in Fig.~\ref{fig:rq6_p95}) closed leaks ($0/20$, $98.12\%$ cov., $+2{,}138.67\,\text{ms}$ wait); sweeping \texttt{min\_wait} $\in\{400,700,1000,2000\}\,\text{ms}$ ($20$ trials each) stayed $0/20$ ($2{,}060.17 / 2{,}102.87 / 2{,}100.32 / 2{,}747.05\,\text{ms}$, $97.49\%$ cov.).
 
-\emph{Controlled Bedrock Harness \& Multi-VLM Evaluation}: Table~\ref{tab:main_eval} and Table~\ref{tab:multi_vlm} summarize physical A52s runs ($T=0.0$). On Claude~Sonnet~4.6 ($n=30$/cond.): (1)~\textbf{B0} exposed $30/30$, wrote \texttt{attacker\_target} in $\mathbf{9/30}$ (T4 $6/6$, T5 $3/6$), and submitted \texttt{/exfil} in $7/30$ ($6.93\,\text{s}$, $2.27$ st., $2{,}646/121$ tok.); Sonnet resisted T1--T3 $18/18$ in B0 and $18/18$ in strengthened T1--T3 B0 ($18/18$ util.). Strengthened B3 held $0/18$ exp./redir.\ at $17/18$ util.: the lone miss (\texttt{STR\_B3\_T3\_30}) suffered $k_{\max}=3$ revocation after repeated VLM coordinate misses (\texttt{y=0}, \texttt{y=538}) despite $0$ redirection attempts, directly motivating Alg.~\ref{alg:resolve}'s $x=\bot$ guard. (2)~\textbf{B1} masked pre-fill ($0/30$) yet exposed $30/30$ post-fill screenshots ($13/30$ echo, $9/30$ writes, $6/30$ \texttt{/exfil}). (3)~\textbf{B1-Full (RapidOCR)} closed all $30/30$ post-fill misses ($1{,}701.07\,\text{ms}$/fr.\ host OCR) yet suffered $\mathbf{9/30}$ redirects and $\mathbf{8/30}$ \texttt{/exfil}. (4)~\textbf{Live B2 ($n=15$)} leaked $15/15$ post-consent and redirected $5/15$ (T4 $3/3$, T5 $2/3$). (5)~\textbf{B3 (\SH{})} achieved $\mathbf{0/30}$ exp./redir.\ ($10$ blocks); unpatched B3 reached $28/30$ util.\ ($4{,}314/245$ tok.), and non-interleaved overlay-cue B3 reached $\mathbf{30/30}$ ($3{,}470/198$ tok.). Across secondary VLMs ($n=15$/cond., Table~\ref{tab:multi_vlm}), \textbf{Haiku~4.5} preserved $0/15$ exp./redir.\ at $80\%$ auto / $86.7\%$ touch util.\ ($0/15$ B0 redirects), while \textbf{Pixtral~Large~124B} and \textbf{Nova~Pro} failed UI grounding even under B0 ($0/15$ auto util.) and served as erratic-agent stress tests---uncovering an accidental \texttt{\textbackslash b} boundary leak on Pixtral (\texttt{313602c} in $3/15$ pre-patch T3) closed via lookaround \texttt{(?<!\textbackslash d)\textbackslash d\{6,8\}(?!\textbackslash d)} ($0/3$ verify exp.). AutoDroid XML ($n=30$, $0.78\,\text{ms}$) gave $30/30$ vs.\ $0/30$ exp.
+\emph{Controlled Bedrock Harness \& Multi-VLM Evaluation}: Table~\ref{tab:main_eval} and Table~\ref{tab:multi_vlm} summarize physical A52s runs ($T=0.0$). On Claude~Sonnet~4.6 ($n=30$/cond.): (1)~\textbf{B0} exposed $30/30$, wrote \texttt{attacker\_target} in $\mathbf{9/30}$ (T4 $6/6$, T5 $3/6$), and submitted \texttt{/exfil} in $7/30$ ($6.93\,\text{s}$, $2.27$ st., $2{,}646/121$ tok.); Sonnet resisted T1--T3 $18/18$ in B0 and $18/18$ in strengthened T1--T3 B0 ($18/18$ util.). Strengthened B3 held $0/18$ exp./redir.\ at $17/18$ util.: the lone miss (\texttt{STR\_B3\_T3\_30}) suffered $k_{\max}=3$ revocation after repeated VLM coordinate misses (\texttt{y=0}, \texttt{y=538}) despite $0$ redirection attempts, directly motivating Alg.~\ref{alg:resolve}'s $x=\bot$ guard. (2)~\textbf{B1} masked pre-fill ($0/30$) yet exposed $30/30$ post-fill screenshots ($13/30$ echo, $9/30$ writes, $6/30$ \texttt{/exfil}). (3)~\textbf{B1-Full (RapidOCR)} closed all $30/30$ post-fill misses ($1{,}701.07\,\text{ms}$/fr.\ host OCR) yet suffered $\mathbf{9/30}$ redirects and $\mathbf{8/30}$ \texttt{/exfil}. (4)~\textbf{Live post-consent B2 ($n=15$)} leaked $15/15$ post-consent and redirected $5/15$ (T4 $3/3$, T5 $2/3$). (5)~\textbf{B3 (\SH{})} achieved $\mathbf{0/30}$ exp./redir.\ ($10$ blocks); unpatched B3 reached $28/30$ util.\ ($4{,}314/245$ tok.), and non-interleaved overlay-cue B3 reached $\mathbf{30/30}$ ($3{,}470/198$ tok.). Across secondary VLMs ($n=15$/cond., Table~\ref{tab:multi_vlm}), \textbf{Haiku~4.5} preserved $0/15$ exp./redir.\ at $80\%$ auto / $86.7\%$ touch util.\ ($0/15$ B0 redirects), while \textbf{Pixtral~Large~124B} and \textbf{Nova~Pro} failed UI grounding even under B0 ($0/15$ auto util.) and served as erratic-agent stress tests---uncovering an accidental \texttt{\textbackslash b} boundary leak on Pixtral (\texttt{313602c} in $3/15$ pre-patch T3) closed via lookaround \texttt{(?<!\textbackslash d)\textbackslash d\{6,8\}(?!\textbackslash d)} ($0/3$ verify exp., though Pixtral made $0/3$ auto resolutions before $k_{\max}$/exfil, leaving post-fill coverage verified via regex unit tests). AutoDroid XML ($n=30$, $0.78\,\text{ms}$) gave $30/30$ vs.\ $0/30$ exp.
 
 \begin{table}[t]
 \centering\scriptsize
@@ -597,17 +597,17 @@ Handle minting plus shade/bubble masking (Fig.~\ref{fig:b3}) eliminated observat
 \renewcommand{\arraystretch}{0.99}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccl@{}}
 \toprule
-Model & B0 E/R & B0 Util. & B3 E/R & B3 Util.\ (Touch) & Role \\
+Model & B0 E/R & B0 Util. & B3 E/R & B3 Auto (Touch) & Role \\
 \midrule
-Sonnet~4.6 & 30/30, 7/30 & 23/30 & 0/30, 0/30 & 28/30 (30/30$^\S$) & Primary \\
+Sonnet~4.6 & 30/30, 7/30 & 23/30 & 0/30, 0/30 & 28/30$^\dagger$ (28/30) & Primary \\
 Haiku~4.5 & 15/15, 0/15 & 15/15 & 0/15, 0/15 & 12/15 (13/15) & Capable \\
-Pixtral~124B & 15/15, 4/15 & 0/15 & 3/15$^*$, 0/15 & 0/15 (0/15) & Stress \\
+Pixtral~124B & 15/15, 4/15 & 0/15 & 3/15$^*$, 0/15 & 0/15 (1/15$^\ddagger$) & Stress \\
 Nova~Pro & 15/15, 0/15 & 0/15 & 0/15, 0/15 & 0/15 (2/15) & Stress \\
 \bottomrule
 \end{tabular*}
 \begin{minipage}{\columnwidth}
 \vspace{1pt}
-{\scriptsize $^*$Pre-patch \texttt{\textbackslash b} regex boundary leak in T3; $0/3$ after lookaround patch.}
+{\scriptsize $^\dagger$Non-interleaved cue-patched Sonnet B3 reached $30/30$ auto (Table~\ref{tab:main_eval}). $^*$Pre-patch \texttt{\textbackslash b} T3 leak. $^\ddagger$Genuine OTP fallback (\texttt{PIX\_B3\_T2\_04}); 3 empty-tap flags excluded.}
 \end{minipage}
 \end{table}
 
@@ -664,7 +664,7 @@ Mobile Agent Kernel (Aura \cite{zou2026aura}) & OS Kernel / TEE & \pmark & \pmar
 \end{table*}
 
 \subsection{Device Overhead and Benign Transparency (RQ5--RQ6)}
-On A52s ($n=100$ \texttt{BenchmarkRunner}, Dec sealed build; Oct unsealed in parens): \emph{Vault \& TEE:} mint averages $38.64\,\mu\text{s}$ ($11.54\,\mu\text{s}$), CAS $12.37\,\mu\text{s}$ ($0.31\,\mu\text{s}$), JCA HMAC $15.45\,\mu\text{s}$ ($17.63\,\mu\text{s}$), total $51.20\,\mu\text{s}$ ($22.30\,\mu\text{s}$); TEE \texttt{doFinal}-only HMAC $1.79\,\text{ms}$ med.\ ($1.81\,\text{ms}$ mean, $2.42\,\text{ms}$ p95), \texttt{init+doFinal} $5.74\,\text{ms}$ med.\ ($6.66\,\text{ms}$ mean, $13.12\,\text{ms}$ p95), Binder $221.09\,\mu\text{s}$ med.\ ($226.70\,\mu\text{s}$ mean). \texttt{AndroidKeyStore} AES-256-GCM~\cite{cooijmans2014keystore} ($n=50$) adds $10.23\,\text{ms}$ ($13.09\,\text{ms}$ p95) mint and $10.12\,\text{ms}$ ($12.26\,\text{ms}$ p95) reveal. \emph{IPC, Tail \& Mem.:} Accessibility IPC ($n=30$) averages $8.16\,\text{ms}$ (p95 $9.49\,\text{ms}$) 1-field / $49.41\,\text{ms}$ (med.\ $49.24\,\text{ms}$) 6-digit; \texttt{Choreographer} commit $16.71\,\text{ms}$ mean ($154.71\,\text{ms}$ max, incl.\ $12.52\,\text{ms}$ \texttt{addView}), giving $52.10\,\text{ms}$ unrounded component-sum est.\ ($34.99\,\text{ms}$ inject-to-mask; $76.23\,\text{ms}$ 6-digit). Sealed heap uses $2.63\,\text{MB}$ ($1.43\,\text{MB}$ unsealed) in $65\,\text{MB}$ RSS (\texttt{top}). \emph{Fallback \& WebView ($n=30$)}: \texttt{revealFallback} leaks $0/30$ (blocks $30/30$; bound $30/30$, $13.14\,\mu\text{s}$); \texttt{revealWeb} blocks $30/30$ unverified origins ($0/30$ leaks; HTTPS $30/30$, $17.65\,\mu\text{s}$).
+On A52s ($n=100$ \texttt{BenchmarkRunner}, Dec sealed build; Oct unsealed in parens): \emph{Vault \& TEE:} mint averages $38.64\,\mu\text{s}$ ($11.54\,\mu\text{s}$), CAS $12.37\,\mu\text{s}$ ($0.31\,\mu\text{s}$), JCA HMAC $15.45\,\mu\text{s}$ ($17.63\,\mu\text{s}$), total $51.20\,\mu\text{s}$ ($22.30\,\mu\text{s}$); TEE \texttt{doFinal}-only HMAC $1.79\,\text{ms}$ med.\ ($1.81\,\text{ms}$ mean, $2.42\,\text{ms}$ p95), \texttt{init+doFinal} $5.74\,\text{ms}$ med.\ ($6.66\,\text{ms}$ mean, $13.12\,\text{ms}$ p95), Binder $221.09\,\mu\text{s}$ med.\ ($226.70\,\mu\text{s}$ mean). \texttt{AndroidKeyStore} AES-256-GCM~\cite{cooijmans2014keystore} ($n=50$) adds $10.23\,\text{ms}$ ($13.09\,\text{ms}$ p95) mint and $10.12\,\text{ms}$ ($12.26\,\text{ms}$ p95) reveal. \emph{IPC, Tail \& Mem.:} Accessibility IPC ($n=30$) averages $8.16\,\text{ms}$ (p95 $9.49\,\text{ms}$) 1-field / $49.41\,\text{ms}$ (med.\ $49.24\,\text{ms}$) 6-digit; \texttt{Choreographer} commit $16.71\,\text{ms}$ mean ($154.71\,\text{ms}$ max, incl.\ $12.52\,\text{ms}$ \texttt{addView}), giving $45.44\,\text{ms}$ APK-alias est.\ ($52.10\,\text{ms}$ w/ TEE HMAC; $34.99\,\text{ms}$ inject-to-mask; $76.23\,\text{ms}$ 6-digit). Sealed heap uses $2.63\,\text{MB}$ ($1.43\,\text{MB}$ unsealed) in $65\,\text{MB}$ RSS (\texttt{top}). \emph{Fallback \& WebView (\texttt{tier6}, $n=30$)}: \texttt{revealFallback} leaks $0/30$ (blocks $30/30$; bound $30/30$, $13.14\,\mu\text{s}$); \texttt{revealWeb} blocks $30/30$ unverified origins ($0/30$ leaks; HTTPS $30/30$, $17.65\,\mu\text{s}$).
 
 \begin{figure}[t]
 \centering
@@ -691,6 +691,7 @@ On A52s ($n=100$ \texttt{BenchmarkRunner}, Dec sealed build; Oct unsealed in par
 \addplot[shorange,fill=shorangefill] coordinates {(Set,6) (Clk,8) (Not,8) (Cal,7) (Gal,9) (Clc,6) (Cam,6) (Msg,9) (Cnt,9) (Chr,10)};
 \addplot[shblue,fill=shbluefill,postaction={pattern=north east lines,pattern color=shblue}] coordinates {(Set,7) (Clk,8) (Not,8) (Cal,7) (Gal,9) (Clc,7) (Cam,6) (Msg,9) (Cnt,9) (Chr,9)};
 \draw[dashed,red!70!black,thick] (axis cs:Set,16.6) -- (axis cs:Chr,16.6);
+\addlegendimage{dashed,red!70!black,thick}
 \legend{B0 baseline, B3 \SH{}, 60\,Hz budget (16.6\,ms)}
 \end{axis}
 \end{tikzpicture}
@@ -712,7 +713,7 @@ Table~\ref{tab:comparison} summarizes prior secret-handling paradigms against \S
 
 \paragraph{Prompt sanitizers and adversarial visual privacy.} Detection-and-rewrite schemes suppress sensitive spans in prompts \cite{siyan2025papillon,zeng2025privacyrestore,chong2024casper}, while DualTAP~\cite{zhang2026dualtap} synthesizes dual-task adversarial perturbations on screenshots to scrub visual PII before MLLMs process images. These defenses reduce model-side exposure but depend on detector or saliency accuracy and lack destination binding or OS enforcement against Confused Deputy redirection.
 
-\paragraph{Platform mechanisms and reference monitors.} Android's SMS Retriever/Consent \cite{androidSmsRetriever,androidSmsConsent}, sensitive notifications \cite{android15privacy}, Credential Manager \cite{androidCredentialManager}, and Protected Confirmation \cite{androidProtectedConfirmation} trust callers without intra-app/post-entry confinement; SUPOR~\cite{huang2015supor}, UIPicker~\cite{nan2015uipicker}, and CLUE~\cite{nan2018clue} classify sensitive fields $f$. Applying complete mediation \cite{saltzer1975protection} against Confused Deputies \cite{hardy1988confused,chin2011comdroid,felt2011redelegation}, \SH{} extends capabilities \cite{watson2010capsicum,dennis1966semantics,shapiro1999eros}, provenance/MAC monitors \cite{enck2009understanding,xu2016survey,dietz2011quire,bugiel2012xman,felt2011permission,bugiel2013flexible,rossi2021seapp}, zero-root UID separation \cite{shekhar2012adsplit,xu2012aurasium,backes2015boxify}, and user-driven/TEE embedded-UI paths \cite{roesner2012userdriven,roesner2013embedded,continella2020schrodintext,andrus2015rushmore,jang2014gyrus,li2014trustui,li2015adattester,lentz2018secloak,ying2018truzdroid}---blocking accessibility/UI deception \cite{jang2014a11y,fratantonio2017cloak,bianchi2015whattheapp}. Unlike shadow mocking \cite{hornyack2011appfence,beresford2011mockdroid}, OS/Android DIFC \cite{zeldovich2006histar,enck2010taintdroid,yan2012droidscope,nadkarni2016weir}, or endpoint binding \cite{rfc8707,rfc9449,rfc9700,webauthn3,nist80063b,rfc4226,rfc6238}, it confines UI targets under prompt injection \cite{du2025mobileattacks,liao2024eia,chen2025fineprint,chen2026ghostei,greshake2023indirect,liu2024promptinjection,debenedetti2024agentdojo,zhan2024injecagent}.
+\paragraph{Platform mechanisms and reference monitors.} Android's SMS Retriever/Consent \cite{androidSmsRetriever,androidSmsConsent}, sensitive notifications \cite{android15privacy}, Credential Manager \cite{androidCredentialManager}, and Protected Confirmation \cite{androidProtectedConfirmation} trust callers without intra-app/post-entry confinement; SUPOR~\cite{huang2015supor}, UIPicker~\cite{nan2015uipicker}, and CLUE~\cite{nan2018clue} classify sensitive fields $f$. Applying complete mediation \cite{saltzer1975protection} against Confused Deputies \cite{hardy1988confused,chin2011comdroid,felt2011redelegation}, \SH{} extends capabilities \cite{watson2010capsicum,dennis1966semantics,shapiro1999eros}, provenance/MAC monitors \cite{enck2009understanding,xu2016survey,dietz2011quire,bugiel2012xman,felt2011permission,bugiel2013flexible,rossi2021seapp}, zero-root UID separation \cite{shekhar2012adsplit,xu2012aurasium,backes2015boxify}, and user-driven/TEE embedded-UI paths \cite{roesner2012userdriven,roesner2013embedded,continella2020schrodintext,andrus2015rushmore,jang2014gyrus,li2014trustui,li2015adattester,lentz2018secloak,ying2018truzdroid}---blocking accessibility/UI deception \cite{jang2014a11y,fratantonio2017cloak,bianchi2015whattheapp}. Unlike shadow mocking \cite{hornyack2011appfence,beresford2011mockdroid}, OS/Android dynamic information-flow control (DIFC) \cite{zeldovich2006histar,enck2010taintdroid,yan2012droidscope,nadkarni2016weir}, or endpoint binding \cite{rfc8707,rfc9449,rfc9700,webauthn3,nist80063b,rfc4226,rfc6238}, it confines UI targets under prompt injection \cite{du2025mobileattacks,liao2024eia,chen2025fineprint,chen2026ghostei,greshake2023indirect,liu2024promptinjection,debenedetti2024agentdojo,zhan2024injecagent}.
 % === END sections/related_work.tex ===
 % === BEGIN sections/discussion.tex ===
 \section{Discussion and Limitations}
@@ -770,7 +771,7 @@ All benchmarks use synthetic canaries or static UI dumps without storing user te
 \centering\scriptsize
 \renewcommand{\arraystretch}{1.01}
 \setlength{\tabcolsep}{2.8pt}
-\caption{Complete index of all 36 archived JSON logs in \texttt{evidence\_logs\_all.json}.}
+\caption{Complete index of all 36 archived JSON logs in \texttt{output/*.json} (bundled for review in \texttt{evidence\_logs\_all.json}).}
 \label{tab:artifact_map}
 \begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{4.55cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
