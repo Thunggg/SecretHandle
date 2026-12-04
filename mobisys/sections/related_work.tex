@@ -1,32 +1,6 @@
 \section{Related Work}
 \label{sec:related}
 
-\begin{table*}[t]
-\centering
-\scriptsize
-\renewcommand{\arraystretch}{0.96}
-\caption{Comparison of mobile secret-handling and agent isolation paradigms across security guarantees and vision GUI support.}
-\label{tab:comparison}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.8cm}ccccc@{}}
-\toprule
-Paradigm / Representative Systems & Enforcement Layer & \shortstack{Zero\\Obs.} & \shortstack{Dest.-\\Bound} & \shortstack{Task-\\Bound} & \shortstack{Single-Use\\Lifecycle} & \shortstack{Vision GUI\\Support} \\
-\midrule
-Dynamic Taint Tracking (TaintDroid \cite{enck2010taintdroid}, DroidScope \cite{yan2012droidscope}) & OS / VM Runtime & \xmark & \xmark & \xmark & \xmark & \xmark \\
-Platform Autofill \& Credential Mgr \cite{androidAutofill,androidCredentialManager} & OS / Application & \xmark & \pmark & \xmark & \xmark & \xmark \\
-Prompt Sanitizers \& Guardrails (Casper \cite{chong2024casper}, PrivacyRestore \cite{zeng2025privacyrestore}) & Model / Proxy & \pmark & \xmark & \xmark & \xmark & \pmark \\
-Detected Placeholders (Zhao et al. \cite{zhao2026anonymization}) & Application / User & \cmark & \xmark & \xmark & \pmark & \cmark \\
-Source-Linked PII Refs (PrivacyGuard \cite{yuan2026privacyguard}) & On-Device Proxy & \cmark & \xmark & \xmark & \pmark & \cmark \\
-Hybrid Trajectory Validation (OS-Sentinel \cite{sun2026ossentinel}) & Verifier / VLM Judge & \xmark & \pmark & \cmark & \xmark & \cmark \\
-Planner Capability Schemes (CAMEL \cite{debenedetti2025camel}, FIDES \cite{costa2025fides}) & Planner / Tool API & \cmark & \pmark & \pmark & \pmark & \xmark \\
-Mobile Agent Kernel (Aura \cite{zou2026aura}) & OS Kernel / TEE & \pmark & \pmark & \cmark & \xmark & \xmark \\
-\midrule
-\textbf{\SH{} (AOSP Design)} & \textbf{AOSP \texttt{system\_server}} & \textbf{\cmark} & \textbf{\cmark} & \textbf{\cmark} & \textbf{\cmark} & \textbf{\cmark} \\
-\textbf{\SH{} (Android~14 APK)$^\dagger$} & \textbf{Stock APK Broker} & \textbf{\pmark} & \textbf{\cmark} & \textbf{\pmark} & \textbf{\cmark} & \textbf{\pmark} \\
-\bottomrule
-\multicolumn{7}{@{}p{\textwidth}@{}}{\scriptsize \cmark{} = Fully enforced / guaranteed; \pmark{} = Partial, heuristic, or bounded under stock-OS constraints; \xmark{} = Unsupported / vulnerable. $^\dagger$Android~14 APK uses contextual notification regex, foreground-task $D_T$, and accessibility overlays with scroll lag (\S\ref{sec:limitations}).}
-\end{tabularx}
-\end{table*}
-
 Table~\ref{tab:comparison} summarizes prior secret-handling paradigms against \SH{} across observation, binding, lifecycle, and vision GUI support.
 
 \paragraph{Placeholder and anonymization defenses.} Mobile placeholder defenses replace sensitive spans with locally resolvable tokens: Zhao et al.~\cite{zhao2026anonymization} pair per-frame OCR/XML masking with a local lookup table, while concurrent \textbf{PrivacyGuard}~\cite{yuan2026privacyguard} performs geometry-aware source-linked OCR sanitization (\texttt{SAN}) and maps cross-turn PII appearances to session-scoped local references (\texttt{REF}, e.g., \texttt{[[ADDR\#2.CITY]]}) before remote VLM upload. Critically, both schemes remain detector-dependent and \emph{destination-unbound}: an injected prompt still resolves local references wherever the agent types. \SH{} instead mints handles at trusted sources, binds resolution to validated package/origin/field targets with atomic single-use CAS and $k_{\max}=3$ revocation, hardware-seals state in TEE, and masks post-entry UI pixels.

@@ -19,7 +19,7 @@ Table~\ref{tab:aosp_vs_stock} distinguishes our evaluated zero-root stock Androi
 \toprule
 Mech. & Upstream AOSP & Stock Android~14 APK & Broker Validity \\
 \midrule
-Mint & System OTP classifier, CredMgr, Wallet & Notification regex + clipboard; CredMgr/Wallet arch. & Ass.~\ref{ass:source}: 1.00 rec./0.00 FPR regex \\
+Mint & System OTP classifier, CredMgr, Wallet & Notification regex + clipboard; CredMgr/Wallet arch. & Ass.~\ref{ass:source}: 1.00 rec./0.00 false-pos.\ rate (FPR) regex \\
 Target & \texttt{WMS}/\texttt{ViewRootImpl} & \texttt{AccessibilityNodeInfo} via bridge & Ass.~\ref{ass:identity}: native exact; WebView closed \\
 Inject & Private \texttt{InputDispatcher} & \texttt{ACTION\_SET\_TEXT} + event filter & Prop.~\ref{prop:singleuse}--\ref{prop:expiry} exact; stock TOCTOU \\
 Redact & Compositor + system node & \texttt{ACCESSIBILITY\_\allowbreak OVERLAY}; \texttt{FLAG\_SECURE} & Thm.~\ref{thm:nd}: $+2.14\,\text{s}$ scroll gate \\
