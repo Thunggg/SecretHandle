@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (preloaded format=xelatex 2026.10.10)  4 DEC 2026 18:55
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (preloaded format=xelatex 2026.10.10)  4 DEC 2026 19:54
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2592,9 +2592,24 @@ LaTeX Font Info:    Font shape `TU/LinBiolinum(1)/m/n' will be
 LaTeX Font Info:    Font shape `TU/LinBiolinum(1)/m/n' will be
 (Font)              scaled to size 6.0pt on input line 6.
 
-Underfull \vbox (badness 1308) has occurred while \output is active []
+Underfull \hbox (badness 1019) in paragraph at lines 6--7
+\TU/LinLibertine(0)/m/n/10 notification, types it into the code field, and the 
+login
+ []
 
- [1.1
+
+Underfull \hbox (badness 1331) in paragraph at lines 6--7
+\TU/LinLibertine(0)/m/n/10 disclosing the code \TU/LinLibertine(0)/m/it/10 thro
+ugh \TU/LinLibertine(0)/m/n/10 legitimate handling. Under
+ []
+
+
+Underfull \hbox (badness 1354) in paragraph at lines 6--7
+\TU/LinLibertine(0)/m/n/10 bound to the bank’s package and its OTP field \TU/Li
+nLibertine(0)/m/it/10 before
+ []
+
+[1.1
 
 ]
 Underfull \hbox (badness 1515) in paragraph at lines 12--13
@@ -2627,9 +2642,6 @@ re
  []
 
 
-Underfull \vbox (badness 2698) has occurred while \output is active []
-
-
 Underfull \hbox (badness 3724) in paragraph at lines 16--17
 \TU/LinLibertine(0)/m/n/10 malizes non-disclosure, destination confinement, and
 
@@ -2640,6 +2652,9 @@ Underfull \hbox (badness 2903) in paragraph at lines 16--17
 \TU/LinLibertine(0)/m/n/10 deterministic trials and explicit broker alias valid
 ity
  []
+
+
+Underfull \vbox (badness 2698) has occurred while \output is active []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 17--18
@@ -2660,24 +2675,30 @@ Underfull \hbox (badness 7064) in paragraph at lines 18--19
  []
 
 ) (sections/background.tex
-Underfull \hbox (badness 1253) in paragraph at lines 4--5
-\TU/LinLibertine(0)/m/n/10 pAgent, AutoDroid, and the Mobile-Agent family drive
+Underfull \hbox (badness 3019) in paragraph at lines 4--5
+ []\TU/LinLibertine(0)/m/it/10 Mobile agents act through the UI.[] \TU/LinLiber
+tine(0)/m/n/10 Following demon-
+ []
+
+
+Underfull \hbox (badness 5924) in paragraph at lines 4--5
+\TU/LinLibertine(0)/m/n/10 MobileGPT drive Android through accessibility trees,
 
  []
 
 
-Underfull \hbox (badness 1127) in paragraph at lines 6--7
-\TU/LinLibertine(0)/m/n/10 to forward it. The agent reads the code from the ren
--
+Underfull \hbox (badness 7667) in paragraph at lines 6--7
+\TU/LinLibertine(0)/m/n/10 endpoints under prompt-data confusion and indirect
  []
 
 
-Underfull \hbox (badness 2512) in paragraph at lines 6--7
-\TU/LinLibertine(0)/m/n/10 dynamically mislead mobile GUI agents at high rates
+Underfull \hbox (badness 2591) in paragraph at lines 6--7
+\TU/LinLibertine(0)/m/n/10 surface is reachable with stock, non-malicious-looki
+ng
  []
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 3701) has occurred while \output is active []
 
 LaTeX Font Info:    Font shape `TU/LinBiolinum(0)/m/n' will be
 (Font)              scaled to size 10.0pt on input line 8.
@@ -2701,9 +2722,15 @@ ertine(0)/m/it/10 which \TU/LinLibertine(0)/m/n/10 field
  []
 
 
-Underfull \hbox (badness 1009) in paragraph at lines 8--9
-\TU/LinLibertine(0)/m/n/10 app, so an accessibility agent cannot invoke them an
-d
+Underfull \hbox (badness 2538) in paragraph at lines 8--9
+\TU/LinLibertine(0)/m/n/10 it. An injected instruction can redirect the resolut
+ion
+ []
+
+
+Underfull \hbox (badness 1831) in paragraph at lines 8--9
+\TU/LinLibertine(0)/m/n/10 initiated and trust the foreground caller (re-delega
+ting
  []
 
 
@@ -2762,21 +2789,37 @@ erver\TU/LinLibertine(0)/m/n/10 , OS source pipelines
  []
 
 
-Underfull \hbox (badness 2903) in paragraph at lines 8--9
- []\TU/LinLibertine(0)/m/it/10 Untrusted.[] \TU/LinLibertine(0)/m/n/10 The agen
-t and its model, which may be
+Underfull \vbox (badness 3919) has occurred while \output is active []
+
+
+Underfull \hbox (badness 1881) in paragraph at lines 35--36
+\TU/LinLibertine(0)/m/n/10 than one way, so the agent is not a single principal
+.
  []
 
 
-Underfull \hbox (badness 1478) in paragraph at lines 8--9
-\TU/LinLibertine(0)/m/n/10 prompt-injected; third-party applications, one of wh
-ich
+Underfull \hbox (badness 4353) in paragraph at lines 35--36
+\TU/LinLibertine(0)/m/n/10 We model three: (i) an unprivileged application-leve
+l
  []
 
 
-Underfull \vbox (badness 1062) has occurred while \output is active []
+Underfull \hbox (badness 3343) in paragraph at lines 35--36
+\TU/LinLibertine(0)/m/n/10 mediated agent where an untrusted planner interacts
+ []
 
- [3.3]
+
+Underfull \hbox (badness 4505) in paragraph at lines 35--36
+\TU/LinLibertine(0)/m/n/10 across IPC boundaries with a privileged Agent SDK
+ []
+
+
+Underfull \hbox (badness 6047) in paragraph at lines 35--36
+\TU/LinLibertine(0)/m/n/10 an unprivileged UID without \TU/inconsolata(0)/m/n/1
+0 READ_FRAME_BUFFER \TU/LinLibertine(0)/m/n/10 or
+ []
+
+
 Underfull \hbox (badness 1221) in paragraph at lines 37--38
  []\TU/LinLibertine(0)/m/it/10 Reference-monitor assumptions.[] \TU/LinLibertin
 e(0)/m/n/10 The guarantees of Sec-
@@ -2794,7 +2837,7 @@ Underfull \hbox (badness 1466) in paragraph at lines 37--38
 nt
  []
 
-) (sections/architecture.tex
+[3.3]) (sections/architecture.tex
 LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/n' will be
 (Font)              scaled to size 9.0pt on input line 65.
 LaTeX Font Info:    Font shape `TU/LinLibertine(0)/b/n' will be
@@ -2834,74 +2877,51 @@ LaTeX Font Info:    Font shape `TU/LinLibertine(0)/b/sc' will be
 Class acmart Warning: A possible image without description on input line 68.
 
 ) (sections/design.tex
-Underfull \hbox (badness 1448) in paragraph at lines 4--5
-\TU/LinLibertine(0)/m/n/10 space text anonymizers seek to make sensitive string
-s
+Underfull \hbox (badness 10000) in paragraph at lines 4--5
+\TU/LinLibertine(0)/m/n/10 A \TU/LinLibertine(0)/m/it/10 secret handle \TU/LinL
+ibertine(0)/m/n/10 is an unforgeable capability object
  []
 
 
-Underfull \hbox (badness 1152) in paragraph at lines 4--5
-\TU/LinLibertine(0)/m/n/10 “available but invisible” through local text placeho
-lders
+Underfull \hbox (badness 1365) in paragraph at lines 4--5
+\TU/LinLibertine(0)/m/n/10 broker APK (\TU/inconsolata(0)/m/n/10 b3secrethandle
+.apk\TU/LinLibertine(0)/m/n/10 ) paired with an up-
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 4--5
-\TU/LinLibertine(0)/m/n/10 [[]], \TU/LinLibertine(0)/m/sc/10 SecretHandle \TU/L
-inLibertine(0)/m/n/10 proposes an OS-enforced capabil-
+Underfull \hbox (badness 1436) in paragraph at lines 4--5
+\TU/LinLibertine(0)/m/n/10 sharing the architecture). The agent observes only t
+he
  []
 
 
-Underfull \hbox (badness 2591) in paragraph at lines 4--5
-\TU/LinLibertine(0)/m/n/10 ity architecture instantiated as an evaluated zero-r
-oot
+Underfull \hbox (badness 3158) in paragraph at lines 9--10
+\TU/LinLibertine(0)/m/n/10 API 34 predates Android 15’s OTP classifier [[]] and
+
  []
 
 
-Underfull \hbox (badness 2591) in paragraph at lines 4--5
-\TU/LinLibertine(0)/m/n/10 Android 14 broker APK (\TU/inconsolata(0)/m/n/10 b3s
-ecrethandle.apk\TU/LinLibertine(0)/m/n/10 ) paired
+Underfull \hbox (badness 6157) in paragraph at lines 9--10
+\TU/LinLibertine(0)/m/n/10 in-tree \TU/inconsolata(0)/m/n/10 InputDispatcher \T
+U/LinLibertine(0)/m/n/10 hooks, \TU/inconsolata(0)/m/n/10 b3secrethandle.apk
  []
 
 
-Underfull \hbox (badness 1675) in paragraph at lines 4--5
-\TU/LinLibertine(0)/m/n/10 each handle carries (i) a secret \TU/LinLibertine(0)
-/m/it/10 type\TU/LinLibertine(0)/m/n/10 , (ii) a \TU/LinLibertine(0)/m/it/10 de
-stination
+Underfull \hbox (badness 2460) in paragraph at lines 9--10
+\TU/LinLibertine(0)/m/n/10 TEE sealing [[], [], [], []] across broker/agent UID
+s;
  []
 
 
-Underfull \hbox (badness 5022) in paragraph at lines 4--5
-\TU/LinLibertine(0)/m/it/10 binding\TU/LinLibertine(0)/m/n/10 —allowed package,
- document origin, and field
+Underfull \hbox (badness 2726) in paragraph at lines 9--10
+\TU/LinLibertine(0)/m/n/10 the AOSP \TU/inconsolata(0)/m/n/10 system_server \TU
+/LinLibertine(0)/m/n/10 tier (CredMgr/Wallet hooks
  []
 
 
-Underfull \hbox (badness 3354) in paragraph at lines 9--10
-\TU/LinLibertine(0)/m/n/10 droid 14 broker (\TU/inconsolata(0)/m/n/10 b3secreth
-andle.apk\TU/LinLibertine(0)/m/n/10 , App. []A[]) from
+Underfull \hbox (badness 2961) in paragraph at lines 9--10
+\TU/LinLibertine(0)/m/n/10 and compositor redaction) remains an unimplemented
  []
-
-
-Underfull \hbox (badness 4832) in paragraph at lines 9--10
-\TU/LinLibertine(0)/m/n/10 our upstream AOSP \TU/inconsolata(0)/m/n/10 system_s
-erver \TU/LinLibertine(0)/m/n/10 design blueprint.
- []
-
-
-Underfull \hbox (badness 6675) in paragraph at lines 9--10
-\TU/LinLibertine(0)/m/n/10 sifier [[]] and lacks in-tree \TU/inconsolata(0)/m/n
-/10 InputDispatcher \TU/LinLibertine(0)/m/n/10 hooks,
- []
-
-
-Underfull \hbox (badness 1394) in paragraph at lines 9--10
-\TU/LinLibertine(0)/m/n/10 AOSP \TU/inconsolata(0)/m/n/10 system_server \TU/Lin
-Libertine(0)/m/n/10 tier (plus CredMgr/Wallet hooks
- []
-
-
-Underfull \vbox (badness 1137) has occurred while \output is active []
 
 LaTeX Font Info:    Font shape `TU/LinLibertine(1)/m/n' will be
 (Font)              scaled to size 10.0pt on input line 32.
@@ -2948,10 +2968,25 @@ Underfull \hbox (badness 1590) in paragraph at lines 40--41
 s
  []
 
-[4.4]
-Underfull \hbox (badness 2653) in paragraph at lines 44--45
-\TU/LinLibertine(1)/m/n/10 confirmation chip or explicit package-alias registry
- at
+
+Underfull \hbox (badness 2781) in paragraph at lines 40--41
+\TU/LinLibertine(1)/m/n/10 exposing the handle string to the target buffer prio
+r
+ []
+
+
+Underfull \hbox (badness 4995) in paragraph at lines 40--41
+\TU/LinLibertine(1)/m/n/10 to authorization. Spoofed labels fail verification, 
+and
+ []
+
+
+Underfull \vbox (badness 1019) has occurred while \output is active []
+
+ [4.4]
+Underfull \hbox (badness 2042) in paragraph at lines 44--45
+\TU/LinLibertine(1)/m/n/10 and limiting cross-package delegates like Gmail$[]$G
+MS
  []
 
 
@@ -2986,7 +3021,7 @@ Underfull \hbox (badness 1496) in paragraph at lines 48--49
 
  []
 
-[5.5]
+
 Underfull \hbox (badness 2334) in paragraph at lines 50--51
 \TU/LinLibertine(1)/m/n/10 are bounded: (1) concurrent resolve calls serialize 
 via
@@ -2998,7 +3033,7 @@ Underfull \hbox (badness 1158) in paragraph at lines 50--51
 
  []
 
-
+[5.5]
 Underfull \hbox (badness 5878) in paragraph at lines 56--56
 []\TU/LinLibertine(0)/b/n/10 Table 3: |Failure handling is explicit and value-
  []
@@ -3082,7 +3117,7 @@ Underfull \hbox (badness 3547) in paragraph at lines 32--33
 .
  []
 
-[6.6]
+
 Underfull \hbox (badness 2662) in paragraph at lines 42--43
 [][][]\TU/LinLibertine(0)/m/sc/10 Assumption 5.6 (Authentic target identity). [
 ]\TU/LinLibertine(0)/m/it/10 For
@@ -3100,7 +3135,7 @@ Underfull \hbox (badness 1377) in paragraph at lines 47--48
 ]\TU/LinLibertine(0)/m/it/10 Be-
  []
 
-
+[6.6]
 Underfull \hbox (badness 1783) in paragraph at lines 66--67
 [][][]\TU/LinLibertine(0)/m/sc/10 Corollary 5.10 (Redirection resistance). []\T
 U/LinLibertine(0)/m/it/10 By Theo-
@@ -3192,7 +3227,6 @@ Underfull \hbox (badness 2744) in paragraph at lines 111--1
 EN/VI
  []
 
-[7.7]
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
 put line 7.
 
@@ -3255,7 +3289,7 @@ Underfull \hbox (badness 1259) in paragraph at lines 45--46
 licit
  []
 
-) (sections/evidence.tex
+[7.7]) (sections/evidence.tex
 Underfull \hbox (badness 10000) in paragraph at lines 5--6
 \TU/LinLibertine(1)/m/n/10 We evaluate \TU/LinLibertine(0)/m/sc/10 SecretHandle
  \TU/LinLibertine(1)/m/n/10 (\TU/inconsolata(0)/m/it/10 b3secrethandle.apk\TU/L
@@ -3297,10 +3331,7 @@ Underfull \hbox (badness 1394) in paragraph at lines 5--6
  []
 
 
-Underfull \vbox (badness 5064) has occurred while \output is active []
-
- [8.8]
-Underfull \hbox (badness 5954) in paragraph at lines 7--8
+Underfull \hbox (badness 3547) in paragraph at lines 7--8
 \TU/LinLibertine(1)/m/n/10 ref. [[]]); \TU/LinLibertine(0)/b/n/10 B1-Full \TU/L
 inLibertine(1)/m/n/10 (adding live per-frame \TU/inconsolata(0)/m/it/10 rapidoc
 r-
@@ -3359,6 +3390,10 @@ Underfull \hbox (badness 10000) in paragraph at lines 61--62
 [][][][][][][][][][] []$ wait, $[][][][][][]$
  []
 
+
+Underfull \vbox (badness 1558) has occurred while \output is active []
+
+ [8.8]
 LaTeX Font Info:    Font shape `TU/LinLibertine(1)/b/n' will be
 (Font)              scaled to size 10.0pt on input line 63.
 LaTeX Font Info:    Font shape `TU/LinLibertine(1)/b/n' will be
@@ -3391,27 +3426,27 @@ red an
  []
 
 
-Underfull \hbox (badness 1400) in paragraph at lines 68--69
-\TU/LinLibertine(1)/m/n/10 ($[] [] [][]$), swapping foreground windows mid-reso
-lve
- []
-
-
-Underfull \hbox (badness 1168) in paragraph at lines 68--69
-\TU/LinLibertine(1)/m/n/10 canary leaks) verify \TU/inconsolata(0)/m/it/10 Swap
-pingTargetResolver\TU/LinLibertine(1)/m/n/10 , spoofed
- []
-
-
-Underfull \hbox (badness 1533) in paragraph at lines 68--69
-\TU/inconsolata(0)/m/it/10 eval_sms_regex.py --adaptive \TU/LinLibertine(1)/m/n
-/10 confirms $[][][][]$ recall
- []
-
-
-Underfull \vbox (badness 6396) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [9.9]
+Underfull \hbox (badness 3838) in paragraph at lines 68--69
+\TU/LinLibertine(1)/m/n/10 threads $[]$ 50 handles) linearized $[][][][][]$ sin
+gle-winner.
+ []
+
+
+Underfull \hbox (badness 1028) in paragraph at lines 68--69
+\TU/LinLibertine(1)/m/n/10 tion after $[]$ blocks in $[][][]$ ($[][][][][]$) ru
+ns and shifted to
+ []
+
+
+Underfull \hbox (badness 1199) in paragraph at lines 68--69
+\TU/LinLibertine(1)/m/n/10 intra-IPC $[][][][]$–$[][][][][] []$ window remains 
+bounded only
+ []
+
+
 Underfull \hbox (badness 5652) in paragraph at lines 70--71
 []\TU/LinLibertine(1)/m/it/10 Invariants & Regex Ablations\TU/LinLibertine(1)/m
 /n/10 : Disabling Mint (B0),
@@ -3445,19 +3480,6 @@ $[][][][][][] []$ mean
 Underfull \hbox (badness 2980) in paragraph at lines 73--74
 \TU/LinLibertine(1)/m/n/10 Static \TU/inconsolata(0)/m/it/10 uiautomator \TU/Li
 nLibertine(1)/m/n/10 audits on initial logins across $[][]$
- []
-
-
-Underfull \hbox (badness 2846) in paragraph at lines 73--74
-\TU/LinLibertine(1)/m/n/10 Play Store packages ($[][][][]$ OTP screens; Table [
-]5[], Ta-
- []
-
-
-Underfull \hbox (badness 3291) in paragraph at lines 73--74
-\TU/LinLibertine(1)/b/n/10 Touch Gate\TU/LinLibertine(1)/m/n/10 , and $[][][][]
-$ ($[][][]$) \TU/LinLibertine(1)/b/n/10 WebView Fail-Closed\TU/LinLibertine(1)/
-m/n/10 .
  []
 
 
@@ -3507,30 +3529,32 @@ ibertine(1)/m/n/10 , \TU/inconsolata(0)/m/it/10 Aegis\TU/LinLibertine(1)/m/n/10
 denied
  []
 
-
-Underfull \vbox (badness 3601) has occurred while \output is active []
-
 LaTeX Font Info:    Font shape `TU/LinLibertine(1)/b/n' will be
 (Font)              scaled to size 5.0pt on input line 80.
 
-Underfull \hbox (badness 4353) in paragraph at lines 92--93
-\TU/LinLibertine(1)/m/n/10 (med. $[][][][][] []$) for 6 digits; \TU/inconsolata
-(0)/m/it/10 WindowManager.addView
+Underfull \hbox (badness 1442) in paragraph at lines 92--93
+\TU/LinLibertine(1)/m/n/10 ($[][][][][][] [][]$ mean). \TU/inconsolata(0)/m/it/
+10 AndroidKeyStore \TU/LinLibertine(1)/m/n/10 AES-256-GCM [[]]
  []
 
 
-Underfull \hbox (badness 1248) in paragraph at lines 92--93
-\TU/LinLibertine(1)/m/n/10 ($[][][][][][] []$ max vs. $[][][][][] []$ un-gated)
-, giving $[][][][][] []$
+Underfull \hbox (badness 2486) in paragraph at lines 92--93
+[][][][][] []$ \TU/LinLibertine(1)/m/n/10 mean ($[][][][][][] []$ max vs. $[][]
+[][][] []$ un-gated),
  []
 
 
-Underfull \hbox (badness 5622) in paragraph at lines 92--93
-\TU/LinLibertine(1)/m/n/10 and passes $[][][][][]$ bound ($[][][][][]$–$[][][][
-][] [][]$); \TU/inconsolata(0)/m/it/10 revealWeb
+Underfull \hbox (badness 5431) in paragraph at lines 92--93
+\TU/LinLibertine(1)/m/n/10 adversaries and passes $[][][][][]$ bound ($[][][][]
+[]$–$[][][][][] [][]$);
  []
 
-[10.10]
+
+Underfull \hbox (badness 1394) in paragraph at lines 92--93
+\TU/inconsolata(0)/m/it/10 revealWeb \TU/LinLibertine(1)/m/n/10 blocks unverifi
+ed origins ($[][][][]$) and passes
+ []
+
 Package pgfplots info on input line 115: Using 'lua backend=false' for axis: x 
 coord trafo unsupported.
 
@@ -3589,45 +3613,38 @@ Underfull \hbox (badness 2600) in paragraph at lines 126--1
 ][][]$–$[][][]$
  []
 
-
+[10.10]
 Underfull \hbox (badness 1337) in paragraph at lines 32--33
  []\TU/LinLibertine(1)/m/it/10 Placeholder and anonymization defenses.[] \TU/Li
 nLibertine(1)/m/n/10 Mobile place-
  []
 
 
-Underfull \hbox (badness 1043) in paragraph at lines 32--33
+Underfull \hbox (badness 7522) in paragraph at lines 32--33
 \TU/LinLibertine(1)/m/n/10 holder defenses replace sensitive spans with locally
- re-
+
  []
 
 
-Underfull \hbox (badness 3557) in paragraph at lines 32--33
-\TU/LinLibertine(1)/m/n/10 masking with a local lookup table, while concurrent
+Underfull \hbox (badness 7522) in paragraph at lines 32--33
+\TU/LinLibertine(1)/m/n/10 resolvable tokens: Zhao et al. [[]] pair per-frame
  []
 
 
-Underfull \hbox (badness 6063) in paragraph at lines 32--33
-\TU/LinLibertine(1)/b/n/10 PrivacyGuard \TU/LinLibertine(1)/m/n/10 [[]] perform
-s geometry-aware source-
+Underfull \hbox (badness 4647) in paragraph at lines 32--33
+\TU/LinLibertine(1)/m/n/10 current \TU/LinLibertine(1)/b/n/10 PrivacyGuard \TU/
+LinLibertine(1)/m/n/10 [[]] performs geometry-aware
  []
 
 
-Underfull \hbox (badness 1286) in paragraph at lines 32--33
-\TU/LinLibertine(1)/m/n/10 linked OCR sanitization (\TU/inconsolata(0)/m/it/10 
-SAN\TU/LinLibertine(1)/m/n/10 ) and maps cross-turn PII
+Underfull \hbox (badness 5607) in paragraph at lines 34--35
+\TU/LinLibertine(1)/m/n/10 MobileSafetyBench [[]], AgentHazard [[]], and MFA
  []
 
 
-Underfull \hbox (badness 2846) in paragraph at lines 34--35
-\TU/LinLibertine(1)/m/it/10 agent principals and agent-to-agent (A2A) intents\T
-U/LinLibertine(1)/m/n/10 ; con-
- []
-
-
-Underfull \hbox (badness 1953) in paragraph at lines 34--35
-\TU/LinLibertine(1)/m/n/10 closes post-entry observations. MobileSafetyBench [[
-]],
+Underfull \hbox (badness 1231) in paragraph at lines 34--35
+\TU/LinLibertine(1)/m/n/10 studies [[]] reinforce why UI-level secret mediation
+ is
  []
 
 
@@ -3655,20 +3672,14 @@ Underfull \hbox (badness 2376) in paragraph at lines 36--37
  []
 
 ) (sections/discussion.tex
-Underfull \hbox (badness 10000) in paragraph at lines 38--1
-\TU/LinLibertine(1)/m/n/10 SMS Retriever/Consent [[], []], sensitive-notificati
-on
+Underfull \hbox (badness 3701) in paragraph at lines 38--1
+\TU/LinLibertine(1)/m/n/10 trust callers without intra-app/post-entry confineme
+nt;
  []
 
 
-Underfull \hbox (badness 1776) in paragraph at lines 38--1
-\TU/LinLibertine(1)/m/n/10 [[]]. Unlike taint tracking [[], []] or endpoint tok
-en
- []
-
-
-Underfull \hbox (badness 5832) in paragraph at lines 38--1
-\TU/LinLibertine(1)/m/n/10 UI-destination confinement under documented mobile
+Underfull \hbox (badness 7907) in paragraph at lines 38--1
+\TU/LinLibertine(1)/m/n/10 capabilities [[], [], []], provenance/MAC ecosystem
  []
 
 
@@ -3677,37 +3688,28 @@ Underfull \hbox (badness 10000) in paragraph at lines 5--6
 ibertine(0)/m/sc/10 Se-
  []
 
-[11.11]
-Underfull \hbox (badness 7099) in paragraph at lines 8--9
-\TU/LinLibertine(1)/m/n/10 C++ pins secrets via \TU/inconsolata(0)/m/it/10 mloc
-k()\TU/LinLibertine(1)/m/n/10 /\TU/inconsolata(0)/m/it/10 explicit_bzero\TU/Lin
-Libertine(1)/m/n/10 ; Java
+
+Underfull \hbox (badness 1521) in paragraph at lines 8--9
+\TU/LinLibertine(1)/m/n/10 GC limits noted), and cross-device entry uses \TU/in
+consolata(0)/m/it/10 Biomet-
  []
 
 
-Underfull \hbox (badness 3229) in paragraph at lines 8--9
-\TU/inconsolata(0)/m/it/10 Vault \TU/LinLibertine(1)/m/n/10 uses \TU/inconsolat
-a(0)/m/it/10 AndroidKeyStore \TU/LinLibertine(1)/m/n/10 AES-256-GCM ($[][][][][
-] []$
+Underfull \hbox (badness 1472) in paragraph at lines 8--9
+\TU/inconsolata(0)/m/it/10 ricPrompt\TU/LinLibertine(1)/m/n/10 +\TU/inconsolata
+(0)/m/it/10 FLAG_SECURE\TU/LinLibertine(1)/m/n/10 . All tests used synthetic OT
+P
  []
 
 
-Underfull \hbox (badness 3078) in paragraph at lines 8--9
-\TU/LinLibertine(1)/m/n/10 device entry uses \TU/inconsolata(0)/m/it/10 Biometr
-icPrompt\TU/LinLibertine(1)/m/n/10 +\TU/inconsolata(0)/m/it/10 FLAG_SECURE\TU/L
-inLibertine(1)/m/n/10 . All
+Underfull \hbox (badness 1540) in paragraph at lines 8--9
+\TU/LinLibertine(1)/m/n/10 backends (App. []A[]); LLMs aided proofreading only.
+ Re-
  []
 
 
-Underfull \hbox (badness 1072) in paragraph at lines 8--9
-\TU/LinLibertine(1)/m/n/10 tests used synthetic OTP canaries, public datasets, 
-and
- []
-
-
-Underfull \hbox (badness 2772) in paragraph at lines 8--9
-\TU/LinLibertine(1)/m/n/10 One UI Keyboard \TU/inconsolata(0)/m/it/10 EXTRA_IS_
-SENSITIVE \TU/LinLibertine(1)/m/n/10 suggestion-pill
+Underfull \hbox (badness 1337) in paragraph at lines 8--9
+\TU/LinLibertine(1)/m/n/10 sponsible disclosure of the Samsung One UI Keyboard
  []
 
 
@@ -3733,29 +3735,13 @@ m/n/10 redaction and
  []
 
 
-Underfull \hbox (badness 1590) in paragraph at lines 12--15
-\TU/LinLibertine(1)/m/n/10 Monitor (ODPM)/Monsoon. Evaluation uses one phone
+Underfull \hbox (badness 1515) in paragraph at lines 12--15
+\TU/LinLibertine(1)/m/n/10 plus OSS login/token fields (\TU/inconsolata(0)/m/it
+/10 Wallabag\TU/LinLibertine(1)/m/n/10 , \TU/inconsolata(0)/m/it/10 GitNex\TU/L
+inLibertine(1)/m/n/10 , \TU/inconsolata(0)/m/it/10 Ultra-
  []
 
-
-Underfull \hbox (badness 1412) in paragraph at lines 12--15
-\TU/LinLibertine(1)/m/n/10 (A52s, API 34) primarily on OTPs/clipboards plus OSS
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 12--15
-\TU/LinLibertine(1)/m/n/10 extensions. Fallbacks use \TU/inconsolata(0)/m/it/10
- setFilterTouchesWhenOb-
- []
-
-
-Underfull \hbox (badness 7613) in paragraph at lines 12--15
-\TU/LinLibertine(1)/m/n/10 closed. \TU/LinLibertine(1)/m/it/10 Authorized-Desti
-nation Misuse\TU/LinLibertine(1)/m/n/10 : Binding checks
- []
-
-) (sections/conclusion.tex)
+[11.11]) (sections/conclusion.tex)
 Underfull \hbox (badness 3623) in paragraph at lines 4--144
 \TU/LinLibertine(1)/m/n/10 handles enforced at atomic resolution and post-entry
 
@@ -3804,6 +3790,10 @@ Underfull \hbox (badness 2644) in paragraph at lines 4--144
 U
  []
 
+
+Underfull \vbox (badness 2359) has occurred while \output is active []
+
+
 Processing 'acks' comment.
 \openout3 = `comment.cut'.
 
@@ -3813,23 +3803,17 @@ LaTeX Info: Redefining \tempurl on input line 64.
 LaTeX Info: Redefining \tempurl on input line 78.
 LaTeX Info: Redefining \tempurl on input line 92.
 LaTeX Info: Redefining \tempurl on input line 107.
-
-Underfull \hbox (badness 1057) in paragraph at lines 101--112
-[]\TU/LinLibertine(1)/m/n/8 Android Developers. 2026.  One-Tap SMS Verification
- with the
- []
-
 LaTeX Info: Redefining \tempurl on input line 121.
 LaTeX Info: Redefining \tempurl on input line 135.
-LaTeX Info: Redefining \tempurl on input line 180.
+LaTeX Info: Redefining \tempurl on input line 231.
 
-Underfull \hbox (badness 3989) in paragraph at lines 172--183
+Underfull \hbox (badness 2401) in paragraph at lines 223--234
 []\TU/LinLibertine(1)/m/n/8 Sven Bugiel, Stephan Heuser, and Ahmad-Reza Sadeghi
 . 2013.
  []
 
 
-Underfull \hbox (badness 2173) in paragraph at lines 172--183
+Underfull \hbox (badness 1107) in paragraph at lines 223--234
 \TU/LinLibertine(1)/m/it/8 rity Symposium\TU/LinLibertine(1)/m/n/8 . 131–146.  
  []$[][][][][] [] [] [] [][][] [] [][][][][][] [] [][][] [] [][][][][][][][][][
 ] []
@@ -3838,59 +3822,36 @@ Underfull \hbox (badness 2173) in paragraph at lines 172--183
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
+LaTeX Info: Redefining \tempurl on input line 378.
 
-Underfull \hbox (badness 2762) in paragraph at lines 276--282
+Underfull \hbox (badness 5548) in paragraph at lines 371--383
+[]\TU/LinLibertine(1)/m/n/8 Manuel Costa, Boris Köpf, Aashish Kolluri, Andrew P
+averd,
+ []
+
+
+Underfull \hbox (badness 4168) in paragraph at lines 371--383
+\TU/LinLibertine(1)/m/n/8 Information-Flow Control. In \TU/LinLibertine(1)/m/it
+/8 Advances in Neural Information
+ []
+
+
+Underfull \hbox (badness 2393) in paragraph at lines 371--383
+\TU/LinLibertine(1)/m/it/8 Processing Systems (NeurIPS)\TU/LinLibertine(1)/m/n/
+8 .   []$[][][][][] [] [] [] [][][] [] [][][][][][][][][] [] [][][] [] [][] [][
+]
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 371--383
+[][] [] [][][][][][][][] [] [][][][][][][][][][][] [] [][][][][][][][] [][] [][
+] [][] [][][][][][] [][] [][][][] [][] [][][][][][][][][][][] [][]
+ []
+
+
+Underfull \hbox (badness 1546) in paragraph at lines 391--397
 []\TU/LinLibertine(1)/m/n/8 Edoardo Debenedetti, Ilia Shumailov, Tianqi Fan, Ja
 mie Hayes,
- []
-
-
-Underfull \hbox (badness 1062) in paragraph at lines 289--296
-[]\TU/LinLibertine(1)/m/n/8 Edoardo Debenedetti, Jie Zhang, Mislav Balunović, L
-uca Beurer-
- []
-
-LaTeX Info: Redefining \tempurl on input line 336.
-
-Underfull \hbox (badness 1540) in paragraph at lines 329--339
-[]\TU/LinLibertine(1)/m/n/8 William Enck, Peter Gilbert, Byung-Gon Chun, Landon
- P. Cox,
- []
-
-
-Underfull \hbox (badness 6016) in paragraph at lines 329--339
-\TU/LinLibertine(1)/m/n/8 Jaeyeon Jung, Patrick McDaniel, and Anmol N. Sheth. 2
-010.
- []
-
-
-Underfull \hbox (badness 1789) in paragraph at lines 329--339
-\TU/LinLibertine(1)/m/n/8 TaintDroid: An Information-Flow Tracking System for R
-ealtime
- []
-
-
-Underfull \hbox (badness 7777) in paragraph at lines 329--339
-\TU/LinLibertine(1)/m/n/8 Privacy Monitoring on Smartphones. In \TU/LinLibertin
-e(1)/m/it/8 9th USENIX Sympo-
- []
-
-
-Underfull \hbox (badness 1466) in paragraph at lines 329--339
-\TU/LinLibertine(1)/m/it/8 sium on Operating Systems Design and Implementation\
-TU/LinLibertine(1)/m/n/8 . 393–407.
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 329--339
-[]$[][][][][] [] [] [] [][][] [] [][][][][][] [] [][][] [] [][][][][][][][][][]
- [] [][][][][][] [] [][][][][][][][][][] [][] [][][][][][][][][][][] [][]
- []
-
-
-Underfull \hbox (badness 1558) in paragraph at lines 359--366
-[]\TU/LinLibertine(1)/m/n/8 Daniel Fett, Brian Campbell, John Bradley, Torsten 
-Lodderstedt,
  []
 
 
@@ -3899,59 +3860,110 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
  [13.13
 
 ]
-LaTeX Info: Redefining \tempurl on input line 507.
-LaTeX Info: Redefining \tempurl on input line 591.
-LaTeX Info: Redefining \tempurl on input line 606.
+LaTeX Info: Redefining \tempurl on input line 462.
+
+Underfull \hbox (badness 4120) in paragraph at lines 455--465
+\TU/LinLibertine(1)/m/n/8 Jaeyeon Jung, Patrick McDaniel, and Anmol N. Sheth. 2
+010.
+ []
+
+
+Underfull \hbox (badness 5217) in paragraph at lines 455--465
+\TU/LinLibertine(1)/m/n/8 Privacy Monitoring on Smartphones. In \TU/LinLibertin
+e(1)/m/it/8 9th USENIX Sympo-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 455--465
+[]$[][][][][] [] [] [] [][][] [] [][][][][][] [] [][][] [] [][][][][][][][][][]
+ [] [][][][][][] [] [][][][][][][][][][] [][] [][][][][][][][][][][] [][]
+ []
+
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-LaTeX Info: Redefining \tempurl on input line 678.
-LaTeX Info: Redefining \tempurl on input line 695.
-LaTeX Info: Redefining \tempurl on input line 710.
-LaTeX Info: Redefining \tempurl on input line 740.
+LaTeX Info: Redefining \tempurl on input line 764.
 
-Underfull \hbox (badness 6001) in paragraph at lines 734--743
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [14.14]
+LaTeX Info: Redefining \tempurl on input line 923.
+
+Underfull \hbox (badness 1895) in paragraph at lines 945--952
+[]\TU/LinLibertine(1)/m/n/8 Bradley Reaves, Nolen Scaife, Dave Tian, Logan Blue
+, Patrick
+ []
+
+LaTeX Info: Redefining \tempurl on input line 999.
+
+Underfull \hbox (badness 1072) in paragraph at lines 993--1002
+\TU/LinLibertine(1)/m/n/8 Control to Android Apps. In \TU/LinLibertine(1)/m/it/
+8 30th USENIX Security Symposium\TU/LinLibertine(1)/m/n/8 .
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+LaTeX Info: Redefining \tempurl on input line 1017.
+LaTeX Info: Redefining \tempurl on input line 1138.
+LaTeX Info: Redefining \tempurl on input line 1152.
+LaTeX Info: Redefining \tempurl on input line 1181.
+LaTeX Info: Redefining \tempurl on input line 1196.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [15.15]
+LaTeX Info: Redefining \tempurl on input line 1227.
+LaTeX Info: Redefining \tempurl on input line 1242.
+
+Underfull \hbox (badness 3449) in paragraph at lines 1236--1245
 \TU/LinLibertine(1)/m/it/8 Security Symposium\TU/LinLibertine(1)/m/n/8 .   []$[
 ][][][][] [] [] [] [][][] [] [][][][] [][] [][][][][][][][][] [] [][][] [] [][]
 [][] [][]
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 734--743
+Underfull \hbox (badness 10000) in paragraph at lines 1236--1245
 [][][][][] [] [][][][][][][][][][] [][] [][] [][] [][][][][][][][][] [][] [][][
-][][][][][][] [][] [][][][][][][][][][][][] [][] [][][] [][] [][][] [][] [][][]
-[][] [][]
+][][][][][][] [][] [][][][][][][][][][][][] [][] [][][] [][] [][][] [][]
+ []
+
+LaTeX Info: Redefining \tempurl on input line 1286.
+
+Underfull \hbox (badness 1521) in paragraph at lines 1279--1289
+\TU/LinLibertine(1)/m/n/8 569–584.   []$[][][][][] [] [] [] [][][] [] [][][][][
+][] [] [][][] [] [][][][][][][][][][] [] [][][][][][][][][][][][][][][][] []
  []
 
 
-Underfull \hbox (badness 1057) in paragraph at lines 756--763
-\TU/LinLibertine(1)/m/n/8 Shengjie Zhou, Xuhao Hu, Feiyu Gao, Junjie Cao, Zihua
- Wang,
+Underfull \hbox (badness 1248) in paragraph at lines 1306--1314
+\TU/LinLibertine(1)/m/it/8 arXiv preprint arXiv:2610.16778 \TU/LinLibertine(1)/
+m/n/8 (2026).  []doi:$[][] [] [][][][][] [] [][][][][] [] [][][][] []
  []
 
 
-Underfull \hbox (badness 1152) in paragraph at lines 756--763
-\TU/LinLibertine(1)/m/n/8 Bai, Junyang Lin, Jingren Zhou, and Ming Yan. 2026.  
-Mobile-
- []
-
-LaTeX Info: Redefining \tempurl on input line 775.
-
-Underfull \hbox (badness 5050) in paragraph at lines 840--848
+Underfull \hbox (badness 2913) in paragraph at lines 1345--1353
 \TU/LinLibertine(1)/m/n/8 InjecAgent: Benchmarking Indirect Prompt Injections i
 n Tool-
  []
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [14.14]
-Underfull \hbox (badness 2799) in paragraph at lines 882--890
+Underfull \hbox (badness 1803) in paragraph at lines 1387--1395
 []\TU/LinLibertine(1)/m/n/8 Lepeng Zhao, Zhenhua Zou, Shuo Li, and Zhuotao Liu.
  2026.
  []
 
-) (sections/artifact.tex
+
+Underfull \hbox (badness 7344) in paragraph at lines 1387--1395
+\TU/LinLibertine(1)/m/n/8 Anonymization-Enhanced Privacy Protection for Mobile 
+GUI
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+)
+(sections/artifact.tex
 Underfull \hbox (badness 10000) in paragraph at lines 4--5
 \TU/LinLibertine(1)/m/n/10 itory ([]$[][][][][] [] [] [] [][][][][][] [] [][][]
  [] [][][][][][][][][][][][] [] [][][][][][][][][][][][]$[],
@@ -4063,10 +4075,7 @@ Underfull \hbox (badness 2005) in paragraph at lines 18--19
 l $[][]$
  []
 
-
-Underfull \vbox (badness 4739) has occurred while \output is active []
-
-
+[16.16]
 Underfull \hbox (badness 3907) in paragraph at lines 74--75
  []\TU/LinLibertine(1)/m/it/10 Adversarial delivery channels & full system prom
 pt.[]
@@ -4078,11 +4087,7 @@ Underfull \hbox (badness 1406) in paragraph at lines 74--75
  is
  []
 
-
-Underfull \vbox (badness 1132) has occurred while \output is active []
-
- [15.15]
-[16.16]
+[17.17]
 Underfull \hbox (badness 1292) in paragraph at lines 80--81
 \TU/LinLibertine(1)/m/n/10 droid 14 API 34) without storing user text ($[][][][
 ]$ post-submission OTP screens reached; \TU/inconsolata(0)/m/it/10 SoundCloud \
@@ -4119,7 +4124,7 @@ File: se-pdfdoc.def 2019/11/29 v1.12 stringenc: PDFDocEncoding
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\se-utf32be.d
 ef
 File: se-utf32be.def 2019/11/29 v1.12 stringenc: UTF-32BE
-) [17.17
+) [18.18
 
 ] (main.aux)
  ***********
@@ -4134,12 +4139,12 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: D21822DF122E1B907EF148EE23A1E616;4714.
  ) 
 Here is how much of TeX's memory you used:
- 56218 strings out of 402987
- 1264929 string characters out of 5448730
- 1922590 words of memory out of 5000000
- 83958 multiletter control sequences out of 15000+600000
+ 56338 strings out of 402987
+ 1267911 string characters out of 5448730
+ 1931052 words of memory out of 5000000
+ 84078 multiletter control sequences out of 15000+600000
  635782 words of font info for 170 fonts, out of 8000000 for 9000
  1509 hyphenation exceptions out of 8191
  105i,17n,131p,2172b,32876s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (17 pages).
+Output written on main.pdf (18 pages).

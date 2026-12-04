@@ -16,8 +16,17 @@ Reallocating 'global_strs' (item size: 1) to 4000000 items.
 Reallocating 'singl_function' (item size: 4) to 100 items.
 Warning--empty publisher in andrus2015rushmore
 Warning--empty address in andrus2015rushmore
+Warning--empty publisher in backes2015boxify
+Warning--empty address in backes2015boxify
 Warning--empty publisher in bagdasarian2024airgap
 Warning--empty address in bagdasarian2024airgap
+Warning--empty publisher in beresford2011mockdroid
+Warning--empty address in beresford2011mockdroid
+Warning--empty publisher in bianchi2015whattheapp
+Warning--empty address in bianchi2015whattheapp
+Warning--empty publisher in bugiel2012xman
+Warning--empty address in bugiel2012xman
+Warning--page numbers missing in both pages and numpages fields in bugiel2012xman
 Warning--empty publisher in bugiel2013flexible
 Warning--empty address in bugiel2013flexible
 Warning--empty publisher in chen2026ghostei
@@ -25,26 +34,46 @@ Warning--empty address in chen2026ghostei
 Warning--page numbers missing in both pages and numpages fields in chen2026ghostei
 Warning--no number and no volume in chen2025fineprint
 Warning--page numbers missing in both pages and numpages fields in chen2025fineprint
+Warning--empty publisher in chen2014peeking
+Warning--empty address in chen2014peeking
+Warning--empty publisher in chen2025struq
+Warning--empty address in chen2025struq
+Warning--empty publisher in chin2011comdroid
+Warning--empty address in chin2011comdroid
 Warning--empty publisher in chong2024casper
 Warning--empty address in chong2024casper
+Warning--empty publisher in chow2005shredding
+Warning--empty address in chow2005shredding
 Warning--empty publisher in continella2020schrodintext
 Warning--empty address in continella2020schrodintext
-Warning--no number and no volume in costa2025fides
+Warning--empty publisher in cooijmans2014keystore
+Warning--empty address in cooijmans2014keystore
+Warning--empty publisher in costa2025fides
+Warning--empty address in costa2025fides
 Warning--page numbers missing in both pages and numpages fields in costa2025fides
 Warning--empty address in debenedetti2025camel
 Warning--page numbers missing in both pages and numpages fields in debenedetti2025camel
 Warning--empty publisher in debenedetti2024agentdojo
 Warning--empty address in debenedetti2024agentdojo
+Warning--empty publisher in dietz2011quire
+Warning--empty address in dietz2011quire
 Warning--no number and no volume in du2025mobileattacks
 Warning--page numbers missing in both pages and numpages fields in du2025mobileattacks
 Warning--empty publisher in enck2010taintdroid
 Warning--empty address in enck2010taintdroid
 Warning--empty publisher in felt2011permission
 Warning--empty address in felt2011permission
+Warning--empty publisher in felt2011redelegation
+Warning--empty address in felt2011redelegation
 Warning--empty publisher in fratantonio2017cloak
 Warning--empty address in fratantonio2017cloak
+Warning--empty publisher in georgiev2014origin
+Warning--empty address in georgiev2014origin
+Warning--page numbers missing in both pages and numpages fields in georgiev2014origin
 Warning--empty publisher in greshake2023indirect
 Warning--empty address in greshake2023indirect
+Warning--empty publisher in hornyack2011appfence
+Warning--empty address in hornyack2011appfence
 Warning--empty publisher in huang2015supor
 Warning--empty address in huang2015supor
 Warning--empty publisher in jang2026mate
@@ -53,11 +82,23 @@ Warning--page numbers missing in both pages and numpages fields in jang2026mate
 Warning--empty publisher in jang2014gyrus
 Warning--empty address in jang2014gyrus
 Warning--page numbers missing in both pages and numpages fields in jang2014gyrus
+Warning--empty publisher in jang2014a11y
+Warning--empty address in jang2014a11y
 Warning--can't use both volume and number fields in lee2026mobilesafetybench
 Warning--empty publisher in lee2026mobilesafetybench
 Warning--empty address in lee2026mobilesafetybench
+Warning--empty publisher in lee2024mobilegpt
+Warning--empty address in lee2024mobilegpt
+Warning--empty publisher in lentz2018secloak
+Warning--empty address in lentz2018secloak
+Warning--empty publisher in li2017sugilite
+Warning--empty address in li2017sugilite
+Warning--empty publisher in li2015adattester
+Warning--empty address in li2015adattester
 Warning--empty publisher in li2014trustui
 Warning--empty address in li2014trustui
+Warning--empty publisher in li2020mapping
+Warning--empty address in li2020mapping
 Warning--empty publisher in liao2024eia
 Warning--empty address in liao2024eia
 Warning--page numbers missing in both pages and numpages fields in liao2024eia
@@ -65,20 +106,59 @@ Warning--empty publisher in liu2026agenthazard
 Warning--empty address in liu2026agenthazard
 Warning--no number and no volume in liu2026mfa
 Warning--page numbers missing in both pages and numpages fields in liu2026mfa
+Warning--empty publisher in liu2024promptinjection
+Warning--empty address in liu2024promptinjection
+Warning--empty publisher in luo2011webview
+Warning--empty address in luo2011webview
+Warning--empty publisher in mulliner2013smsotp
+Warning--empty address in mulliner2013smsotp
+Warning--empty publisher in nadkarni2016weir
+Warning--empty address in nadkarni2016weir
 Warning--empty publisher in nan2015uipicker
 Warning--empty address in nan2015uipicker
+Warning--empty publisher in nan2018clue
+Warning--empty address in nan2018clue
+Warning--page numbers missing in both pages and numpages fields in nan2018clue
+Warning--empty publisher in piet2024jatmo
+Warning--empty address in piet2024jatmo
 Warning--empty publisher in rawles2024androidworld
 Warning--empty address in rawles2024androidworld
 Warning--page numbers missing in both pages and numpages fields in rawles2024androidworld
+Warning--empty publisher in rawles2023androidinthewild
+Warning--empty address in rawles2023androidinthewild
+Warning--empty publisher in reaves2016sms
+Warning--empty address in reaves2016sms
+Warning--empty publisher in ren2015taskhijacking
+Warning--empty address in ren2015taskhijacking
+Warning--empty publisher in roesner2013embedded
+Warning--empty address in roesner2013embedded
+Warning--empty publisher in roesner2012userdriven
+Warning--empty address in roesner2012userdriven
 Warning--empty publisher in rossi2021seapp
 Warning--empty address in rossi2021seapp
+Warning--empty publisher in ruan2024toolemu
+Warning--empty address in ruan2024toolemu
+Warning--empty publisher in shapiro1999eros
+Warning--empty address in shapiro1999eros
+Warning--empty publisher in shekhar2012adsplit
+Warning--empty address in shekhar2012adsplit
 Warning--no number and no volume in shi2025progent
 Warning--page numbers missing in both pages and numpages fields in shi2025progent
+Warning--empty publisher in silver2014password
+Warning--empty address in silver2014password
 Warning--empty publisher in siyan2025papillon
 Warning--empty address in siyan2025papillon
+Warning--empty publisher in smalley2013seandroid
+Warning--empty address in smalley2013seandroid
+Warning--page numbers missing in both pages and numpages fields in smalley2013seandroid
 Warning--empty publisher in sun2026ossentinel
 Warning--empty address in sun2026ossentinel
 Warning--page numbers missing in both pages and numpages fields in sun2026ossentinel
+Warning--empty publisher in toyer2024tensortrust
+Warning--empty address in toyer2024tensortrust
+Warning--page numbers missing in both pages and numpages fields in toyer2024tensortrust
+Warning--empty publisher in wang2023conversational
+Warning--empty address in wang2023conversational
 Warning--empty publisher in wang2024mobileagent
 Warning--empty address in wang2024mobileagent
 Warning--page numbers missing in both pages and numpages fields in wang2024mobileagent
@@ -87,19 +167,22 @@ Warning--empty address in watson2010capsicum
 Warning--empty publisher in wen2023autodroid
 Warning--empty address in wen2023autodroid
 Warning--page numbers missing in both pages and numpages fields in wen2023autodroid
+Warning--empty publisher in wu2025dissecting
+Warning--empty address in wu2025dissecting
+Warning--page numbers missing in both pages and numpages fields in wu2025dissecting
 Warning--empty publisher in wu2025isolategpt
 Warning--empty address in wu2025isolategpt
 Warning--page numbers missing in both pages and numpages fields in wu2025isolategpt
-Warning--no number and no volume in xu2026mobileagentv35
-Warning--page numbers missing in both pages and numpages fields in xu2026mobileagentv35
+Warning--empty publisher in xu2012aurasium
+Warning--empty address in xu2012aurasium
 Warning--empty publisher in yan2012droidscope
 Warning--empty address in yan2012droidscope
-Warning--no number and no volume in ye2025mobileagentv3
-Warning--page numbers missing in both pages and numpages fields in ye2025mobileagentv3
 Warning--empty publisher in ying2018truzdroid
 Warning--empty address in ying2018truzdroid
 Warning--no number and no volume in yuan2026privacyguard
 Warning--page numbers missing in both pages and numpages fields in yuan2026privacyguard
+Warning--empty publisher in zeldovich2006histar
+Warning--empty address in zeldovich2006histar
 Warning--empty publisher in zeng2025privacyrestore
 Warning--empty address in zeng2025privacyrestore
 Warning--empty publisher in zhan2024injecagent
@@ -113,45 +196,45 @@ Warning--no number and no volume in zhao2026anonymization
 Warning--page numbers missing in both pages and numpages fields in zhao2026anonymization
 Warning--no number and no volume in zou2026aura
 Warning--page numbers missing in both pages and numpages fields in zou2026aura
-You've used 61 entries,
+You've used 101 entries,
             6335 wiz_defined-function locations,
-            1885 strings with 35308 characters,
-and the built_in function-call counts, 73063 in all, are:
-= -- 8070
-> -- 3267
+            2095 strings with 44695 characters,
+and the built_in function-call counts, 123658 in all, are:
+= -- 13342
+> -- 4929
 < -- 7
-+ -- 1137
-- -- 1118
-* -- 5857
-:= -- 7543
-add.period$ -- 305
-call.type$ -- 61
-change.case$ -- 593
-chr.to.int$ -- 56
-cite$ -- 160
-duplicate$ -- 6248
-empty$ -- 4421
-format.name$ -- 1326
-if$ -- 17027
-int.to.chr$ -- 7
++ -- 1704
+- -- 1651
+* -- 9478
+:= -- 12245
+add.period$ -- 499
+call.type$ -- 101
+change.case$ -- 924
+chr.to.int$ -- 92
+cite$ -- 283
+duplicate$ -- 11268
+empty$ -- 7916
+format.name$ -- 2011
+if$ -- 29088
+int.to.chr$ -- 11
 int.to.str$ -- 1
-missing$ -- 218
-newline$ -- 606
-num.names$ -- 422
-pop$ -- 2809
+missing$ -- 419
+newline$ -- 923
+num.names$ -- 698
+pop$ -- 5061
 preamble$ -- 1
-purify$ -- 1071
+purify$ -- 1714
 quote$ -- 0
-skip$ -- 2259
+skip$ -- 4130
 stack$ -- 0
-substring$ -- 4673
-swap$ -- 511
+substring$ -- 8604
+swap$ -- 1000
 text.length$ -- 7
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 1632
-warning$ -- 99
-while$ -- 309
+type$ -- 2825
+warning$ -- 182
+while$ -- 549
 width$ -- 0
-write$ -- 1242
-(There were 99 warnings)
+write$ -- 1995
+(There were 182 warnings)

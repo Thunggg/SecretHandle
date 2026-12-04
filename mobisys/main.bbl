@@ -2,7 +2,7 @@
 %%% Do NOT edit. File created by BibTeX with style
 %%% ACM-Reference-Format-Journals [18-Jan-2012].
 
-\begin{thebibliography}{61}
+\begin{thebibliography}{101}
 
 %%% ====================================================================
 %%% NOTE TO THE USER: you can override these defaults by providing
@@ -151,6 +151,18 @@
 \newblock
 
 
+\bibitem[Backes et~al\mbox{.}(2015)]%
+        {backes2015boxify}
+\bibfield{author}{\bibinfo{person}{Michael Backes}, \bibinfo{person}{Sven
+  Bugiel}, \bibinfo{person}{Christian Hammer}, \bibinfo{person}{Oliver
+  Schranz}, {and} \bibinfo{person}{Philipp von Styp-Rekowsky}.}
+  \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{{Boxify}: Full-fledged App Sandboxing for Stock
+  {Android}}. In \bibinfo{booktitle}{\emph{Proceedings of the 24th USENIX
+  Security Symposium (USENIX Security)}}. \bibinfo{pages}{691--706}.
+\newblock
+
+
 \bibitem[Bagdasarian et~al\mbox{.}(2024)]%
         {bagdasarian2024airgap}
 \bibfield{author}{\bibinfo{person}{Eugene Bagdasarian}, \bibinfo{person}{Ren
@@ -164,6 +176,45 @@
   \bibinfo{pages}{3868--3882}.
 \newblock
 \href{https://doi.org/10.1145/3658644.3690350}{doi:\nolinkurl{10.1145/3658644.3690350}}
+
+
+\bibitem[Beresford et~al\mbox{.}(2011)]%
+        {beresford2011mockdroid}
+\bibfield{author}{\bibinfo{person}{Alastair~R. Beresford},
+  \bibinfo{person}{Andrew Rice}, \bibinfo{person}{Nicholas Skehin}, {and}
+  \bibinfo{person}{Ripduman Sohan}.} \bibinfo{year}{2011}\natexlab{}.
+\newblock \showarticletitle{{MockDroid}: Trading Privacy for Application
+  Functionality on Smartphones}. In \bibinfo{booktitle}{\emph{Proceedings of
+  the 12th Workshop on Mobile Computing Systems and Applications (HotMobile)}}.
+  \bibinfo{pages}{49--54}.
+\newblock
+\href{https://doi.org/10.1145/2184489.2184500}{doi:\nolinkurl{10.1145/2184489.2184500}}
+
+
+\bibitem[Bianchi et~al\mbox{.}(2015)]%
+        {bianchi2015whattheapp}
+\bibfield{author}{\bibinfo{person}{Antonio Bianchi}, \bibinfo{person}{Jacopo
+  Corbetta}, \bibinfo{person}{Luca Invernizzi}, \bibinfo{person}{Yanick
+  Fratantonio}, \bibinfo{person}{Christopher Kruegel}, {and}
+  \bibinfo{person}{Giovanni Vigna}.} \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{What the App is That? Deception and Countermeasures
+  in the {Android} User Interface}. In \bibinfo{booktitle}{\emph{Proceedings of
+  the 2015 IEEE Symposium on Security and Privacy (S\&P)}}.
+  \bibinfo{pages}{931--948}.
+\newblock
+\href{https://doi.org/10.1109/SP.2015.62}{doi:\nolinkurl{10.1109/SP.2015.62}}
+
+
+\bibitem[Bugiel et~al\mbox{.}(2012)]%
+        {bugiel2012xman}
+\bibfield{author}{\bibinfo{person}{Sven Bugiel}, \bibinfo{person}{Lucas Davi},
+  \bibinfo{person}{Alexandra Dmitrienko}, \bibinfo{person}{Thomas Fischer},
+  \bibinfo{person}{Ahmad-Reza Sadeghi}, {and} \bibinfo{person}{Bhargava
+  Shastry}.} \bibinfo{year}{2012}\natexlab{}.
+\newblock \showarticletitle{Towards Taming Privilege-Escalation Attacks on
+  {Android}}. In \bibinfo{booktitle}{\emph{Proceedings of the 19th Annual
+  Network and Distributed System Security Symposium (NDSS)}}.
+\newblock
 
 
 \bibitem[Bugiel et~al\mbox{.}(2013)]%
@@ -209,19 +260,55 @@
 \newblock
 
 
-\bibitem[Chen et~al\mbox{.}(2025)]%
+\bibitem[Chen et~al\mbox{.}(2025b)]%
         {chen2025fineprint}
 \bibfield{author}{\bibinfo{person}{Chaoran Chen}, \bibinfo{person}{Zhiping
   Zhang}, \bibinfo{person}{Bingcan Guo}, \bibinfo{person}{Shang Ma},
   \bibinfo{person}{Ibrahim Khalilov}, \bibinfo{person}{Simret~A.
   Gebreegziabher}, \bibinfo{person}{Yanfang Ye}, \bibinfo{person}{Ziang Xiao},
   \bibinfo{person}{Yaxing Yao}, \bibinfo{person}{Tianshi Li}, {and}
-  \bibinfo{person}{Toby Jia-Jun Li}.} \bibinfo{year}{2025}\natexlab{}.
+  \bibinfo{person}{Toby Jia-Jun Li}.} \bibinfo{year}{2025}\natexlab{b}.
 \newblock \showarticletitle{The Obvious Invisible Threat: {LLM}-Powered {GUI}
   Agents' Vulnerability to Fine-Print Injections}.
 \newblock \bibinfo{journal}{\emph{ACM Transactions on Privacy and Security}}
   (\bibinfo{year}{2025}).
 \newblock
+
+
+\bibitem[Chen et~al\mbox{.}(2014)]%
+        {chen2014peeking}
+\bibfield{author}{\bibinfo{person}{Qi~Alfred Chen}, \bibinfo{person}{Zhiyun
+  Qian}, {and} \bibinfo{person}{Z.~Morley Mao}.}
+  \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{Peeking into Your App without Actually Seeing It:
+  {UI} State Inference and Novel {Android} Attacks}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 23rd USENIX Security Symposium
+  (USENIX Security)}}. \bibinfo{pages}{1037--1052}.
+\newblock
+
+
+\bibitem[Chen et~al\mbox{.}(2025a)]%
+        {chen2025struq}
+\bibfield{author}{\bibinfo{person}{Sizhe Chen}, \bibinfo{person}{Julien Piet},
+  \bibinfo{person}{Chawin Sitawarin}, {and} \bibinfo{person}{David~A. Wagner}.}
+  \bibinfo{year}{2025}\natexlab{a}.
+\newblock \showarticletitle{{StruQ}: Defending Against Prompt Injection Attacks
+  on Structured Queries}. In \bibinfo{booktitle}{\emph{Proceedings of the 34th
+  USENIX Security Symposium (USENIX Security)}}. \bibinfo{pages}{2383--2400}.
+\newblock
+
+
+\bibitem[Chin et~al\mbox{.}(2011)]%
+        {chin2011comdroid}
+\bibfield{author}{\bibinfo{person}{Erika Chin},
+  \bibinfo{person}{Adrienne~Porter Felt}, \bibinfo{person}{Kate Greenwood},
+  {and} \bibinfo{person}{David Wagner}.} \bibinfo{year}{2011}\natexlab{}.
+\newblock \showarticletitle{Analyzing Inter-Application Communication in
+  {Android}}. In \bibinfo{booktitle}{\emph{Proceedings of the 9th International
+  Conference on Mobile Systems, Applications, and Services (MobiSys)}}.
+  \bibinfo{pages}{239--252}.
+\newblock
+\href{https://doi.org/10.1145/1999995.2000018}{doi:\nolinkurl{10.1145/1999995.2000018}}
 
 
 \bibitem[Chong et~al\mbox{.}(2025)]%
@@ -235,6 +322,18 @@
   Security and Cloud Computing (CSCloud)}}. \bibinfo{pages}{122--131}.
 \newblock
 \href{https://doi.org/10.1109/CSCloud66326.2025.00027}{doi:\nolinkurl{10.1109/CSCloud66326.2025.00027}}
+
+
+\bibitem[Chow et~al\mbox{.}(2005)]%
+        {chow2005shredding}
+\bibfield{author}{\bibinfo{person}{Jim Chow}, \bibinfo{person}{Ben Pfaff},
+  \bibinfo{person}{Tal Garfinkel}, {and} \bibinfo{person}{Mendel Rosenblum}.}
+  \bibinfo{year}{2005}\natexlab{}.
+\newblock \showarticletitle{Shredding Your Garbage: Reducing Data Lifetime
+  Through Secure Deallocation}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  14th USENIX Security Symposium (USENIX Security)}}.
+  \bibinfo{pages}{331--346}.
+\newblock
 
 
 \bibitem[Continella et~al\mbox{.}(2020)]%
@@ -251,20 +350,36 @@
 \newblock
 
 
-\bibitem[Costa et~al\mbox{.}(2025)]%
+\bibitem[Cooijmans et~al\mbox{.}(2014)]%
+        {cooijmans2014keystore}
+\bibfield{author}{\bibinfo{person}{Tim Cooijmans}, \bibinfo{person}{Joeri de
+  Ruiter}, {and} \bibinfo{person}{Erik Poll}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{Analysis of Secure Key Storage Solutions on
+  {Android}}. In \bibinfo{booktitle}{\emph{Proceedings of the 4th ACM Workshop
+  on Security and Privacy in Smartphones \& Mobile Devices (SPSM)}}.
+  \bibinfo{pages}{11--20}.
+\newblock
+\href{https://doi.org/10.1145/2666620.2666627}{doi:\nolinkurl{10.1145/2666620.2666627}}
+
+
+\bibitem[Costa et~al\mbox{.}(2026)]%
         {costa2025fides}
 \bibfield{author}{\bibinfo{person}{Manuel Costa}, \bibinfo{person}{Boris
   K{\"o}pf}, \bibinfo{person}{Aashish Kolluri}, \bibinfo{person}{Andrew
   Paverd}, \bibinfo{person}{Mark Russinovich}, \bibinfo{person}{Ahmed Salem},
   \bibinfo{person}{Shruti Tople}, \bibinfo{person}{Lukas Wutschitz}, {and}
   \bibinfo{person}{Santiago Zanella-B{\'e}guelin}.}
-  \bibinfo{year}{2025}\natexlab{}.
+  \bibinfo{year}{2026}\natexlab{}.
 \newblock \showarticletitle{Securing {AI} Agents with Information-Flow
-  Control}.
-\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2505.23643}}
-  (\bibinfo{year}{2025}).
+  Control}. In \bibinfo{booktitle}{\emph{Advances in Neural Information
+  Processing Systems (NeurIPS)}}.
 \newblock
-\href{https://doi.org/10.48550/arXiv.2505.23643}{doi:\nolinkurl{10.48550/arXiv.2505.23643}}
+\urldef\tempurl%
+\url{https://www.microsoft.com/en-us/research/publication/securing-ai-agents-with-information-flow-control/}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{Poster; arXiv:2505.23643}.
 
 
 \bibitem[Debenedetti et~al\mbox{.}(2025)]%
@@ -307,6 +422,17 @@
 \href{https://doi.org/10.1145/365230.365252}{doi:\nolinkurl{10.1145/365230.365252}}
 
 
+\bibitem[Dietz et~al\mbox{.}(2011)]%
+        {dietz2011quire}
+\bibfield{author}{\bibinfo{person}{Michael Dietz}, \bibinfo{person}{Shashi
+  Shekhar}, \bibinfo{person}{Yuliy Pisetsky}, \bibinfo{person}{Anhei Shu},
+  {and} \bibinfo{person}{Dan~S. Wallach}.} \bibinfo{year}{2011}\natexlab{}.
+\newblock \showarticletitle{{Quire}: Lightweight Provenance for Smart Phone
+  Operating Systems}. In \bibinfo{booktitle}{\emph{Proceedings of the 20th
+  USENIX Security Symposium (USENIX Security)}}. \bibinfo{pages}{347--362}.
+\newblock
+
+
 \bibitem[Du et~al\mbox{.}(2025)]%
         {du2025mobileattacks}
 \bibfield{author}{\bibinfo{person}{Chenghao Du}, \bibinfo{person}{Quanfeng
@@ -338,17 +464,29 @@
 \tempurl}
 
 
-\bibitem[Felt et~al\mbox{.}(2011)]%
+\bibitem[Felt et~al\mbox{.}(2011a)]%
         {felt2011permission}
 \bibfield{author}{\bibinfo{person}{Adrienne~Porter Felt},
   \bibinfo{person}{Erika Chin}, \bibinfo{person}{Steve Hanna},
   \bibinfo{person}{Dawn Song}, {and} \bibinfo{person}{David Wagner}.}
-  \bibinfo{year}{2011}\natexlab{}.
+  \bibinfo{year}{2011}\natexlab{a}.
 \newblock \showarticletitle{Android Permissions Demystified}. In
   \bibinfo{booktitle}{\emph{Proceedings of the 18th ACM Conference on Computer
   and Communications Security}}. \bibinfo{pages}{627--638}.
 \newblock
 \href{https://doi.org/10.1145/2046707.2046779}{doi:\nolinkurl{10.1145/2046707.2046779}}
+
+
+\bibitem[Felt et~al\mbox{.}(2011b)]%
+        {felt2011redelegation}
+\bibfield{author}{\bibinfo{person}{Adrienne~Porter Felt},
+  \bibinfo{person}{Helen~J. Wang}, \bibinfo{person}{Alexander Moshchuk},
+  \bibinfo{person}{Steve Hanna}, {and} \bibinfo{person}{Erika Chin}.}
+  \bibinfo{year}{2011}\natexlab{b}.
+\newblock \showarticletitle{Permission Re-Delegation: Attacks and Defenses}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 20th USENIX Security Symposium
+  (USENIX Security)}}. \bibinfo{pages}{331--346}.
+\newblock
 
 
 \bibitem[Fett et~al\mbox{.}(2023)]%
@@ -377,6 +515,19 @@
 \newblock
 
 
+\bibitem[Georgiev et~al\mbox{.}(2014)]%
+        {georgiev2014origin}
+\bibfield{author}{\bibinfo{person}{Martin Georgiev}, \bibinfo{person}{Suman
+  Jana}, {and} \bibinfo{person}{Vitaly Shmatikov}.}
+  \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{Breaking and Fixing Origin-Based Access Control in
+  Hybrid {Web/Mobile} Application Frameworks}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 21st Annual Network and
+  Distributed System Security Symposium (NDSS)}}.
+\newblock
+\href{https://doi.org/10.14722/ndss.2014.23323}{doi:\nolinkurl{10.14722/ndss.2014.23323}}
+
+
 \bibitem[Greshake et~al\mbox{.}(2023)]%
         {greshake2023indirect}
 \bibfield{author}{\bibinfo{person}{Kai Greshake}, \bibinfo{person}{Sahar
@@ -389,6 +540,32 @@
   Artificial Intelligence and Security (AISec)}}. \bibinfo{pages}{79--90}.
 \newblock
 \href{https://doi.org/10.1145/3605764.3623985}{doi:\nolinkurl{10.1145/3605764.3623985}}
+
+
+\bibitem[Hardy(1988)]%
+        {hardy1988confused}
+\bibfield{author}{\bibinfo{person}{Norm Hardy}.}
+  \bibinfo{year}{1988}\natexlab{}.
+\newblock \showarticletitle{The Confused Deputy: (or why capabilities might
+  have been invented)}.
+\newblock \bibinfo{journal}{\emph{ACM SIGOPS Operating Systems Review}}
+  \bibinfo{volume}{22}, \bibinfo{number}{4} (\bibinfo{year}{1988}),
+  \bibinfo{pages}{36--38}.
+\newblock
+\href{https://doi.org/10.1145/54289.871709}{doi:\nolinkurl{10.1145/54289.871709}}
+
+
+\bibitem[Hornyack et~al\mbox{.}(2011)]%
+        {hornyack2011appfence}
+\bibfield{author}{\bibinfo{person}{Peter Hornyack}, \bibinfo{person}{Seungyeop
+  Han}, \bibinfo{person}{Jaeyeon Jung}, \bibinfo{person}{Stuart Schechter},
+  {and} \bibinfo{person}{David Wetherall}.} \bibinfo{year}{2011}\natexlab{}.
+\newblock \showarticletitle{These Aren't the Droids You're Looking For:
+  Retrofitting {Android} to Protect Data from Imperious Applications}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 18th ACM Conference on Computer
+  and Communications Security (CCS)}}. \bibinfo{pages}{639--652}.
+\newblock
+\href{https://doi.org/10.1145/2046707.2046780}{doi:\nolinkurl{10.1145/2046707.2046780}}
 
 
 \bibitem[Huang et~al\mbox{.}(2015)]%
@@ -416,16 +593,29 @@
 \shownote{2026.findings-emnlp.1820; arXiv:2611.25526}.
 
 
-\bibitem[Jang et~al\mbox{.}(2014)]%
+\bibitem[Jang et~al\mbox{.}(2014a)]%
         {jang2014gyrus}
 \bibfield{author}{\bibinfo{person}{Yeongjin Jang}, \bibinfo{person}{Simon~P.
   Chung}, \bibinfo{person}{Bryan~D. Payne}, {and} \bibinfo{person}{Wenke Lee}.}
-  \bibinfo{year}{2014}\natexlab{}.
+  \bibinfo{year}{2014}\natexlab{a}.
 \newblock \showarticletitle{{GYRUS}: Taking Over the Output of {COTS}
   Applications for User-Intended Data Protection}. In
   \bibinfo{booktitle}{\emph{Proceedings of the 21st Annual Network and
   Distributed System Security Symposium (NDSS)}}.
 \newblock
+
+
+\bibitem[Jang et~al\mbox{.}(2014b)]%
+        {jang2014a11y}
+\bibfield{author}{\bibinfo{person}{Yeongjin Jang}, \bibinfo{person}{Chengyu
+  Song}, \bibinfo{person}{Simon~P. Chung}, \bibinfo{person}{Tielei Wang}, {and}
+  \bibinfo{person}{Wenke Lee}.} \bibinfo{year}{2014}\natexlab{b}.
+\newblock \showarticletitle{{A11y} Attacks: Exploiting Accessibility in
+  Operating Systems}. In \bibinfo{booktitle}{\emph{Proceedings of the 2014 ACM
+  SIGSAC Conference on Computer and Communications Security (CCS)}}.
+  \bibinfo{pages}{103--115}.
+\newblock
+\href{https://doi.org/10.1145/2660267.2660295}{doi:\nolinkurl{10.1145/2660267.2660295}}
 
 
 \bibitem[Krawczyk et~al\mbox{.}(1997)]%
@@ -454,6 +644,60 @@
 \newblock
 
 
+\bibitem[Lee et~al\mbox{.}(2024)]%
+        {lee2024mobilegpt}
+\bibfield{author}{\bibinfo{person}{Sunjae Lee}, \bibinfo{person}{Junyoung
+  Choi}, \bibinfo{person}{Jungjae Lee}, \bibinfo{person}{Munim~Hasan Wasi},
+  \bibinfo{person}{Hojun Choi}, \bibinfo{person}{Steve~Y. Ko},
+  \bibinfo{person}{Sangeun Oh}, {and} \bibinfo{person}{Insik Shin}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{MobileGPT}: Augmenting {LLM} with Human-like App
+  Memory for Mobile Task Automation}. In \bibinfo{booktitle}{\emph{Proceedings
+  of the 30th Annual International Conference on Mobile Computing and
+  Networking (MobiCom)}}. \bibinfo{pages}{1119--1133}.
+\newblock
+\href{https://doi.org/10.1145/3636534.3690682}{doi:\nolinkurl{10.1145/3636534.3690682}}
+
+
+\bibitem[Lentz et~al\mbox{.}(2018)]%
+        {lentz2018secloak}
+\bibfield{author}{\bibinfo{person}{Matthew Lentz}, \bibinfo{person}{Rijurekha
+  Sen}, \bibinfo{person}{Peter Druschel}, {and} \bibinfo{person}{Bobby
+  Bhattacharjee}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{{SeCloak}: {ARM} {TrustZone}-based Mobile
+  Peripheral Control}. In \bibinfo{booktitle}{\emph{Proceedings of the 16th
+  Annual International Conference on Mobile Systems, Applications, and Services
+  (MobiSys)}}. \bibinfo{pages}{1--13}.
+\newblock
+\href{https://doi.org/10.1145/3210240.3210334}{doi:\nolinkurl{10.1145/3210240.3210334}}
+
+
+\bibitem[Li et~al\mbox{.}(2017)]%
+        {li2017sugilite}
+\bibfield{author}{\bibinfo{person}{Toby Jia-Jun Li}, \bibinfo{person}{Amos
+  Azaria}, {and} \bibinfo{person}{Brad~A. Myers}.}
+  \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{{SUGILITE}: Creating Multimodal Smartphone
+  Automation by Demonstration}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  2017 CHI Conference on Human Factors in Computing Systems (CHI)}}.
+  \bibinfo{pages}{6038--6049}.
+\newblock
+\href{https://doi.org/10.1145/3025453.3025483}{doi:\nolinkurl{10.1145/3025453.3025483}}
+
+
+\bibitem[Li et~al\mbox{.}(2015)]%
+        {li2015adattester}
+\bibfield{author}{\bibinfo{person}{Wenhao Li}, \bibinfo{person}{Haibo Li},
+  \bibinfo{person}{Haibo Chen}, {and} \bibinfo{person}{Yubin Xia}.}
+  \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{{AdAttester}: Secure Online Mobile Advertisement
+  Attestation Using {TrustZone}}. In \bibinfo{booktitle}{\emph{Proceedings of
+  the 13th Annual International Conference on Mobile Systems, Applications, and
+  Services (MobiSys)}}. \bibinfo{pages}{75--88}.
+\newblock
+\href{https://doi.org/10.1145/2742647.2742676}{doi:\nolinkurl{10.1145/2742647.2742676}}
+
+
 \bibitem[Li et~al\mbox{.}(2014)]%
         {li2014trustui}
 \bibfield{author}{\bibinfo{person}{Wenhao Li}, \bibinfo{person}{Mingyang Ma},
@@ -464,6 +708,19 @@
   Device Drivers for Mobile Devices}. In \bibinfo{booktitle}{\emph{Proceedings
   of the 5th Asia-Pacific Workshop on Systems (APSys)}}. \bibinfo{pages}{1--7}.
 \newblock
+
+
+\bibitem[Li et~al\mbox{.}(2020)]%
+        {li2020mapping}
+\bibfield{author}{\bibinfo{person}{Yang Li}, \bibinfo{person}{Jiacong He},
+  \bibinfo{person}{Xin Zhou}, \bibinfo{person}{Yuan Zhang}, {and}
+  \bibinfo{person}{Jason Baldridge}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Mapping Natural Language Instructions to Mobile
+  {UI} Action Sequences}. In \bibinfo{booktitle}{\emph{Proceedings of the 58th
+  Annual Meeting of the Association for Computational Linguistics (ACL)}}.
+  \bibinfo{pages}{8198--8210}.
+\newblock
+\href{https://doi.org/10.18653/v1/2020.acl-main.729}{doi:\nolinkurl{10.18653/v1/2020.acl-main.729}}
 
 
 \bibitem[Liao et~al\mbox{.}(2025)]%
@@ -509,6 +766,17 @@
 \tempurl}
 
 
+\bibitem[Liu et~al\mbox{.}(2024)]%
+        {liu2024promptinjection}
+\bibfield{author}{\bibinfo{person}{Yupei Liu}, \bibinfo{person}{Yuqi Jia},
+  \bibinfo{person}{Runpeng Geng}, \bibinfo{person}{Jinyuan Jia}, {and}
+  \bibinfo{person}{Neil~Zhenqiang Gong}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Formalizing and Benchmarking Prompt Injection
+  Attacks and Defenses}. In \bibinfo{booktitle}{\emph{Proceedings of the 33rd
+  USENIX Security Symposium (USENIX Security)}}. \bibinfo{pages}{1831--1847}.
+\newblock
+
+
 \bibitem[Lodderstedt et~al\mbox{.}(2025)]%
         {rfc9700}
 \bibfield{author}{\bibinfo{person}{Torsten Lodderstedt}, \bibinfo{person}{John
@@ -520,6 +788,18 @@
   \bibinfo{institution}{RFC Editor}.
 \newblock
 \href{https://doi.org/10.17487/RFC9700}{doi:\nolinkurl{10.17487/RFC9700}}
+
+
+\bibitem[Luo et~al\mbox{.}(2011)]%
+        {luo2011webview}
+\bibfield{author}{\bibinfo{person}{Tongbo Luo}, \bibinfo{person}{Hao Hao},
+  \bibinfo{person}{Wenliang Du}, \bibinfo{person}{Yifei Wang}, {and}
+  \bibinfo{person}{Heng Yin}.} \bibinfo{year}{2011}\natexlab{}.
+\newblock \showarticletitle{Attacks on {WebView} in the {Android} System}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 27th Annual Computer Security
+  Applications Conference (ACSAC)}}. \bibinfo{pages}{343--352}.
+\newblock
+\href{https://doi.org/10.1145/2076732.2076781}{doi:\nolinkurl{10.1145/2076732.2076781}}
 
 
 \bibitem[M'Raihi et~al\mbox{.}(2005)]%
@@ -549,6 +829,30 @@
 \href{https://doi.org/10.17487/RFC6238}{doi:\nolinkurl{10.17487/RFC6238}}
 
 
+\bibitem[Mulliner et~al\mbox{.}(2013)]%
+        {mulliner2013smsotp}
+\bibfield{author}{\bibinfo{person}{Collin Mulliner},
+  \bibinfo{person}{Ravishankar Borgaonkar}, \bibinfo{person}{Patrick Stewin},
+  {and} \bibinfo{person}{Jean-Pierre Seifert}.}
+  \bibinfo{year}{2013}\natexlab{}.
+\newblock \showarticletitle{{SMS}-Based One-Time Passwords: Attacks and
+  Defense}. In \bibinfo{booktitle}{\emph{Detection of Intrusions and Malware,
+  and Vulnerability Assessment (DIMVA)}}. \bibinfo{pages}{150--159}.
+\newblock
+\href{https://doi.org/10.1007/978-3-642-39235-1_9}{doi:\nolinkurl{10.1007/978-3-642-39235-1_9}}
+
+
+\bibitem[Nadkarni et~al\mbox{.}(2016)]%
+        {nadkarni2016weir}
+\bibfield{author}{\bibinfo{person}{Adwait Nadkarni}, \bibinfo{person}{Benjamin
+  Andow}, \bibinfo{person}{William Enck}, {and} \bibinfo{person}{Somesh Jha}.}
+  \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{Practical {DIFC} Enforcement on {Android}}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 25th USENIX Security Symposium
+  (USENIX Security)}}. \bibinfo{pages}{1119--1136}.
+\newblock
+
+
 \bibitem[Nan et~al\mbox{.}(2015)]%
         {nan2015uipicker}
 \bibfield{author}{\bibinfo{person}{Yuhong Nan}, \bibinfo{person}{Min Yang},
@@ -561,6 +865,20 @@
 \newblock
 
 
+\bibitem[Nan et~al\mbox{.}(2018)]%
+        {nan2018clue}
+\bibfield{author}{\bibinfo{person}{Yuhong Nan}, \bibinfo{person}{Zhemin Yang},
+  \bibinfo{person}{Xiaofeng Wang}, \bibinfo{person}{Yuan Zhang},
+  \bibinfo{person}{Donglai Zhu}, {and} \bibinfo{person}{Min Yang}.}
+  \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Finding Clues for Your Secrets: Semantics-Driven,
+  Learning-Based Privacy Discovery in Mobile Apps}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2018 Network and Distributed
+  System Security Symposium (NDSS)}}.
+\newblock
+\href{https://doi.org/10.14722/ndss.2018.23092}{doi:\nolinkurl{10.14722/ndss.2018.23092}}
+
+
 \bibitem[{National Institute of Standards and Technology}(2017)]%
         {nist80063b}
 \bibfield{author}{\bibinfo{person}{{National Institute of Standards and
@@ -571,6 +889,20 @@
   \bibinfo{institution}{NIST}.
 \newblock
 \href{https://doi.org/10.6028/NIST.SP.800-63b}{doi:\nolinkurl{10.6028/NIST.SP.800-63b}}
+
+
+\bibitem[Piet et~al\mbox{.}(2024)]%
+        {piet2024jatmo}
+\bibfield{author}{\bibinfo{person}{Julien Piet}, \bibinfo{person}{Maha
+  Alrashed}, \bibinfo{person}{Chawin Sitawarin}, \bibinfo{person}{Sizhe Chen},
+  \bibinfo{person}{Zeming Wei}, \bibinfo{person}{Elizabeth Sun},
+  \bibinfo{person}{Basel Alomair}, {and} \bibinfo{person}{David Wagner}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{Jatmo}: Prompt Injection Defense by Task-Specific
+  Finetuning}. In \bibinfo{booktitle}{\emph{Computer Security -- ESORICS
+  2024}}. \bibinfo{pages}{105--124}.
+\newblock
+\href{https://doi.org/10.1007/978-3-031-70879-4_6}{doi:\nolinkurl{10.1007/978-3-031-70879-4_6}}
 
 
 \bibitem[Rawles et~al\mbox{.}(2025)]%
@@ -593,6 +925,67 @@
 \tempurl}
 
 
+\bibitem[Rawles et~al\mbox{.}(2023)]%
+        {rawles2023androidinthewild}
+\bibfield{author}{\bibinfo{person}{Christopher Rawles}, \bibinfo{person}{Alice
+  Li}, \bibinfo{person}{Daniel Rodriguez}, \bibinfo{person}{Oriana Riva}, {and}
+  \bibinfo{person}{Timothy Lillicrap}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{{AndroidInTheWild}: A Large-Scale Dataset for
+  {Android} Device Control}. In \bibinfo{booktitle}{\emph{Advances in Neural
+  Information Processing Systems (NeurIPS)}}. \bibinfo{pages}{59708--59728}.
+\newblock
+\href{https://doi.org/10.52202/075280-2609}{doi:\nolinkurl{10.52202/075280-2609}}
+
+
+\bibitem[Reaves et~al\mbox{.}(2016)]%
+        {reaves2016sms}
+\bibfield{author}{\bibinfo{person}{Bradley Reaves}, \bibinfo{person}{Nolen
+  Scaife}, \bibinfo{person}{Dave Tian}, \bibinfo{person}{Logan Blue},
+  \bibinfo{person}{Patrick Traynor}, {and} \bibinfo{person}{Kevin R.~B.
+  Butler}.} \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{Sending Out an {SMS}: Characterizing the Security
+  of the {SMS} Ecosystem with Public Gateways}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2016 IEEE Symposium on Security
+  and Privacy (S\&P)}}. \bibinfo{pages}{339--356}.
+\newblock
+\href{https://doi.org/10.1109/SP.2016.28}{doi:\nolinkurl{10.1109/SP.2016.28}}
+
+
+\bibitem[Ren et~al\mbox{.}(2015)]%
+        {ren2015taskhijacking}
+\bibfield{author}{\bibinfo{person}{Chuangang Ren}, \bibinfo{person}{Yulong
+  Zhang}, \bibinfo{person}{Hui Xue}, \bibinfo{person}{Tao Wei}, {and}
+  \bibinfo{person}{Peng Liu}.} \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Towards Discovering and Understanding Task
+  Hijacking in {Android}}. In \bibinfo{booktitle}{\emph{Proceedings of the 24th
+  USENIX Security Symposium (USENIX Security)}}. \bibinfo{pages}{945--959}.
+\newblock
+
+
+\bibitem[Roesner and Kohno(2013)]%
+        {roesner2013embedded}
+\bibfield{author}{\bibinfo{person}{Franziska Roesner} {and}
+  \bibinfo{person}{Tadayoshi Kohno}.} \bibinfo{year}{2013}\natexlab{}.
+\newblock \showarticletitle{Securing Embedded User Interfaces: {Android} and
+  Beyond}. In \bibinfo{booktitle}{\emph{Proceedings of the 22nd USENIX Security
+  Symposium (USENIX Security)}}. \bibinfo{pages}{97--112}.
+\newblock
+
+
+\bibitem[Roesner et~al\mbox{.}(2012)]%
+        {roesner2012userdriven}
+\bibfield{author}{\bibinfo{person}{Franziska Roesner},
+  \bibinfo{person}{Tadayoshi Kohno}, \bibinfo{person}{Alexander Moshchuk},
+  \bibinfo{person}{Bryan Parno}, \bibinfo{person}{Helen~J. Wang}, {and}
+  \bibinfo{person}{Crispin Cowan}.} \bibinfo{year}{2012}\natexlab{}.
+\newblock \showarticletitle{User-Driven Access Control: Rethinking Permission
+  Granting in Modern Operating Systems}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2012 IEEE Symposium on Security
+  and Privacy (S\&P)}}. \bibinfo{pages}{224--238}.
+\newblock
+\href{https://doi.org/10.1109/SP.2012.24}{doi:\nolinkurl{10.1109/SP.2012.24}}
+
+
 \bibitem[Rossi et~al\mbox{.}(2021)]%
         {rossi2021seapp}
 \bibfield{author}{\bibinfo{person}{Matthew Rossi}, \bibinfo{person}{Dario
@@ -608,6 +1001,24 @@
 \tempurl}
 
 
+\bibitem[Ruan et~al\mbox{.}(2024)]%
+        {ruan2024toolemu}
+\bibfield{author}{\bibinfo{person}{Yangjun Ruan}, \bibinfo{person}{Honghua
+  Dong}, \bibinfo{person}{Andrew Wang}, \bibinfo{person}{Silviu Pitis},
+  \bibinfo{person}{Yongchao Zhou}, \bibinfo{person}{Jimmy Ba},
+  \bibinfo{person}{Yann Dubois}, \bibinfo{person}{Chris~J. Maddison}, {and}
+  \bibinfo{person}{Tatsunori Hashimoto}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Identifying the Risks of {LM} Agents with an
+  {LM}-Emulated Sandbox}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  International Conference on Learning Representations (ICLR)}}.
+  \bibinfo{pages}{27031--27098}.
+\newblock
+\urldef\tempurl%
+\url{https://openreview.net/forum?id=GEcwtMk1uA}
+\showURL{%
+\tempurl}
+
+
 \bibitem[Saltzer and Schroeder(1975)]%
         {saltzer1975protection}
 \bibfield{author}{\bibinfo{person}{Jerome~H. Saltzer} {and}
@@ -617,6 +1028,29 @@
   \bibinfo{number}{9} (\bibinfo{year}{1975}), \bibinfo{pages}{1278--1308}.
 \newblock
 \href{https://doi.org/10.1109/PROC.1975.9939}{doi:\nolinkurl{10.1109/PROC.1975.9939}}
+
+
+\bibitem[Shapiro et~al\mbox{.}(1999)]%
+        {shapiro1999eros}
+\bibfield{author}{\bibinfo{person}{Jonathan~S. Shapiro},
+  \bibinfo{person}{Jonathan~M. Smith}, {and} \bibinfo{person}{David~J.
+  Farber}.} \bibinfo{year}{1999}\natexlab{}.
+\newblock \showarticletitle{{EROS}: A Fast Capability System}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 17th ACM Symposium on Operating
+  Systems Principles (SOSP)}}. \bibinfo{pages}{170--185}.
+\newblock
+\href{https://doi.org/10.1145/319151.319163}{doi:\nolinkurl{10.1145/319151.319163}}
+
+
+\bibitem[Shekhar et~al\mbox{.}(2012)]%
+        {shekhar2012adsplit}
+\bibfield{author}{\bibinfo{person}{Shashi Shekhar}, \bibinfo{person}{Michael
+  Dietz}, {and} \bibinfo{person}{Dan~S. Wallach}.}
+  \bibinfo{year}{2012}\natexlab{}.
+\newblock \showarticletitle{{AdSplit}: Separating Smartphone Advertising from
+  Applications}. In \bibinfo{booktitle}{\emph{Proceedings of the 21st USENIX
+  Security Symposium (USENIX Security)}}. \bibinfo{pages}{553--568}.
+\newblock
 
 
 \bibitem[Shi et~al\mbox{.}(2025)]%
@@ -633,6 +1067,17 @@
 \href{https://doi.org/10.48550/arXiv.2504.11703}{doi:\nolinkurl{10.48550/arXiv.2504.11703}}
 
 
+\bibitem[Silver et~al\mbox{.}(2014)]%
+        {silver2014password}
+\bibfield{author}{\bibinfo{person}{David Silver}, \bibinfo{person}{Suman Jana},
+  \bibinfo{person}{Dan Boneh}, \bibinfo{person}{Eric Chen}, {and}
+  \bibinfo{person}{Collin Jackson}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{Password Managers: Attacks and Defenses}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 23rd USENIX Security Symposium
+  (USENIX Security)}}. \bibinfo{pages}{449--464}.
+\newblock
+
+
 \bibitem[Siyan et~al\mbox{.}(2025)]%
         {siyan2025papillon}
 \bibfield{author}{\bibinfo{person}{Li Siyan},
@@ -645,6 +1090,16 @@
   \bibinfo{pages}{3371--3390}.
 \newblock
 \href{https://doi.org/10.18653/v1/2025.naacl-long.173}{doi:\nolinkurl{10.18653/v1/2025.naacl-long.173}}
+
+
+\bibitem[Smalley and Craig(2013)]%
+        {smalley2013seandroid}
+\bibfield{author}{\bibinfo{person}{Stephen Smalley} {and}
+  \bibinfo{person}{Robert Craig}.} \bibinfo{year}{2013}\natexlab{}.
+\newblock \showarticletitle{Security Enhanced ({SE}) {Android}: Bringing
+  Flexible {MAC} to {Android}}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  20th Annual Network and Distributed System Security Symposium (NDSS)}}.
+\newblock
 
 
 \bibitem[Sun et~al\mbox{.}(2026)]%
@@ -666,6 +1121,25 @@
 \shownote{Oral; arXiv:2510.24411}.
 
 
+\bibitem[Toyer et~al\mbox{.}(2024)]%
+        {toyer2024tensortrust}
+\bibfield{author}{\bibinfo{person}{Sam Toyer}, \bibinfo{person}{Olivia
+  Watkins}, \bibinfo{person}{Ethan~Adrian Mendes}, \bibinfo{person}{Justin
+  Svegliato}, \bibinfo{person}{Luke Bailey}, \bibinfo{person}{Tiffany Wang},
+  \bibinfo{person}{Isaac Ong}, \bibinfo{person}{Karim Elmaaroufi},
+  \bibinfo{person}{Pieter Abbeel}, \bibinfo{person}{Trevor Darrell},
+  \bibinfo{person}{Alan Ritter}, {and} \bibinfo{person}{Stuart Russell}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{Tensor Trust}: Interpretable Prompt Injection
+  Attacks from an Online Game}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  International Conference on Learning Representations (ICLR)}}.
+\newblock
+\urldef\tempurl%
+\url{https://openreview.net/forum?id=Y4N4koP5j1}
+\showURL{%
+\tempurl}
+
+
 \bibitem[{W3C Web Authentication Working Group}(2026)]%
         {webauthn3}
 \bibfield{author}{\bibinfo{person}{{W3C Web Authentication Working Group}}.}
@@ -678,6 +1152,18 @@
 \url{https://www.w3.org/TR/webauthn-3/}
 \showURL{%
 \tempurl}
+
+
+\bibitem[Wang et~al\mbox{.}(2023)]%
+        {wang2023conversational}
+\bibfield{author}{\bibinfo{person}{Bryan Wang}, \bibinfo{person}{Gang Li},
+  {and} \bibinfo{person}{Yang Li}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Enabling Conversational Interaction with Mobile
+  {UI} Using Large Language Models}. In \bibinfo{booktitle}{\emph{Proceedings
+  of the 2023 CHI Conference on Human Factors in Computing Systems (CHI)}}.
+  \bibinfo{pages}{1--17}.
+\newblock
+\href{https://doi.org/10.1145/3544548.3580895}{doi:\nolinkurl{10.1145/3544548.3580895}}
 
 
 \bibitem[Wang et~al\mbox{.}(2024)]%
@@ -727,11 +1213,27 @@
 \href{https://doi.org/10.1145/3636534.3649379}{doi:\nolinkurl{10.1145/3636534.3649379}}
 
 
-\bibitem[Wu et~al\mbox{.}(2025)]%
+\bibitem[Wu et~al\mbox{.}(2025b)]%
+        {wu2025dissecting}
+\bibfield{author}{\bibinfo{person}{Chen~Henry Wu}, \bibinfo{person}{Rishi
+  Shah}, \bibinfo{person}{Jing~Yu Koh}, \bibinfo{person}{Ruslan Salakhutdinov},
+  \bibinfo{person}{Daniel Fried}, {and} \bibinfo{person}{Aditi Raghunathan}.}
+  \bibinfo{year}{2025}\natexlab{b}.
+\newblock \showarticletitle{Dissecting Adversarial Robustness of Multimodal
+  {LM} Agents}. In \bibinfo{booktitle}{\emph{Proceedings of the International
+  Conference on Learning Representations (ICLR)}}.
+\newblock
+\urldef\tempurl%
+\url{https://openreview.net/forum?id=LjVIGva5Ct}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Wu et~al\mbox{.}(2025a)]%
         {wu2025isolategpt}
 \bibfield{author}{\bibinfo{person}{Yuhao Wu}, \bibinfo{person}{Franziska
   Roesner}, \bibinfo{person}{Tadayoshi Kohno}, \bibinfo{person}{Ning Zhang},
-  {and} \bibinfo{person}{Umar Iqbal}.} \bibinfo{year}{2025}\natexlab{}.
+  {and} \bibinfo{person}{Umar Iqbal}.} \bibinfo{year}{2025}\natexlab{a}.
 \newblock \showarticletitle{{IsolateGPT}: An Execution Isolation Architecture
   for {LLM}-Based Agentic Systems}. In \bibinfo{booktitle}{\emph{Network and
   Distributed System Security Symposium}}.
@@ -742,24 +1244,33 @@
 \tempurl}
 
 
-\bibitem[Xu et~al\mbox{.}(2026)]%
-        {xu2026mobileagentv35}
-\bibfield{author}{\bibinfo{person}{Haiyang Xu}, \bibinfo{person}{Xi Zhang},
-  \bibinfo{person}{Haowei Liu}, \bibinfo{person}{Junyang Wang},
-  \bibinfo{person}{Zhaozai Zhu}, \bibinfo{person}{Shengjie Zhou},
-  \bibinfo{person}{Xuhao Hu}, \bibinfo{person}{Feiyu Gao},
-  \bibinfo{person}{Junjie Cao}, \bibinfo{person}{Zihua Wang},
-  \bibinfo{person}{Zhiyuan Chen}, \bibinfo{person}{Jitong Liao},
-  \bibinfo{person}{Qi Zheng}, \bibinfo{person}{Jiahui Zeng},
-  \bibinfo{person}{Ze Xu}, \bibinfo{person}{Shuai Bai},
-  \bibinfo{person}{Junyang Lin}, \bibinfo{person}{Jingren Zhou}, {and}
-  \bibinfo{person}{Ming Yan}.} \bibinfo{year}{2026}\natexlab{}.
-\newblock \showarticletitle{Mobile-Agent-v3.5: Multi-platform Fundamental {GUI}
-  Agents}.
-\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2602.16855}}
-  (\bibinfo{year}{2026}).
+\bibitem[Xu et~al\mbox{.}(2016)]%
+        {xu2016survey}
+\bibfield{author}{\bibinfo{person}{Meng Xu}, \bibinfo{person}{Chengyu Song},
+  \bibinfo{person}{Yang Ji}, \bibinfo{person}{Ming-Wei Shih},
+  \bibinfo{person}{Kangjie Lu}, \bibinfo{person}{Cong Zheng},
+  \bibinfo{person}{Ruian Duan}, \bibinfo{person}{Yeongjin Jang},
+  \bibinfo{person}{Byoungyoung Lee}, \bibinfo{person}{Chenxiong Qian},
+  \bibinfo{person}{Sangho Lee}, {and} \bibinfo{person}{Taesoo Kim}.}
+  \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{Toward Engineering a Secure {Android} Ecosystem: A
+  Survey of Existing Techniques}.
+\newblock \bibinfo{journal}{\emph{ACM Computing Surveys (CSUR)}}
+  \bibinfo{volume}{49}, \bibinfo{number}{2} (\bibinfo{year}{2016}),
+  \bibinfo{pages}{1--47}.
 \newblock
-\href{https://doi.org/10.48550/arXiv.2602.16855}{doi:\nolinkurl{10.48550/arXiv.2602.16855}}
+\href{https://doi.org/10.1145/2963145}{doi:\nolinkurl{10.1145/2963145}}
+
+
+\bibitem[Xu et~al\mbox{.}(2012)]%
+        {xu2012aurasium}
+\bibfield{author}{\bibinfo{person}{Rubin Xu}, \bibinfo{person}{Hassen
+  Sa{\"i}di}, {and} \bibinfo{person}{Ross Anderson}.}
+  \bibinfo{year}{2012}\natexlab{}.
+\newblock \showarticletitle{{Aurasium}: Practical Policy Enforcement for
+  {Android} Applications}. In \bibinfo{booktitle}{\emph{Proceedings of the 21st
+  USENIX Security Symposium (USENIX Security)}}. \bibinfo{pages}{539--552}.
+\newblock
 
 
 \bibitem[Yan and Yin(2012)]%
@@ -775,24 +1286,6 @@
 \url{https://www.usenix.org/conference/usenixsecurity12/technical-sessions/presentation/yan}
 \showURL{%
 \tempurl}
-
-
-\bibitem[Ye et~al\mbox{.}(2025)]%
-        {ye2025mobileagentv3}
-\bibfield{author}{\bibinfo{person}{Jiabo Ye}, \bibinfo{person}{Xi Zhang},
-  \bibinfo{person}{Haiyang Xu}, \bibinfo{person}{Haowei Liu},
-  \bibinfo{person}{Junyang Wang}, \bibinfo{person}{Zhaoqing Zhu},
-  \bibinfo{person}{Ziwei Zheng}, \bibinfo{person}{Feiyu Gao},
-  \bibinfo{person}{Junjie Cao}, \bibinfo{person}{Zhengxi Lu},
-  \bibinfo{person}{Jitong Liao}, \bibinfo{person}{Qi Zheng},
-  \bibinfo{person}{Fei Huang}, \bibinfo{person}{Jingren Zhou}, {and}
-  \bibinfo{person}{Ming Yan}.} \bibinfo{year}{2025}\natexlab{}.
-\newblock \showarticletitle{Mobile-Agent-v3: Fundamental Agents for {GUI}
-  Automation}.
-\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2508.15144}}
-  (\bibinfo{year}{2025}).
-\newblock
-\href{https://doi.org/10.48550/arXiv.2508.15144}{doi:\nolinkurl{10.48550/arXiv.2508.15144}}
 
 
 \bibitem[Ying et~al\mbox{.}(2018)]%
@@ -818,6 +1311,18 @@
   (\bibinfo{year}{2026}).
 \newblock
 \href{https://doi.org/10.48550/arXiv.2610.16778}{doi:\nolinkurl{10.48550/arXiv.2610.16778}}
+
+
+\bibitem[Zeldovich et~al\mbox{.}(2006)]%
+        {zeldovich2006histar}
+\bibfield{author}{\bibinfo{person}{Nickolai Zeldovich}, \bibinfo{person}{Silas
+  Boyd-Wickizer}, \bibinfo{person}{Eddie Kohler}, {and} \bibinfo{person}{David
+  Mazi{\`e}res}.} \bibinfo{year}{2006}\natexlab{}.
+\newblock \showarticletitle{Making Information Flow Explicit in {HiStar}}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 7th USENIX Symposium on
+  Operating Systems Design and Implementation (OSDI)}}.
+  \bibinfo{pages}{263--278}.
+\newblock
 
 
 \bibitem[Zeng et~al\mbox{.}(2025)]%
