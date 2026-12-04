@@ -215,6 +215,7 @@ public class RedactionAccessibilityService extends AccessibilityService {
         }
         lastScan = System.currentTimeMillis();
         Set<String> found = new HashSet<String>();
+        List<AccessibilityNodeInfo> segDigitNodes = new ArrayList<AccessibilityNodeInfo>();
         try {
             List<AccessibilityWindowInfo> windows = getWindows();
             if (windows != null && !windows.isEmpty()) {
@@ -230,14 +231,35 @@ public class RedactionAccessibilityService extends AccessibilityService {
                     }
                     if (root != null) {
                         root.refresh();
-                        collect(root, found, 0);
+                        collect(root, found, segDigitNodes, 0);
                     }
                 }
             } else {
                 AccessibilityNodeInfo root = getRootInActiveWindow();
                 if (root != null && !getPackageName().contentEquals(root.getPackageName())) {
                     root.refresh();
-                    collect(root, found, 0);
+                    collect(root, found, segDigitNodes, 0);
+                }
+            }
+            if (segDigitNodes.size() >= 4 && Vault.hasActiveSecrets()) {
+                StringBuilder segConcat = new StringBuilder();
+                int minL = Integer.MAX_VALUE, minT = Integer.MAX_VALUE, maxR = 0, maxB = 0;
+                for (AccessibilityNodeInfo dn : segDigitNodes) {
+                    CharSequence dt = dn.getText();
+                    if (dt != null) {
+                        segConcat.append(dt.toString().trim());
+                    }
+                    Rect dr = new Rect();
+                    dn.getBoundsInScreen(dr);
+                    if (dr.width() > 0 && dr.height() > 0) {
+                        if (dr.left < minL) minL = dr.left;
+                        if (dr.top < minT) minT = dr.top;
+                        if (dr.right > maxR) maxR = dr.right;
+                        if (dr.bottom > maxB) maxB = dr.bottom;
+                    }
+                }
+                if (Vault.containsSecret(segConcat.toString()) && minL < maxR && minT < maxB && maxB > 88 && minT < 2360) {
+                    found.add(minL + "," + minT + "," + maxR + "," + maxB + ",1");
                 }
             }
         } catch (Throwable t) {
@@ -292,7 +314,7 @@ public class RedactionAccessibilityService extends AccessibilityService {
         }
     }
 
-    private void collect(AccessibilityNodeInfo node, Set<String> out, int depth) {
+    private void collect(AccessibilityNodeInfo node, Set<String> out, List<AccessibilityNodeInfo> segDigitNodes, int depth) {
         if (node == null || depth > 40) {
             return;
         }
@@ -313,17 +335,23 @@ public class RedactionAccessibilityService extends AccessibilityService {
                 }
             }
         }
+        CharSequence cls = node.getClassName();
+        boolean isEditable = node.isEditable() || (cls != null && cls.toString().contains("EditText"));
+        if (!sensitive && isEditable && node.isVisibleToUser() && text != null) {
+            String trimmed = text.toString().trim();
+            if (trimmed.length() == 1 && Character.isDigit(trimmed.charAt(0))) {
+                segDigitNodes.add(node);
+            }
+        }
         if (sensitive && node.isVisibleToUser()) {
             Rect r = new Rect();
             node.getBoundsInScreen(r);
             if (r.width() > 0 && r.height() > 0 && r.bottom > 88 && r.top < 2360) {
-                CharSequence cls = node.getClassName();
-                boolean isEditable = node.isEditable() || (cls != null && cls.toString().contains("EditText"));
                 out.add(r.left + "," + r.top + "," + r.right + "," + r.bottom + "," + (isEditable ? "1" : "0"));
             }
         }
         for (int i = 0; i < node.getChildCount(); i++) {
-            collect(node.getChild(i), out, depth + 1);
+            collect(node.getChild(i), out, segDigitNodes, depth + 1);
         }
     }
 

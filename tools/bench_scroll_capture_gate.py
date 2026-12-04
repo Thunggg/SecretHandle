@@ -9,6 +9,7 @@ gating waits for scroll settle + Choreographer overlay commit before screencap.
 
 from __future__ import annotations
 
+import argparse
 import io
 import json
 import pathlib
@@ -106,7 +107,45 @@ def analyze_secret_rects_coverage(img: Image.Image, rects: list[list[int]]) -> d
     }
 
 
+def run_quiescence_trials(min_wait_s: float, trials: int = 20, save_samples: bool = False) -> dict:
+    gated = []
+    gate_waits = []
+    for i in range(trials):
+        go_down = (i % 2 == 0)
+        y0, y1 = (1650, 850) if go_down else (850, 1650)
+        adb("shell", "logcat", "-c")
+        adb("shell", "input", "swipe", "540", str(y0), "540", str(y1), "350")
+        wait_ms = wait_for_scroll_quiescence(min_wait_s=min_wait_s)
+        gate_waits.append(wait_ms)
+        t0 = time.perf_counter()
+        img = screencap_img()
+        dt_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+        rects = extract_inframe_secret_rects(img)
+        st = analyze_secret_rects_coverage(img, rects)
+        st["trial"] = i + 1
+        st["gate_wait_ms"] = wait_ms
+        st["capture_ms"] = dt_ms
+        if save_samples and i in (0, 1):
+            img.save(SHOT_DIR / f"gated_{i+1:02d}.png")
+        gated.append(st)
+    exp_cnt = sum(1 for x in gated if x["any_secret_exposed"])
+    return {
+        "min_wait_ms": int(round(min_wait_s * 1000)),
+        "trials": trials,
+        "exposed_count": exp_cnt,
+        "exposed_rate": round(exp_cnt / max(1, trials), 4),
+        "mean_gate_wait_ms": round(sum(gate_waits) / max(1, len(gate_waits)), 2),
+        "mean_capture_ms": round(sum(x["capture_ms"] for x in gated) / max(1, trials), 2),
+        "mean_min_secret_mask_cov_pct": round(sum(x["min_secret_mask_cov_pct"] for x in gated) / max(1, trials), 2),
+        "trials_detail": gated,
+    }
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--sweep", nargs="+", type=int, default=None, help="Sweep min_wait_ms thresholds, e.g. 400 700 1000 2000")
+    args = parser.parse_args()
+
     adb("wait-for-device")
     adb("shell", "svc", "power", "stayon", "usb")
     adb("shell", "input", "keyevent", "224")
@@ -121,6 +160,25 @@ def main() -> None:
     time.sleep(2.0)
     adb("shell", "am", "broadcast", "-a", "com.secrethandle.b3.BENCH_SCROLL_RESET")
     time.sleep(1.0)
+
+    if args.sweep:
+        sweep_results = []
+        for ms in args.sweep:
+            adb("shell", "am", "broadcast", "-a", "com.secrethandle.b3.BENCH_SCROLL_RESET")
+            time.sleep(0.6)
+            res = run_quiescence_trials(min_wait_s=ms / 1000.0, trials=20, save_samples=False)
+            print(f"SWEEP min_wait={ms}ms -> exposed={res['exposed_count']}/20, mean_gate={res['mean_gate_wait_ms']}ms, cov={res['mean_min_secret_mask_cov_pct']}%", flush=True)
+            sweep_results.append(res)
+        sweep_out = ROOT / "output" / "physical_scroll_capture_gate_sweep.json"
+        sweep_out.write_text(json.dumps({
+            "experiment": "scroll_quiescence_threshold_sweep_a52s",
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "device": "SM-A528B",
+            "thresholds_ms": args.sweep,
+            "results": sweep_results,
+        }, indent=2), encoding="utf-8")
+        print("Saved:", sweep_out)
+        return
 
     base_img = screencap_img()
     base_rects = extract_inframe_secret_rects(base_img)
@@ -149,27 +207,10 @@ def main() -> None:
         time.sleep(0.35)
 
     time.sleep(0.8)
-    # Phase B: SDK-Bridge Scroll-Quiescence Gated Capture (n=20): wait until fling finishes & SHRedact settles
-    gated = []
-    gate_waits = []
-    for i in range(20):
-        go_down = (i % 2 == 0)
-        y0, y1 = (1650, 850) if go_down else (850, 1650)
-        adb("shell", "logcat", "-c")
-        adb("shell", "input", "swipe", "540", str(y0), "540", str(y1), "350")
-        wait_ms = wait_for_scroll_quiescence()
-        gate_waits.append(wait_ms)
-        t0 = time.perf_counter()
-        img = screencap_img()
-        dt_ms = round((time.perf_counter() - t0) * 1000.0, 2)
-        rects = extract_inframe_secret_rects(img)
-        st = analyze_secret_rects_coverage(img, rects)
-        st["trial"] = i + 1
-        st["gate_wait_ms"] = wait_ms
-        st["capture_ms"] = dt_ms
-        if i in (0, 1):
-            img.save(SHOT_DIR / f"gated_{i+1:02d}.png")
-        gated.append(st)
+    # Phase B: SDK-Bridge Scroll-Quiescence Gated Capture (n=20)
+    b_res = run_quiescence_trials(min_wait_s=0.85, trials=20, save_samples=True)
+    gated = b_res["trials_detail"]
+    gate_waits = [x["gate_wait_ms"] for x in gated]
 
     adb("shell", "am", "broadcast", "-a", "com.secrethandle.b3.BENCH_SCROLL_DUMP")
 

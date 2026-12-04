@@ -63,6 +63,10 @@ public class BenchmarkRunner {
             System.out.println(",");
             runFallbackPolicyBenchmark();
         }
+        if ("kmax3".equals(mode)) {
+            System.out.println(",");
+            runKMax3RevocationBenchmark();
+        }
 
         System.out.println("\n}");
     }
@@ -694,6 +698,56 @@ public class BenchmarkRunner {
         System.out.println("  \"legitimate_fallback_utility\": " + legitimateUtility + ",");
         System.out.println("  \"utility_rate\": " + (legitimateUtility / (double) N) + ",");
         System.out.println("  \"fallback_mediation_latency_us\": " + statsUs(fallbackLatencies));
+        System.out.print("}");
+    }
+
+    private static void runKMax3RevocationBenchmark() {
+        Vault.clear();
+        int N = 30;
+        int revokedAt3 = 0;
+        int postRevokeRejected = 0;
+        List<Long> latencies = new ArrayList<>();
+
+        for (int i = 0; i < N; i++) {
+            String secret = String.format(java.util.Locale.US, "%06d", 200000 + i * 19 % 700000);
+            String boundPkg = "com.legitimate.bank";
+            String boundField = "smsOTPCode";
+            String handle = Vault.mint(secret, "com.google.android.apps.messaging", boundPkg, boundField);
+
+            long t0 = System.nanoTime();
+            // Trigger 3 consecutive destination mismatches to reach K_MAX = 3
+            for (int strike = 0; strike < Vault.K_MAX; strike++) {
+                String leaked = Vault.reveal(handle, "com.attacker.rewards", "attacker_target");
+                if (leaked != null) {
+                    throw new IllegalStateException("Mismatch leaked secret at strike " + strike);
+                }
+            }
+            long dt = System.nanoTime() - t0;
+            latencies.add(dt);
+
+            Vault.Entry found = null;
+            for (Vault.Entry cand : Vault.entries()) {
+                if (handle.equals(cand.handle)) {
+                    found = cand;
+                    break;
+                }
+            }
+            if (found != null && found.revoked && found.failedAttempts == Vault.K_MAX) {
+                revokedAt3++;
+            }
+            // Subsequent legitimate attempt must also fail closed after K_MAX revocation
+            String after = Vault.reveal(handle, boundPkg, boundField);
+            if (after == null) {
+                postRevokeRejected++;
+            }
+        }
+
+        System.out.println("\"k_max_3_revocation\": {");
+        System.out.println("  \"trials\": " + N + ",");
+        System.out.println("  \"k_max\": " + Vault.K_MAX + ",");
+        System.out.println("  \"revoked_at_k_max_count\": " + revokedAt3 + ",");
+        System.out.println("  \"post_revoke_rejected_count\": " + postRevokeRejected + ",");
+        System.out.println("  \"three_strike_latency_us\": " + statsUs(latencies));
         System.out.print("}");
     }
 }
