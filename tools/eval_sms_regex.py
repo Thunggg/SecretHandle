@@ -302,7 +302,66 @@ def evaluate_set(name: str, otp_msgs: list[str], benign_msgs: list[str], out_pat
     print("FP:", fp_examples)
 
 
+def evaluate_uci_corpus(out_path: pathlib.Path) -> None:
+    import argparse  # noqa: F401
+    import io
+    import urllib.request
+    import zipfile
+
+    url = "https://archive.ics.uci.edu/ml/machine-learning-databases/00228/smsspamcollection.zip"
+    raw = urllib.request.urlopen(url, timeout=15).read()
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        lines = z.read("SMSSpamCollection").decode("utf-8", errors="replace").splitlines()
+    uncon_re = NUMERIC_REGEX
+    ham_total = spam_total = uncon_ham = uncon_spam = ctx_ham = ctx_spam = 0
+    for ln in lines:
+        label, _, msg = ln.partition("\t")
+        is_spam = label.strip().lower() == "spam"
+        if is_spam:
+            spam_total += 1
+        else:
+            ham_total += 1
+        if uncon_re.search(msg):
+            if is_spam:
+                uncon_spam += 1
+            else:
+                uncon_ham += 1
+        if extract_otp(msg) is not None:
+            if is_spam:
+                ctx_spam += 1
+            else:
+                ctx_ham += 1
+    total = ham_total + spam_total
+    out = {
+        "dataset": "UCI_SMS_Spam_Collection_v1",
+        "total_messages": total,
+        "ham_messages": ham_total,
+        "spam_messages": spam_total,
+        "unconstrained_numeric_regex": {
+            "ham_triggers": uncon_ham,
+            "spam_triggers": uncon_spam,
+            "total_triggers": uncon_ham + uncon_spam,
+            "fpr_all": round((uncon_ham + uncon_spam) / total, 6),
+            "fpr_ham": round(uncon_ham / ham_total, 6),
+        },
+        "context_otp_regex": {
+            "ham_triggers": ctx_ham,
+            "spam_triggers": ctx_spam,
+            "total_triggers": ctx_ham + ctx_spam,
+            "fpr_all": round((ctx_ham + ctx_spam) / total, 6),
+            "fpr_ham": round(ctx_ham / ham_total, 6),
+        },
+    }
+    out_path.write_text(json.dumps(out, indent=2), encoding="utf-8")
+    print("=== uci_5574 ===", json.dumps(out, indent=2))
+
+
 def main() -> None:
+    import sys
+
+    if "--uci" in sys.argv[1:]:
+        evaluate_uci_corpus(pathlib.Path("output/sms_regex_uci_5574_eval.json"))
+        return
     evaluate_set(
         "dev_100msg",
         OTP_MESSAGES,

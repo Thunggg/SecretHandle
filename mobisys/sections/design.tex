@@ -6,7 +6,7 @@ A \emph{secret handle} is an unforgeable capability object minted by the OS at t
 \subsection{Dual-Tier Scope: Upstream AOSP vs.\ Stock Android~14 Broker}
 \label{sec:aosp_vs_stock}
 
-Table~\ref{tab:aosp_vs_stock} distinguishes up front between our upstream AOSP \texttt{system\_server} design and our evaluated zero-root stock Android~14 prototype (\texttt{b3secrethandle.apk}, App.~\ref{sec:artifact}). Because API~34 predates Android~15's system OTP classifier~\cite{android15privacy} and lacks in-tree \texttt{InputDispatcher} hooks, \texttt{b3secrethandle.apk} instantiates notification OTP extraction, sensitive clipboard mediation, overlay redaction, and \texttt{AndroidKeyStore}-sealed vault resolution as an isolated broker APK paired with an unprivileged agent UID, whereas CredMgr/Wallet hooks and compositor-level redaction belong to the upstream AOSP tier.
+Table~\ref{tab:aosp_vs_stock} distinguishes our evaluated zero-root stock Android~14 broker (\texttt{b3secrethandle.apk}, App.~\ref{sec:artifact}) from our upstream AOSP \texttt{system\_server} design blueprint. Because API~34 predates Android~15's system OTP classifier~\cite{android15privacy} and lacks in-tree \texttt{InputDispatcher} hooks, \texttt{b3secrethandle.apk} instantiates notification OTP extraction, sensitive clipboard mediation, overlay redaction, and \texttt{AndroidKeyStore}-sealed vault resolution as an isolated broker APK paired with an unprivileged agent UID; the AOSP \texttt{system\_server} tier (plus CredMgr/Wallet hooks and compositor redaction) is an unimplemented reference blueprint.
 
 \begin{table}[t]
 \centering
@@ -21,14 +21,14 @@ Mech. & Upstream AOSP & Stock Android~14 APK & Broker Validity \\
 \midrule
 Mint & System OTP classifier, CredMgr, Wallet & Notification regex + clipboard; CredMgr/Wallet arch. & Ass.~\ref{ass:source}: 1.00 rec./0.00 FPR regex \\
 Target & \texttt{WMS}/\texttt{ViewRootImpl} & \texttt{AccessibilityNodeInfo} via bridge & Ass.~\ref{ass:identity}: native exact; WebView closed \\
-Inject & Private \texttt{InputDispatcher} & \texttt{ACTION\_SET\_TEXT} + event filter & Thm.~\ref{thm:confinement}, Prop.~\ref{prop:singleuse}--\ref{prop:expiry} exact \\
+Inject & Private \texttt{InputDispatcher} & \texttt{ACTION\_SET\_TEXT} + event filter & Prop.~\ref{prop:singleuse}--\ref{prop:expiry} exact; stock TOCTOU \\
 Redact & Compositor + system node & \texttt{ACCESSIBILITY\_OVERLAY}; \texttt{FLAG\_SECURE} & Thm.~\ref{thm:nd}: $+2.14\,\text{s}$ scroll gate \\
-Key/Mem & \texttt{mlock()}/\texttt{bzero} + KeyMint & \texttt{Vault} + KeyStore AES-256-GCM & Thm.~\ref{thm:unforgeability} exact (JVM GC noted) \\
+Key/Mem & \texttt{mlock()}/\texttt{bzero} + KeyMint & 24-bit alias $\rightarrow$ \texttt{Vault} AES-GCM ($k_{\max}{=}3$) & Alias lookup ($2^{24}$, $k_{\max}{=}3$) $\rightarrow$ TEE Vault \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\paragraph{Architecture.} In our upstream AOSP design, four components sit inside \texttt{system\_server}; in our evaluated stock Android~14 prototype, \texttt{b3secrethandle.apk} instantiates notification OTP (regex) and clipboard brokering, overlay redaction, and vault resolution (\S\ref{sec:aosp_vs_stock}, Table~\ref{tab:aosp_vs_stock}):
+\paragraph{Architecture.} In our upstream AOSP blueprint, four components sit inside \texttt{system\_server}; in our evaluated stock Android~14 broker, \texttt{b3secrethandle.apk} instantiates notification OTP (regex) and clipboard brokering, overlay redaction, and TEE-sealed vault resolution (\S\ref{sec:aosp_vs_stock}, Table~\ref{tab:aosp_vs_stock}):
 \begin{itemize}[leftmargin=*]
   \item \textbf{Handle mint} (new system service): hooks the OTP pipeline, Credential Manager, clipboard, and wallet to mint typed, bound, unforgeable handles; keys live in hardware-backed storage.
   \item \textbf{Resolver} (input-dispatch / accessibility action path): on \Enter(handle), authenticates the handle, checks the target node's package/origin/field class against the binding, injects the value, and enforces use count and TTL under a reservation lock.

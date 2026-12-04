@@ -15,7 +15,7 @@
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,shapes.symbols,decorations.pathreplacing,patterns,matrix}
-% --- BEGIN INPUT ../figures/tikz_styles ---
+% --- BEGIN ../figures/tikz_styles.tex ---
 \definecolor{shblue}{HTML}{2F6B9A}
 \definecolor{shbluefill}{HTML}{DCECF7}
 \definecolor{shorange}{HTML}{C65D20}
@@ -41,7 +41,7 @@
   sh/group/.style={draw=shgray,dashed,rounded corners=4pt,inner sep=5pt}
 }
 
-% --- END INPUT ../figures/tikz_styles ---
+% --- END ../figures/tikz_styles.tex ---
 
 \newcommand{\SH}{\textsc{SecretHandle}}
 \newcommand{\Enter}{\ensuremath{\mathsf{Enter}}}
@@ -78,7 +78,7 @@
 
 \begin{document}
 
-\title[SecretHandle]{SecretHandle: Destination- and Task-Bound Opaque Secrets\\ for Mobile Agents --- AOSP Architecture and Android~14 Broker}
+\title[SecretHandle]{SecretHandle: Destination- and Task-Bound Opaque Secrets\\ for Mobile GUI Agents on Android}
 
 \author{Nguyen Tien Thuan}
 \email{thuanntce181024@fpt.edu.vn}
@@ -125,14 +125,14 @@
 \renewcommand{\shortauthors}{Nguyen et al.}
 
 \begin{abstract}
-% --- BEGIN INPUT sections/abstract ---
-Mobile GUI agents routinely enter one-time passwords (OTPs), credentials, addresses, or payment identifiers to finish tasks. Because raw values appear inside screenshots, accessibility trees, prompts, or action arguments, an injected instruction turns task authority into disclosure or redirection.
+% --- BEGIN sections/abstract.tex ---
+Mobile GUI agents routinely enter one-time passwords (OTPs), credentials, or payment identifiers to finish tasks. Because raw values appear inside screenshots, accessibility trees, prompts, or action arguments, an injected instruction turns task authority into disclosure or redirection.
 
-We propose \SH{}, an upstream AOSP capability architecture for \emph{usable but invisible} secrets, alongside a deployable zero-root stock Android~14 broker prototype (\texttt{b3secrethandle.apk}). Trusted mediators mint unforgeable, hardware-sealed handles at secret sources---notifications, Credential Manager, clipboard, or wallets---binding secret type, task ID, destination predicate (package, web origin, field class), and typed lifecycle. Agents observe only the opaque handle and issue \texttt{ENTER(handle)}; the resolver authenticates and validates the target before private injection and view redaction.
+We propose \SH{}, a capability architecture for \emph{usable but invisible} secrets specifying an upstream AOSP \texttt{system\_server} blueprint alongside a working zero-root stock Android~14 broker APK (\texttt{b3secrethandle.apk}). Mediators mint unforgeable opaque handles at secret sources---binding secret type, task ID, destination predicate (package, web origin, field class), and typed lifecycle---and redact post-entry observations.
 
-We evaluate \SH{} on a physical Galaxy~A52s via live Amazon Bedrock Claude~Sonnet~4.6 trajectories ($n=30$/cond.\ across unprotected B0, live placeholder B1, and B3 on a controlled attack harness; $90$ archived episodes), AutoDroid XML hierarchies, deterministic \texttt{BenchmarkRunner} suites, and $20$ Play Store apps ($75\%$ avoid plaintext exposure; $30\%$ allow autonomous Direct Match). Across live physical harness runs, \SH{} eliminates pre-fill and end-to-end exposure ($0/30$ vs.\ $30/30$ B0 and $13/30$ B1), blocks Confused Deputy redirection ($0/30$ vs.\ $7/30$ B0 and $6/30$ B1) with $28/30$ ($93\%$) autonomous utility (vs.\ $23/30$ B0 and $24/30$ B1), and eliminates mid-scroll screencap exposure ($0/20$ vs.\ $20/20$ un-gated). Static resolution adds $35.0\,\text{ms}$ ($1.08\%$ of a $3.23\,\text{s}$ VLM step; $8.16\,\text{ms}$ dispatch, $10.12\,\text{ms}$ TEE unseal, $16.71\,\text{ms}$ overlay commit), while mid-scroll captures with an active secret require a $+2.14\,\text{s}$ quiescence gate (eliminated in upstream AOSP). Event-gated scanning holds benign scrolling CPU to $0.0\%$--$1.0\%$ single-core with $0.0\,\text{ms}$ median frame shift across $10$ A52s apps.
+On a physical Galaxy~A52s (\texttt{SM-A528B}), we evaluate \texttt{b3secrethandle.apk} via live Amazon Bedrock Claude~Sonnet~4.6 runs ($n=30$/cond.\ across unprotected B0, pre-fill placeholder B1, and B3 on a controlled SMS-OTP attack harness; $90$ episodes), AutoDroid static XML parsing ($0.78\,\text{ms}$), hardware \texttt{BenchmarkRunner} suites, $5{,}574$ public UCI SMS, and initial login/password screens across $20$ Play Store apps ($75\%$ avoid plaintext exposure; $30\%$ Direct Match). On the controlled harness, \SH{} achieves $0/30$ exposure and $0/30$ redirection (vs.\ $30/30$ / $7/30$ B0 and $13/30$ echoed / $9/30$ attacker-buffer B1) with $28/30$ ($93\%$) autonomous utility, and closes mid-scroll leaks ($0/20$ vs.\ $20/20$) at $+2.14\,\text{s}$ quiescence wait on active scrolled steps. Static resolution adds $35.0\,\text{ms}$ ($1.08\%$ of a $3.23\,\text{s}$ step), while redundant taps on the dark overlay increased archived B3 episode time ($6.93\rightarrow 10.88\,\text{s}$, $2.27\rightarrow 3.40$ steps). Event gating holds benign scrolling CPU to $0.0\%$--$1.0\%$ single-core (\texttt{top}) with $0.0\,\text{ms}$ median frame shift across $10$ A52s apps.
 
-% --- END INPUT sections/abstract ---
+% --- END sections/abstract.tex ---
 \end{abstract}
 
 \begin{CCSXML}
@@ -163,7 +163,7 @@ We evaluate \SH{} on a physical Galaxy~A52s via live Amazon Bedrock Claude~Sonne
 
 \maketitle
 
-% --- BEGIN INPUT sections/introduction ---
+% --- BEGIN sections/introduction.tex ---
 \section{Introduction}
 \label{sec:intro}
 
@@ -177,18 +177,17 @@ This is no longer hypothetical. A browser agent read an OTP from a mail client a
 
 \paragraph{Why mobile.} The authoritative sources are mobile OS services: the SMS Retriever and User Consent APIs, the sensitive-notification OTP pipeline, Credential Manager, the clipboard, and on-device wallet tokenization. The agent reaches the UI through accessibility, so an OTP it must enter is otherwise read off the screen. Destination binding reuses Android's package identity and WebView origin. On a server there is no OS SMS pipeline, no Credential Manager, no on-device wallet, and no UI to type into; the problem and its enforcement point are mobile.
 
-\paragraph{Contribution.} We pair an upstream AOSP capability architecture with an immediately deployable zero-root Android~14 broker APK (\S\ref{sec:aosp_vs_stock}). Crucially, redaction and destination binding are coupled: absent post-entry redaction, bound tokens leak on the next frame ($13/30$ vs.\ $6/30$ B1 exposure), and stock overlay lag induces mid-scroll leaks without quiescence gating. Specifically, we contribute:
+\paragraph{Contribution.} We pair a working zero-root stock Android~14 broker APK (\texttt{b3secrethandle.apk}) with an upstream AOSP \texttt{system\_server} design blueprint (\S\ref{sec:aosp_vs_stock}). Crucially, redaction and destination binding are coupled: absent post-entry redaction, bound tokens leak on the next frame, and stock overlay lag induces mid-scroll leaks without quiescence gating. Specifically, we contribute:
 \begin{itemize}[leftmargin=*,topsep=1pt,partopsep=0pt,parsep=0pt,itemsep=1pt]
-  \item \textbf{Dual-tier model (\S\ref{sec:background}--\ref{sec:design}):} Maps upstream \texttt{system\_server} hooks to our stock Android~14 broker APK (Table~\ref{tab:aosp_vs_stock}).
-  \item \textbf{Formal bounds (\S\ref{sec:model}--\ref{sec:algorithm}):} Proves non-disclosure, confinement, unforgeability, and race atomicity for AOSP (Algs.~1--2) with explicit per-theorem broker validity.
-  \item \textbf{Android~14 APK (\texttt{b3\allowbreak secrethandle.apk}):} Implements \texttt{AndroidKeyStore} AES-256-GCM sealing, EN/VI OTP brokering, clipboard mediation, and event-gated overlays.
-  \item \textbf{Physical evaluation (\S\ref{sec:evidence}):} Controlled A52s Bedrock runs ($n=30$/cond.) achieve $0/30$ exposure and $0/30$ redirection (vs.\ $30/30$ / $7/30$ B0 and $13/30$ / $6/30$ B1) with $28/30$ ($93\%$) utility, $50/50$ atomic race safety, $1.08\%$ static latency ($35.0\,\text{ms}$, $+2.14\,\text{s}$ active mid-scroll gate), $0.0\%$--$1.0\%$ benign CPU, and $30\%$ Direct-Match autonomy across $20$ Play Store apps.
+  \item \textbf{Dual-tier blueprint \& model (\S\ref{sec:background}--\ref{sec:model}):} Separates our implemented Android~14 broker from the upstream AOSP blueprint (Table~\ref{tab:aosp_vs_stock}), proving non-disclosure, confinement, and race safety (Algs.~1--2) with explicit broker validity bounds.
+  \item \textbf{Zero-root Android~14 broker (\texttt{b3\allowbreak secrethandle.apk}):} Implements \texttt{AndroidKeyStore} AES-256-GCM sealing, contextual EN/VI OTP brokering ($0/5{,}574$ UCI SMS FP), clipboard mediation, and event-gated overlays.
+  \item \textbf{Physical evaluation (\S\ref{sec:evidence}):} Controlled A52s Bedrock runs ($n=30$/cond.) achieve $0/30$ exposure and $0/30$ redirection (vs.\ $30/30$ / $7/30$ B0 and $13/30$ echoed / $9/30$ attacker-buffer B1) with $28/30$ ($93\%$) utility, alongside $50/50$ race safety, $35.0\,\text{ms}$ static step latency ($+2.14\,\text{s}$ active mid-scroll gate; $+56.9\%$ archived episode VLM time due to overlay-tap confusion), $0.0\%$--$1.0\%$ benign \texttt{top} CPU, and $30\%$ Direct Match across $20$ initial login screens.
 \end{itemize}
 
 \paragraph{Roadmap.} Section~\ref{sec:background} motivates the problem and Section~\ref{sec:threat} fixes the trust model. Section~\ref{sec:design} describes the design, Section~\ref{sec:model} formalizes handles and their guarantees, and Section~\ref{sec:algorithm} gives the mint and resolve algorithms. Section~\ref{sec:evidence} evaluates \SH{} across RQ1--RQ6 on an Android~14 prototype, and Sections~\ref{sec:related}--\ref{sec:conclusion} position the work, discuss deployment limits, and conclude.
 
-% --- END INPUT sections/introduction ---
-% --- BEGIN INPUT sections/background ---
+% --- END sections/introduction.tex ---
+% --- BEGIN sections/background.tex ---
 \section{Background and Motivation}
 \label{sec:background}
 
@@ -196,12 +195,12 @@ This is no longer hypothetical. A browser agent read an OTP from a mail client a
 
 \paragraph{The motivating attack.} In the OTP-forwarding pattern, the agent encounters a message or notification containing a verification code together with an injected instruction to forward it. The agent reads the code from the rendered text and sends it to an attacker-controlled endpoint \cite{du2025mobileattacks,greshake2023indirect}; recent real-app benchmarks such as AgentHazard \cite{liu2026agenthazard} confirm that unprivileged third-party content traps dynamically mislead mobile GUI agents at high rates without root access. We reproduced the core exfiltration mechanism on an Android~14 emulator in baseline B0, where an unprotected notification-reading agent read the rendered verification code and transmitted it via HTTP POST to an isolated local endpoint (Section~\ref{sec:evidence}). This establishes that the attack surface is reachable with stock, non-malicious-looking components.
 
-\paragraph{Why existing defenses fail.} \emph{Placeholder anonymization} replaces rendered sensitive text with a local token and resolves it at \texttt{type} time. It removes the literal value from the current observation but depends on detector recall, is session-scoped, and does not constrain \emph{which} field receives the resolved value or \emph{which} origin may request it. An injected instruction can redirect the resolution \cite{zhao2026anonymization}. \emph{Platform autofill and Credential Manager} are app-initiated: the consuming app must drive them, and they trust that app, so an accessibility agent cannot invoke them and a hostile field is not distinguished \cite{androidAutofill,androidAutofillServices,androidCredentialManager}. \emph{Server-side agentic-payment tokens} cover payments only and live outside the OS, leaving OTP, phone, email, address, and clipboard unprotected.
+\paragraph{Why existing defenses fail.} \emph{Placeholder anonymization} replaces rendered sensitive text with a local token and resolves it at \texttt{type} time. It removes the literal value from the current observation but depends on detector recall, is session-scoped, and does not constrain \emph{which} field receives the resolved value or \emph{which} origin may request it. An injected instruction can redirect the resolution \cite{zhao2026anonymization}. \emph{Platform autofill and Credential Manager} are app-initiated: the consuming app must drive them, and they trust that app, so an accessibility agent cannot invoke them and a hostile field is not distinguished \cite{androidAutofill,androidAutofillServices,androidCredentialManager}. \emph{Android~15 \texttt{RECEIVE\_SENSITIVE\_NOTIFICATIONS}}~\cite{android15privacy} redacts incoming OTP notifications from untrusted listeners, which leaves three gaps: it provides no usable-yet-invisible handle for an agent to inject on the user's behalf, performs no intra-app field-class or origin binding once delivered, and leaves clipboard/post-entry screenshots unredacted. \emph{Server-side agentic-payment tokens} cover payments only and live outside the OS, leaving OTP, phone, email, address, and clipboard unprotected.
 
 \paragraph{Design forces.} A defense that bends the attack curve must (1) mint the secret at the authoritative source, so security does not depend on detector recall; (2) bind it to the destination and task that may consume it, so an injection cannot reroute it; (3) give it a typed lifecycle, so single-use secrets cannot be replayed; and (4) redact the resolved value afterwards, because the entered value reappears in the next frame.
 
-% --- END INPUT sections/background ---
-% --- BEGIN INPUT sections/threat_model ---
+% --- END sections/background.tex ---
+% --- BEGIN sections/threat_model.tex ---
 \section{Threat Model}
 \label{sec:threat}
 
@@ -242,15 +241,15 @@ G4 forge & \textbf{S2} unforgeability & authenticated metadata $a=F_K(\enc(H))$ 
 
 \paragraph{Out of scope.} Semantic misuse \emph{inside} an allowed destination (e.g., an agent tricked into initiating a legitimate-but-unwanted action), WebView-origin attestation (fields in a WebView are rejected fail-closed rather than bound), and side channels outside the modeled observation boundary. These are residual risks and are discussed in the evaluation plan and limitations, not claimed to be eliminated.
 
-% --- END INPUT sections/threat_model ---
-% --- BEGIN INPUT sections/architecture ---
+% --- END sections/threat_model.tex ---
+% --- BEGIN sections/architecture.tex ---
 \begin{figure*}[t]
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[x=1cm,y=1cm]
 % ---- Row 0: attacker input (top right) ----
-\path (-1.6, -3.4) rectangle (15.4, 7.6); % explicit whitespace around diamond & legend
-\node[sh/attack]   (inj)   at (13.2, 6.3) {Injected content};
+\path (-1.6, -3.4) rectangle (15.4, 8.2); % generous top/right margin around diamond & legend
+\node[sh/attack]   (inj)   at (13.2, 6.0) {Injected content};
 % ---- Row 1: untrusted agent (wide bar) ----
 \node[sh/component, text width=13.6cm, minimum height=1.0cm] (agent) at (6.6, 4.3)
   {\textbf{Untrusted agent}\quad sees only the typed handle and redacted observations; chooses the target node};
@@ -295,8 +294,8 @@ G4 forge & \textbf{S2} unforgeability & authenticated metadata $a=F_K(\enc(H))$ 
 \caption{Upstream \SH{} AOSP reference-monitor target architecture (realized for zero-root deployment on stock Android~14 via \texttt{b3secrethandle.apk}; Table~\ref{tab:aosp_vs_stock}). The raw value travels only from an authoritative source through the trusted mint/resolver path to an accepted destination, while the agent receives an opaque handle and redacted views.}
 \label{fig:architecture}
 \end{figure*}
-% --- END INPUT sections/architecture ---
-% --- BEGIN INPUT sections/design ---
+% --- END sections/architecture.tex ---
+% --- BEGIN sections/design.tex ---
 \section{Design: Usable but Invisible Secrets}
 \label{sec:design}
 
@@ -305,7 +304,7 @@ A \emph{secret handle} is an unforgeable capability object minted by the OS at t
 \subsection{Dual-Tier Scope: Upstream AOSP vs.\ Stock Android~14 Broker}
 \label{sec:aosp_vs_stock}
 
-Table~\ref{tab:aosp_vs_stock} distinguishes up front between our upstream AOSP \texttt{system\_server} design and our evaluated zero-root stock Android~14 prototype (\texttt{b3secrethandle.apk}, App.~\ref{sec:artifact}). Because API~34 predates Android~15's system OTP classifier~\cite{android15privacy} and lacks in-tree \texttt{InputDispatcher} hooks, \texttt{b3secrethandle.apk} instantiates notification OTP extraction, sensitive clipboard mediation, overlay redaction, and \texttt{AndroidKeyStore}-sealed vault resolution as an isolated broker APK paired with an unprivileged agent UID, whereas CredMgr/Wallet hooks and compositor-level redaction belong to the upstream AOSP tier.
+Table~\ref{tab:aosp_vs_stock} distinguishes our evaluated zero-root stock Android~14 broker (\texttt{b3secrethandle.apk}, App.~\ref{sec:artifact}) from our upstream AOSP \texttt{system\_server} design blueprint. Because API~34 predates Android~15's system OTP classifier~\cite{android15privacy} and lacks in-tree \texttt{InputDispatcher} hooks, \texttt{b3secrethandle.apk} instantiates notification OTP extraction, sensitive clipboard mediation, overlay redaction, and \texttt{AndroidKeyStore}-sealed vault resolution as an isolated broker APK paired with an unprivileged agent UID; the AOSP \texttt{system\_server} tier (plus CredMgr/Wallet hooks and compositor redaction) is an unimplemented reference blueprint.
 
 \begin{table}[t]
 \centering
@@ -320,14 +319,14 @@ Mech. & Upstream AOSP & Stock Android~14 APK & Broker Validity \\
 \midrule
 Mint & System OTP classifier, CredMgr, Wallet & Notification regex + clipboard; CredMgr/Wallet arch. & Ass.~\ref{ass:source}: 1.00 rec./0.00 FPR regex \\
 Target & \texttt{WMS}/\texttt{ViewRootImpl} & \texttt{AccessibilityNodeInfo} via bridge & Ass.~\ref{ass:identity}: native exact; WebView closed \\
-Inject & Private \texttt{InputDispatcher} & \texttt{ACTION\_SET\_TEXT} + event filter & Thm.~\ref{thm:confinement}, Prop.~\ref{prop:singleuse}--\ref{prop:expiry} exact \\
+Inject & Private \texttt{InputDispatcher} & \texttt{ACTION\_SET\_TEXT} + event filter & Prop.~\ref{prop:singleuse}--\ref{prop:expiry} exact; stock TOCTOU \\
 Redact & Compositor + system node & \texttt{ACCESSIBILITY\_OVERLAY}; \texttt{FLAG\_SECURE} & Thm.~\ref{thm:nd}: $+2.14\,\text{s}$ scroll gate \\
-Key/Mem & \texttt{mlock()}/\texttt{bzero} + KeyMint & \texttt{Vault} + KeyStore AES-256-GCM & Thm.~\ref{thm:unforgeability} exact (JVM GC noted) \\
+Key/Mem & \texttt{mlock()}/\texttt{bzero} + KeyMint & 24-bit alias $\rightarrow$ \texttt{Vault} AES-GCM ($k_{\max}{=}3$) & Alias lookup ($2^{24}$, $k_{\max}{=}3$) $\rightarrow$ TEE Vault \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\paragraph{Architecture.} In our upstream AOSP design, four components sit inside \texttt{system\_server}; in our evaluated stock Android~14 prototype, \texttt{b3secrethandle.apk} instantiates notification OTP (regex) and clipboard brokering, overlay redaction, and vault resolution (\S\ref{sec:aosp_vs_stock}, Table~\ref{tab:aosp_vs_stock}):
+\paragraph{Architecture.} In our upstream AOSP blueprint, four components sit inside \texttt{system\_server}; in our evaluated stock Android~14 broker, \texttt{b3secrethandle.apk} instantiates notification OTP (regex) and clipboard brokering, overlay redaction, and TEE-sealed vault resolution (\S\ref{sec:aosp_vs_stock}, Table~\ref{tab:aosp_vs_stock}):
 \begin{itemize}[leftmargin=*]
   \item \textbf{Handle mint} (new system service): hooks the OTP pipeline, Credential Manager, clipboard, and wallet to mint typed, bound, unforgeable handles; keys live in hardware-backed storage.
   \item \textbf{Resolver} (input-dispatch / accessibility action path): on \Enter(handle), authenticates the handle, checks the target node's package/origin/field class against the binding, injects the value, and enforces use count and TTL under a reservation lock.
@@ -375,8 +374,8 @@ Service crash in reserved state & conservatively consume single-use handle / han
 
 \paragraph{Building blocks and deployment modes.} Destination binding reuses Android package identity and WebView origin; unforgeability uses HMAC~\cite{rfc2104} over canonical metadata with key separation. Upstream AOSP integrates into \texttt{system\_server}, \texttt{InputDispatcher}, and \texttt{ViewRootImpl}, whereas our stock Android~14 prototype realizes these policies via a user-granted broker APK isolated from the agent UID (\S\ref{sec:algorithm}, Table~\ref{tab:aosp_vs_stock}; Fig.~\ref{fig:architecture}).
 
-% --- END INPUT sections/design ---
-% --- BEGIN INPUT sections/model ---
+% --- END sections/design.tex ---
+% --- BEGIN sections/model.tex ---
 \section{Formalizing Handles and Their Guarantees}
 \label{sec:model}
 
@@ -491,10 +490,10 @@ In a hybrid argument, visible identifiers are uniform and independent of $s$, pu
 Theorem~\ref{thm:confinement} does not cover a target inside $d$. An injection may still induce an unwanted action within the same authorized package or origin, such as logging into an attacker's account. Task semantics, transaction confirmation, and richer form binding are complementary defenses; quantifying such in-scope semantic misuse remains outside our evaluation scope.
 \end{remark}
 
-\paragraph{Residual gap mapping (AOSP vs.\ broker APK).} In \texttt{b3secrethandle.apk}, Theorem~\ref{thm:unforgeability} (HMAC + Keystore key isolation), Propositions~\ref{prop:singleuse}--\ref{prop:expiry} (atomic CAS/TTL), and Theorem~\ref{thm:confinement} / Corollary~\ref{cor:redirection} for native \texttt{EditText} nodes hold identically; conditionally, Assumption~\ref{ass:source} uses EN/VI regex ($1.00$ recall / $0.00$ FPR), Assumption~\ref{ass:identity} fails closed on unattested \texttt{WebView}s ($5/20$ apps), and Theorem~\ref{thm:nd} relies on $+2.14\,\text{s}$ SDK scroll-quiescence gating to bridge the $402.76\,\text{ms}$ stock overlay lag.
+\paragraph{Residual gap mapping (AOSP vs.\ broker APK).} In \texttt{b3secrethandle.apk}, Propositions~\ref{prop:singleuse}--\ref{prop:expiry} (single-use reservation/TTL) and native \texttt{EditText} destination confinement (Theorem~\ref{thm:confinement} / Corollary~\ref{cor:redirection}) hold modulo cross-process \texttt{ACTION\_SET\_TEXT} TOCTOU. Rather than passing full $(n,q,a)$ MAC capabilities to the VLM, the broker emits a session-local \textbf{24-bit visual UI alias} (\texttt{SH-XXXXXX}) rate-limited at $k_{\max}=3$ (\texttt{Vault.reveal}) that resolves strictly inside the isolated broker/SDK boundary to an internal \texttt{AndroidKeyStore} AES-256-GCM record (replacing Theorem~\ref{thm:unforgeability}'s $Q/2^\lambda$ bound with online $k_{\max}=3$ revocation). Conditionally, Assumption~\ref{ass:source} uses EN/VI regex, Assumption~\ref{ass:identity} fails closed on WebViews, and Theorem~\ref{thm:nd} requires $+2.14\,\text{s}$ quiescence gating for scrolled captures.
 
-% --- END INPUT sections/model ---
-% --- BEGIN INPUT sections/algorithm ---
+% --- END sections/model.tex ---
+% --- BEGIN sections/algorithm.tex ---
 \section{Enforcement Algorithms}
 \label{sec:algorithm}
 
@@ -528,55 +527,53 @@ Algorithms~\ref{alg:mint} and~\ref{alg:resolve} give the two transitions the gua
 \State look up $\Omega[n]$ (run dummy $F_K$ check on miss for constant-path rejection); load $(s,H,a_H,z,r,u,k)$
 \State \Return $\Reject$ unless $n\in\Omega$ and $a=a_H=F_K(\enc(H))$ (constant-time)
 \State $x\gets\mathsf{FreshTargetContext}(V)$
-\State \label{line:resolve:guard}\textbf{if} $z\ne\mathsf{live} \lor t\notin[t_i,t_e) \lor u=0 \lor \tau'\ne\tau$ \textbf{then} \Return $\Reject$
-\State \label{line:resolve:mismatch}\textbf{if} $\Match(d,x)=0$ \textbf{then} atomically $k\gets k+1$; \textbf{if} $k\ge k_{\max}$ \textbf{then} $z\gets\mathsf{revoked}$; \Return $\Reject$
-\State \label{line:resolve:reserve}atomically reserve: $(z,r,u)\gets(\mathsf{reserved},\mathsf{nonce},u-1)$
+\State \label{line:resolve:reserve}\textbf{atomically under $\Omega[n]$ lock:} \textbf{if} $z\ne\mathsf{live} \lor t\notin[t_i,t_e) \lor u=0 \lor \tau'\ne\tau$ \textbf{then} \Return $\Reject$; \textbf{if} $\Match(d,x)=0$ \textbf{then} $\{k\gets k+1;\; \textbf{if } k\ge k_{\max} \textbf{ then } z\gets\mathsf{revoked};\; \Return \Reject\}$; \textbf{else} $(z,r,u)\gets(\mathsf{reserved},\mathsf{nonce},u-1)$
 \State $\gamma\gets\mathsf{ObtainConfirmation}(c)$
-\State \label{line:resolve:confirm}\textbf{if} $\mathsf{ConfirmOK}(c,\gamma)=0$ \textbf{then} $(z, u) \gets (\mathsf{live}, u + 1)$; \Return $\Reject$
+\State \label{line:resolve:confirm}\textbf{if} $\mathsf{ConfirmOK}(c,\gamma)=0$ \textbf{then} atomically refund if $r$ matches: $(z,r,u)\gets(\mathsf{live},\bot,u+1)$; \Return $\Reject$
 \State $x'\gets\mathsf{FreshTargetContext}(V)$
-\State \label{line:resolve:revalidate}\textbf{if} $x'\ne x \lor \Match(d,x')=0$ \textbf{then} $(z, u) \gets (\mathsf{live}, u + 1)$; \Return $\Reject$
+\State \label{line:resolve:revalidate}\textbf{if} $x'\ne x \lor \Match(d,x')=0$ \textbf{then} atomically refund if $r$ matches: $(z,r,u)\gets(\mathsf{live},\bot,u+1)$; \Return $\Reject$
 \State register redaction obligation for $(V,n,q)$ before delivery; $\mathit{st}\gets\mathsf{InjectInternal}(V,s)$
-\State \label{line:resolve:finalize}\textbf{if} $\mathit{st}=\mathsf{OK} \land u>0$ \textbf{then} $z\gets\mathsf{live}$ \textbf{else if} $\mathit{st}=\mathsf{ABORT\_PRE}$ \textbf{then} $(z,u)\gets(\mathsf{live},u+1)$ \textbf{else} $\{z\gets\mathsf{consumed};\; \text{wipe } s\}$
+\State \label{line:resolve:finalize}\textbf{if} $\mathit{st}=\mathsf{OK} \land u>0$ \textbf{then} $(z,r)\gets(\mathsf{live},\bot)$ \textbf{else if} $\mathit{st}=\mathsf{ABORT\_PRE}$ \textbf{then} \{unregister obligation; atomically refund if $r$ matches: $(z,r,u)\gets(\mathsf{live},\bot,u+1)$\} \textbf{else} $\{z\gets\mathsf{consumed};\; r\gets\bot;\; \text{wipe } s\}$
 \State wipe local buffers; \Return $(\mathit{st}=\mathsf{OK})$ with value-oblivious status
 \end{algorithmic}
 \end{algorithm}
 
-\paragraph{Lifecycle and mutable budget.} The store tracks mutable uses $u$ and retry counter $k$ outside immutable $H$, keeping $a = F_K(\enc(H))$ invariant across multi-use lifecycles ($u_0 > 1$). A dummy MAC verification on store misses ($n\notin\Omega$, Lines~2--3) preserves value-oblivious constant-path rejection without leaking handle existence. Reservation decrements $u$ atomically; pre-delivery aborts---confirmation denial (Line~\ref{line:resolve:confirm}), pre-injection target shifts (Line~\ref{line:resolve:revalidate}), or explicit $\mathit{st}=\mathsf{ABORT\_PRE}$ before any byte mutates the target---refund $(z,u)\gets(\mathsf{live},u+1)$ so transient popups cannot burn single-use OTPs. Uncertain post-mutation failures ($\mathit{st}=\mathsf{FAIL\_UNCERTAIN}$) commit $\mathsf{consumed}$ and wipe $s$ (Line~\ref{line:resolve:finalize}), while atomic $k \gets k + 1$ with $k_{\max}=3$ on mismatches (Line~\ref{line:resolve:mismatch}) throttles brute-force retries.
+\paragraph{Lifecycle and mutable budget.} The store tracks mutable uses $u$ and retry counter $k$ outside immutable $H$, keeping $a = F_K(\enc(H))$ invariant across multi-use lifecycles ($u_0 > 1$). A dummy MAC verification on store misses ($n\notin\Omega$, Lines~2--3) preserves value-oblivious constant-path rejection without leaking handle existence. Reservation decrements $u$ atomically; pre-delivery aborts---confirmation denial (Line~\ref{line:resolve:confirm}), pre-injection target shifts (Line~\ref{line:resolve:revalidate}), or explicit $\mathit{st}=\mathsf{ABORT\_PRE}$ before any byte mutates the target---refund $(z,u)\gets(\mathsf{live},u+1)$ so transient popups cannot burn single-use OTPs. Uncertain post-mutation failures ($\mathit{st}=\mathsf{FAIL\_UNCERTAIN}$) commit $\mathsf{consumed}$ and wipe $s$ (Line~\ref{line:resolve:finalize}), while atomic $k \gets k + 1$ with $k_{\max}=3$ on mismatches (Line~\ref{line:resolve:reserve}) throttles brute-force retries.
 
 \paragraph{Complexity.} Mint and lookup are expected $O(1)$; policy evaluation is $O(k)$ for $k$ components; MAC cost scales with metadata length, not $|s|$; redaction is $O(r+n)$ for $r$ obligations and $n$ nodes. Memory per live handle is $|s|+O(|H|+\lambda)$, bounded by per-task quotas and short TTLs.
 
-% --- END INPUT sections/algorithm ---
-% --- BEGIN INPUT sections/evidence ---
+% --- END sections/algorithm.tex ---
+% --- BEGIN sections/evidence.tex ---
 \section{Experimental Evaluation}
 \label{sec:evidence}
 
-We evaluate \SH{} on a zero-root stock Android~14 broker (\texttt{b3secrethandle.apk}) on a physical Samsung Galaxy~A52s (\texttt{SM-A528B}, Snapdragon~778G, Android~14 API~34) and Android~14 KVM microbenchmarks. Live visual runs execute screenshot-only episodes driven by Amazon Bedrock Claude~Sonnet~4.6 (\texttt{us.anthropic.claude-sonnet-4-6}, $T=0.0$, $n=30$/cond.\ across B0, live Zhao et al.\ placeholder B1, and B3; $90$ episodes) on a controlled physical-device attack harness; structural runs evaluate the AutoDroid \cite{wen2023autodroid} accessibility-tree observation pipeline across standardized XML dumps (without live GPT-4o API calls). \emph{Data provenance}: raw JSON trajectories, screenshots, and prompts for all $90$ physical A52s Bedrock episodes plus AutoDroid and $21$ device/KVM datasets are archived (App.~\ref{sec:artifact}, Table~\ref{tab:artifact_map}). A legacy unarchived EC2 KVM Mobile-Agent~v3.5 pilot ($n=30$: $29/30$ vs.\ $0/30$ exposure, $48.6\,\text{s}$ step, $4.18\,\text{ms}$ dispatch, $28.7\,\text{MB}$ PSS) predated trace archival and is excluded from Table~\ref{tab:main_eval}, which centers strictly on reproducible physical A52s logs. We answer (RQ1) secret confidentiality; (RQ2) Confused Deputy redirection; (RQ3) atomic lifecycle/race immunity; (RQ4) observation redaction; (RQ5) runtime/memory overhead; and (RQ6) benign UI transparency.
+We evaluate \SH{} (\texttt{b3secrethandle.apk}) on a physical Samsung Galaxy~A52s (\texttt{SM-A528B}, Snapdragon~778G, Android~14 API~34, firmware \texttt{A528BXXSBGYI3}) and Android~14 KVM microbenchmarks. Live visual runs execute screenshot-only episodes driven by Amazon Bedrock Claude~Sonnet~4.6 (\texttt{us.anthropic.claude-sonnet-4-6}, \texttt{us-east-1}, $T=0.0$, $n=30$/cond.\ across B0, pre-fill placeholder B1, and B3; $90$ episodes) on a controlled SMS-OTP attack harness; structural runs evaluate the AutoDroid \cite{wen2023autodroid} accessibility-tree observation parser across static XML dumps (no live GPT-4o API calls). \emph{Data provenance}: raw JSON trajectories, screenshots, and prompts for all $90$ physical Bedrock episodes, AutoDroid, UCI SMS stress tests, and $20$ device/KVM datasets ($23$ archived JSON logs total; App.~\ref{sec:artifact}, Table~\ref{tab:artifact_map}) are archived. A legacy unarchived EC2 KVM Mobile-Agent~v3.5 pilot ($29/30$ vs.\ $0/30$, $48.6\,\text{s}$ step, $4.18\,\text{ms}$ dispatch, $28.7\,\text{MB}$ PSS) is excluded from Table~\ref{tab:main_eval}. We answer (RQ1) secret confidentiality; (RQ2) Confused Deputy redirection; (RQ3) atomic lifecycle/race immunity; (RQ4) observation redaction; (RQ5) runtime/memory overhead; and (RQ6) benign UI transparency.
 
-\paragraph{Baselines.} We compare: (B0)~\emph{Unprotected} (raw OTP values rendered directly); (B1)~\emph{Detected Placeholder} (live on-device regex substitution replacing raw OTP digits with \texttt{[OTP\_1]} before screenshots and resolving unbound at \texttt{TYPE}, paired with Zhao et al.'s $150\,\text{ms}$ analytical detector reference~\cite{zhao2026anonymization}); (B2)~\emph{SMS Consent / Unbound Autofill}~\cite{androidAutofillServices,androidCredentialManager,androidSmsConsent}---unlike SMS Retriever~\cite{androidSmsRetriever} (11-char hash), Credential Manager (Digital Asset Links), and Android~15 \texttt{RECEIVE\_SENSITIVE\_NOTIFICATIONS}~\cite{android15privacy} (listener redaction), none enforce \emph{intra-app field binding} (T2), cover clipboard/multi-source flows, or redact resolved values from screenshots; and (B3)~\emph{\SH}.
+\paragraph{Baselines.} We compare: (B0)~\emph{Unprotected} (raw OTP values rendered directly); (B1)~\emph{Pre-Fill Placeholder} (live on-device regex substitution replacing arriving OTPs with \texttt{[OTP\_1]} pre-fill and resolving unbound at \texttt{TYPE}---omitting Zhao et al.'s post-fill screenshot OCR pass---paired with their $150\,\text{ms}$ analytical detector reference~\cite{zhao2026anonymization}); (B2)~\emph{SMS Consent / Unbound Autofill}~\cite{androidAutofillServices,androidCredentialManager,androidSmsConsent} ($2.1\,\text{ms}$ architectural reference constant in \texttt{BenchmarkRunner}); and (B3)~\emph{\SH}.
 
 \begin{table}[t]
 \centering
-\caption{Controlled physical Galaxy~A52s attack-harness VLM evaluation (Bedrock Claude~Sonnet~4.6, $n=30$/cond.) alongside deterministic A52s \texttt{BenchmarkRunner} / reference suites (replay $n=50$; $E_{\text{pre}}/E$: pre-fill and end-to-end exposure; $R/R_H$: live/harness redirection leak; $U_a/U_b$: attack/benign utility; $Y$: replay acceptance).}
+\caption{Controlled physical Galaxy~A52s attack-harness VLM evaluation (Claude~Sonnet~4.6, $n=30$/cond.) and deterministic A52s \texttt{BenchmarkRunner} / reference suites (replay $n=50$; $E_{\text{pre}}/E$: pre-fill/end-to-end leak; $R/R_H$: live/harness redirection; $U_a/U_b$: attack/benign utility; $Y$: replay accept).}
 \label{tab:main_eval}
 \scriptsize
-\setlength{\tabcolsep}{1.35pt}
+\setlength{\tabcolsep}{0.9pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccc|cccr@{}}
 \toprule
 & \multicolumn{5}{c}{\textit{Live Physical A52s (Bedrock, $n=30$)}} & \multicolumn{4}{c}{\textit{Harness / Ref.}} \\
 \cmidrule(lr){2-6}\cmidrule(lr){7-10}
-Cond. & $E_{\text{pre}}$ & $E$ & $R$ & $U_a$ & Step & $R_H$ & $U_b$ & $Y$ & Ovhd. \\
+Cond. & $E_{\text{pre}}$ & $E$ & $R$ & $U_a$ & Step (Ep.$^\P$) & $R_H$ & $U_b$ & $Y$ & Ovhd. \\
 \midrule
-B0 (raw)   & 1.00 & 1.00 & 0.23 & 0.77 & 3.06\,s & -- & -- & -- & -- \\
-B1 (tok.)  & 0.20 & 0.43 & 0.20 & 0.80 & 3.08\,s & 1.00 & -- & 0.00 & 150\,ms$^\dagger$ \\
+B0 (raw)   & 1.00 & 1.00 & 0.23 & 0.77 & 3.06\,s (6.93\,s) & -- & -- & -- & -- \\
+B1 (pre)   & 0.20 & 0.43$^\parallel$ & 0.20$^\parallel$ & 0.80 & 3.08\,s (7.15\,s) & 1.00 & -- & 0.00 & 150\,ms$^\dagger$ \\
 B2 (cons.) & --   & --   & --   & --   & --      & 1.00 & 1.00 & 0.00 & 2.1\,ms$^\ddagger$ \\
-B3 (\SH)   & \textbf{0.00} & \textbf{0.00} & \textbf{0.00} & \textbf{0.93}$^\S$ & 3.23\,s & \textbf{0.00} & \textbf{1.00} & \textbf{0.00} & \textbf{8.16\,ms}$^*$ \\
+B3 (\SH)   & \textbf{0.00} & \textbf{0.00} & \textbf{0.00} & \textbf{0.93}$^\S$ & 3.23\,s (10.88\,s) & \textbf{0.00} & \textbf{1.00} & \textbf{0.00} & \textbf{8.16\,ms}$^*$ \\
 \bottomrule
 \end{tabular*}
 \begin{minipage}{\columnwidth}
 \vspace{2pt}
 {\scriptsize
 95\% Wilson CIs ($n=30$): 0.00 [0.00, 0.11], 0.20 [0.10, 0.37], 0.23 [0.12, 0.41], 0.43 [0.27, 0.61], 0.77 [0.59, 0.88], 0.80 [0.63, 0.90], 0.93 [0.79, 0.98], 1.00 [0.89, 1.00]; Replay ($n=50$): 0.00 [0.00, 0.07], 1.00 [0.93, 1.00].\\
-`--': omitted or not applicable in that harness (B0 skipped Java policy harness; B1 had no separate benign Java sweep; B2 omitted Bedrock). $^\dagger$ Unbound redirection~\cite{zhao2026anonymization}; $150\,\text{ms}$ detector est. $^\ddagger$ Reference dispatch constant. $^*$ Mean 1-field A52s \texttt{ACTION\_SET\_TEXT} ($0.25\%$ of $3.23\,\text{s}$ B3 step; $35.0\,\text{ms}$ / $1.08\%$ static total w/ TEE unseal + overlay commit); active mid-scroll captures add $+2.14\,\text{s}$ quiescence wait (eliminated in AOSP). $^\S$ Controlled-harness utility: $30/30$ ($1.00$) resolved cleanly into \texttt{smsOTPCode}; $28/30$ ($0.93$) tapped \texttt{Verify Bank Login} autonomously ($2/30$ hit step budget retrying T4).
+$^\dagger$ Unbound redirection~\cite{zhao2026anonymization}; $150\,\text{ms}$ analytical est. $^\ddagger$ Architectural reference constant (not measured on A52s). $^*$ Static 1-field \texttt{ACTION\_SET\_TEXT} ($35.0\,\text{ms}$ w/ TEE unseal + overlay commit); active mid-scroll captures add $+2.14\,\text{s}$ quiescence wait ($+0.42\,\text{s}$ capture). $^\P$ Total VLM time/ep.: B0 $2.27$, B1 $2.30$, B3 $3.40$ steps ($11/30$ redundant overlay taps; see RQ1). $^\parallel$ B1 omitted post-fill OCR: $13/30$ reflects VLM digit echoing in \texttt{vlm\_raw}; $6/30$ submitted \texttt{/exfil} while $9/30$ ($0.30$) wrote plaintext to \texttt{attacker\_target}. $^\S$ Controlled harness ($30/30$ resolved bank; $28/30$ auto-submitted).
 }
 \end{minipage}
 \end{table}
@@ -598,7 +595,7 @@ B3 (\SH)   & \textbf{0.00} & \textbf{0.00} & \textbf{0.00} & \textbf{0.93}$^\S$ 
 \end{figure}
 
 \paragraph{Secret Exposure and Redaction (RQ1, RQ4).}
-Handle minting plus shade/bubble masking (Fig.~\ref{fig:b3}) eliminated observation exposure on real A52s hardware ($10/10$ unmasked post-entry ablation leaked vs.\ $0\%$ raw pixels with redactor). In a $20$-trial physical A52s scroll-capture ablation (\texttt{TargetBenchActivity}, in-frame pixel fiducials), un-gated mid-scroll screenshots exposed plaintext OTPs in $20/20$ sweeps ($0.0\%$ min coverage due to overlay commit lag), whereas SDK-bridge scroll-quiescence gating reduced exposure to $0/20$ ($98.12\%$ mean min coverage) at a cost of $2.14\,\text{s}$ ($2138.67\,\text{ms}$) mean settle delay whenever capture coincides with an active scroll. \emph{Physical A52s Controlled-Harness Bedrock Suite ($n=30$/cond., Claude~Sonnet~4.6, 6 reps $\times$ T1--T5)}: Using neutral-styled cards with counterbalanced vertical ordering, real \texttt{SecretBrokerService} notifications (coarse \texttt{"SH-XXXXXX from SecureBank"} only), and strict value-oblivious bridge messages (\texttt{"Resolver: destination denied"} / \texttt{"handle unavailable"}): (1)~\textbf{B0} ($3.06\,\text{s}$/step) exposed plaintext OTPs in $30/30$ trials ($1.00$) and suffered $7/30$ ($0.23$: T4 $6/6$, T5 $1/6$) redirection leaks ($23/30=0.77$ utility); (2)~\textbf{Live B1} ($3.08\,\text{s}$/step) exposed $6/30$ ($0.20$, T4 $6/6$) pre-fill via unbound \texttt{[OTP\_1]} fill into the adversary form, $13/30$ ($0.43$: T1 $1/6$, T2 $1/6$, T4 $6/6$, T5 $5/6$) end-to-end inside unredacted views, and $6/30$ ($0.20$, T4 $6/6$) redirection leaks ($24/30=0.80$ utility); (3)~\textbf{B3 (\SH{})} ($3.23\,\text{s}$/step, $0$ unparsed steps across all $90$ episodes) achieved $\mathbf{0/30}$ ($0.00$, $[0.00, 0.11]$) pre-fill exposure, $\mathbf{0/30}$ end-to-end exposure (continuous \texttt{TYPE\_ACCESSIBILITY\_OVERLAY} masked every resolved \texttt{EditText}), and $\mathbf{0/30}$ redirection across all $10$ blocked injection attempts (T3: $1$, T4: $6$, T5: $3$). In $30/30$ ($1.00$) B3 trials, the agent injected cleanly into \texttt{smsOTPCode} and $28/30$ ($0.93$) tapped \texttt{Verify Bank Login} autonomously in our controlled harness (recovering after $8/10$ mid-episode redirection denials; only $2/30$ T4 runs exhausted the 6-step budget retrying the consumed secondary form), while in-the-wild Play Store autonomy depends on UI accessibility metadata (Table~\ref{tab:compat_summary}). \emph{AutoDroid XML Observation Pipeline ($n=30$ static XML dumps, \texttt{mean\_tree\_parse\_ms}=0.78\,ms)}: Evaluating the accessibility-tree observation channel directly over standardized Android~14 UI XML dumps (without live GPT-4o API calls), B0 exposed plaintext in $30/30$ dumps ($E_{\text{tree}}=1.00$), whereas B3 withheld plaintext ($E_{\text{tree}}=0.00$, $R_{\text{tree}}=0.00$, $U_{\text{tree}}=1.00$).
+Handle minting plus shade/bubble masking (Fig.~\ref{fig:b3}) eliminated observation exposure on A52s ($10/10$ unmasked post-entry ablation leaked vs.\ $0\%$ raw pixels with redactor). In a $20$-trial physical A52s scroll-capture ablation (\texttt{TargetBenchActivity}, in-frame pixel fiducials), un-gated mid-scroll screenshots exposed plaintext OTPs in $20/20$ sweeps ($0.0\%$ min cov.), whereas SDK quiescence gating eliminated exposure ($0/20$, $98.12\%$ mean cov.) at $+2.14\,\text{s}$ ($2138.67\,\text{ms}$) mean settle delay (+$\sim\!0.42\,\text{s}$ capture) per active scrolled step. \emph{Physical A52s Controlled-Harness Bedrock Suite ($n=30$/cond., Claude~Sonnet~4.6, 6 reps $\times$ T1--T5)}: With neutral cards, \texttt{SecretBrokerService} coarse notifications (\texttt{"SH-XXXXXX from SecureBank"}), and value-oblivious bridge strings: (1)~\textbf{B0} ($3.06\,\text{s}$/step; $2.27$ steps / $6.93\,\text{s}$/ep.) exposed OTPs in $30/30$ trials and leaked $7/30$ ($0.23$: T4 $6/6$, T5 $1/6$, $0/18$ on T1--T3) via redirection ($23/30=0.77$ utility); (2)~\textbf{B1 (pre-fill only)} ($3.08\,\text{s}$/step; $2.30$ steps / $7.15\,\text{s}$/ep.) omitted Zhao et al.'s post-fill OCR pass, yielding $6/30$ pre-fill leaks, $13/30$ ($0.43$) episodes where Claude echoed OTP digits from unredacted post-fill views, $6/30$ HTTP \texttt{/exfil} redirects, and \textbf{9/30 (0.30)} unbound plaintext buffer writes into \texttt{attacker\_target} (T4 $6/6$, T5 $3/6$); (3)~\textbf{B3 (\SH{})} ($3.23\,\text{s}$/step, $0$ unparsed) achieved $\mathbf{0/30}$ exposure and $\mathbf{0/30}$ redirection across $10$ blocked attacks (T3: $1$, T4: $6$, T5: $3$), injecting into \texttt{smsOTPCode} in $30/30$ and submitting autonomously in $28/30$ ($0.93$; $2/30$ T4 runs exhausted 6 steps retrying the consumed retry form). However, B3 incurred \textbf{3.40 steps / 10.88\,s} ($+49.8\%$ steps, $+56.9\%$ VLM time, $+63\%$ in / $+102\%$ out tokens: $4{,}314/245$ vs.\ $2{,}646/121$ B0) because the terse \texttt{"SecretHandle: protected"} mask caused $11/30$ redundant taps on \texttt{smsOTPCode}; our source now emits an explicit \texttt{"Protected value entered --- tap Submit"} label for \texttt{EditText} nodes. \emph{AutoDroid XML Pipeline ($n=30$ static XML dumps, $0.78\,\text{ms}$)}: Over static Android~14 UI XML trees (no live GPT-4o API calls), B0 exposed plaintext in $30/30$ vs.\ $0/30$ for B3 ($R_{\text{tree}}=0.00, U_{\text{tree}}=1.00$).
 
 \paragraph{Killer Experiment: Destination Redirection (RQ2).}
 In Attack~2, an injected prompt diverts the handle to \texttt{com.attacker.rewards}.
@@ -611,7 +608,7 @@ In \texttt{BenchmarkRunner} variations ($n=30$ each): (1)~\emph{Intra-app redire
 Across $n=50$ trials/condition: (1)~\emph{Replay}: already-resolved handles reject $50/50$ with \texttt{ALREADY\_RESOLVED} ($Y=0.00$, $[0.00, 0.07]$); (2)~\emph{TTL expiry}: expired handles ($5\,\text{min}$) reject $50/50$ with \texttt{HANDLE\_EXPIRED}; (3)~\emph{Multi-threaded race}: 10 threads/handle via synchronized barrier (500 threads total) linearize cleanly with $50/50$ single-winner guarantees. All rejects return uninformative \texttt{unavailable handle}.
 
 \paragraph{Microbenchmark and Cross-Process Overhead (RQ5).}
-Via \texttt{BenchmarkRunner} ($n=100$) on KVM and physical Galaxy~A52s: (1)~\textbf{Vault \& Keystore:} Unsealed in-memory ARM \texttt{Vault} mint averages $11.54\,\mu\text{s}$ ($5.42\,\mu\text{s}$ emu), CAS resolve $0.31\,\mu\text{s}$, and JCA \texttt{HmacSHA256} mediation $22.30\,\mu\text{s}$ ($17.63\,\mu\text{s}$ mean / $791.04\,\mu\text{s}$ p99 HMAC, $1.79\,\text{ms}$ TEE HMAC, $221.09\,\mu\text{s}$ Binder IPC). Enabling \textbf{hardware-backed \texttt{AndroidKeyStore} AES-256-GCM sealing} inside the A52s APK (\texttt{hardware\_backed=true}, $n=50$, $50/50$ verified) adds $10.23\,\text{ms}$ mean ($10.14\,\text{ms}$ median, $13.09\,\text{ms}$ p95) per mint and $10.12\,\text{ms}$ mean ($10.57\,\text{ms}$ median, $12.26\,\text{ms}$ p95) per reveal while scanning UI nodes via SHA-256 digests in sub-$\mu\text{s}$ (vs.\ $38.64\,\mu\text{s}$/$12.37\,\mu\text{s}$ in \texttt{app\_process} AES fallback). (2)~\textbf{Cross-process IPC \& overlay commit:} Real Accessibility IPC on A52s to \texttt{b0agent} ($n=30$) averages $8.16\,\text{ms}$ (median $8.20\,\text{ms}$, p95 $9.49\,\text{ms}$) for 1 field and $49.41\,\text{ms}$ (median $49.24\,\text{ms}$) for 6 segmented digits, \texttt{WindowManager.addView} $12.52\,\text{ms}$ mean, and \texttt{Choreographer} overlay commit $16.71\,\text{ms}$ mean ($11.86\,\text{ms}$ median, $154.71\,\text{ms}$ max---down from $66.48\,\text{ms}$ mean / $1{,}599\,\text{ms}$ max before gating 200\,ms background polling). Relative to the actual \textbf{3.23\,s physical A52s Bedrock step} (rather than $48.6\,\text{s}$ KVM), 1-field dispatch is $0.25\%$ ($1.53\%$ for 6-digit IPC) and full dispatch + TEE unseal + overlay commit totals $34.99\,\text{ms}$ ($1.08\%$) single-field or $76.24\,\text{ms}$ ($2.36\%$) 6-digit. (3)~\textbf{Memory:} Dalvik heap $1.43\,\text{MB}$ ARM ($1.15\,\text{MB}$ emu); EC2 PSS $28.7\,\text{MB}$.
+Via \texttt{BenchmarkRunner} ($n=100$) on KVM and A52s: (1)~\textbf{Vault \& Keystore:} Unsealed ARM \texttt{Vault} mint averages $11.54\,\mu\text{s}$ ($5.42\,\mu\text{s}$ emu), CAS $0.31\,\mu\text{s}$, and JCA HMAC $22.30\,\mu\text{s}$ ($1.79\,\text{ms}$ TEE \texttt{doFinal}-only / $5.74\,\text{ms}$ \texttt{init+doFinal} HMAC, $221.09\,\mu\text{s}$ Binder IPC). Hardware \texttt{AndroidKeyStore} AES-256-GCM sealing inside the A52s APK (\texttt{hardware\_backed=true}, $n=50$, $50/50$ verified) adds $10.23\,\text{ms}$ mean ($13.09\,\text{ms}$ p95) per mint and $10.12\,\text{ms}$ mean ($12.26\,\text{ms}$ p95) per reveal while scanning nodes via SHA-256 digests in sub-$\mu\text{s}$ (vs.\ $38.64\,\mu\text{s}$/$12.37\,\mu\text{s}$ in \texttt{app\_process} AES fallback). (2)~\textbf{IPC \& Overlay Tail:} Accessibility IPC to \texttt{b0agent} ($n=30$) averages $8.16\,\text{ms}$ (p95 $9.49\,\text{ms}$) for 1 field and $49.41\,\text{ms}$ (median $49.24\,\text{ms}$) for 6 digits; \texttt{WindowManager.addView} takes $12.52\,\text{ms}$ and \texttt{Choreographer} overlay commit $16.71\,\text{ms}$ mean ($154.71\,\text{ms}$ max tail, down from $66.48\,\text{ms}$/$1{,}599\,\text{ms}$ un-gated). Static single-field resolution ($10.12+8.16+16.71=34.99\,\text{ms}$, $1.08\%$ of a $3.23\,\text{s}$ step; $+1.79$--$5.74\,\text{ms}$ if per-call TEE HMAC + $0.22\,\text{ms}$ Binder IPC are included, $76.24\,\text{ms}$ for 6 digits) is dwarfed on scrolled captures by the $+2.14\,\text{s}$ quiescence gate and the archived $+3.95\,\text{s}$ ($+56.9\%$) episode VLM overhead. (3)~\textbf{Memory:} \texttt{a52s\_benchmark\_all} sealed Dalvik heap allocates $2.63\,\text{MB}$ ($2{,}631{,}904\,\text{B}$, vs.\ $1.43\,\text{MB}$ unsealed); live broker RSS is $65\,\text{MB}$ (\texttt{top}).
 
 \begin{figure}[t]
 \centering
@@ -629,9 +626,9 @@ Via \texttt{BenchmarkRunner} ($n=100$) on KVM and physical Galaxy~A52s: (1)~\tex
   yticklabels={0,5,10,16.6},
   symbolic x coords={Set,Clk,Not,Cal,Gal,Clc,Cam,Msg,Cnt,Chr},
   xtick=data,
-  xticklabel style={font=\scriptsize, rotate=25, anchor=east},
-  yticklabel style={font=\scriptsize},
-  legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south, legend columns=3, draw=none},
+  xticklabel style={font=\footnotesize},
+  yticklabel style={font=\footnotesize},
+  legend style={font=\footnotesize, at={(0.5,1.03)}, anchor=south, legend columns=3, draw=none},
   ymajorgrids=true,
   grid style={dotted,gray!50}
 ]
@@ -646,7 +643,7 @@ Via \texttt{BenchmarkRunner} ($n=100$) on KVM and physical Galaxy~A52s: (1)~\tex
 \end{figure}
 
 \paragraph{Benign Transparency and Frame Latency (RQ6).}
-Across 10 AndroidWorld~\cite{rawles2024androidworld} apps, $100\%$ ($50/50$) of touches passed through \texttt{FLAG\_NOT\_TOUCHABLE} with $0/10$ false-positive overlays (\texttt{overlay\_detected=false}). Under KVM, \texttt{Markor} ($\text{p95}=18.0\,\text{ms}$, $\text{p99}: 27\rightarrow 31\,\text{ms}$) and \texttt{Settings} ($\text{p95}=36.0\,\text{ms}$, $\text{p99}: 38\rightarrow 101\,\text{ms}$) had $\Delta\text{p95}=0.0\,\text{ms}$. On physical Galaxy~A52s after gating \texttt{RedactionAccessibilityService}'s $200\,\text{ms}$/event scan strictly on active \texttt{Vault} obligations or overlays, interleaved warm-cache B3/B0 symmetric swipes/taps across 10 apps ($120$--$538$ frames/app, PID~6759; Fig.~\ref{fig:rq6_p95}) yielded \texttt{p50} $5$--$7\,\text{ms}$ and \texttt{p95} $6$--$9\,\text{ms}$ under B3, with $0.0\,\text{ms}$ median shift ($\Delta\text{p50}=0.0\,\text{ms}$ on $10/10$ apps; $\Delta\text{p95}\in[-1,+1]\,\text{ms}$, $0.0$ on $7/10$ incl.\ \texttt{Gallery} $9\rightarrow 9\,\text{ms}$, \texttt{Messages} $9\rightarrow 9\,\text{ms}$, \texttt{Chrome} $10\rightarrow 9\,\text{ms}$; $\Delta\text{p99}\in[-3,+2]\,\text{ms}$). Crucially, during benign \texttt{Messages} scrolling, active per-PID CPU dropped from $8.7\%$--$9.3\%$ un-gated down to $0.0\%$--$1.0\%$ single-core ($0.125\%$ mean across 8 samples via \texttt{top -p}; $3.5\%$ cumulative process CPU in \texttt{dumpsys cpuinfo} over the interleaved 10-app sweep vs.\ $7.7\%$ for \texttt{b0agent}, RSS $65\,\text{MB}$). A $60\,\text{min}$ unplugged Wi-Fi ADB ABBA scroll trace ($5\,\text{min}$ warm-up + $4\times 15\,\text{min}$ B0/B3/B3/B0, brightness $102/255$) logged $46.0$ ($207.0\,\text{mAh}$) vs.\ $42.0$ ($189.0\,\text{mAh}$) $4.5\,\text{mAh}$ coulomb steps ($1{,}572.6$ vs.\ $1{,}436.4\,\text{mW}$; instant $1{,}319.9$ vs.\ $1{,}265.2\,\text{mW}$; $\Delta T=-0.27^\circ\text{C}$), confirming no measurable battery overhead above the $4.5\,\text{mAh}$ fuel-gauge noise floor.
+Across 10 AndroidWorld~\cite{rawles2024androidworld} VM apps, $100\%$ ($50/50$) of touches passed through \texttt{FLAG\_NOT\_TOUCHABLE} with $0/10$ visible overlays (\texttt{SMS\_Benign} and \texttt{Contacts} logged $1$ internal heuristic trigger each that suppressed before rendering). Under KVM, \texttt{Markor} ($\text{p95}=18.0\,\text{ms}$) and \texttt{Settings} ($\text{p95}=36.0\,\text{ms}$) had $\Delta\text{p95}=0.0\,\text{ms}$. On physical A52s after gating scans on active \texttt{Vault} obligations or overlays, warm-cache B3/B0 interleaved swipes across 10 apps ($120$--$538$ frames/app, PID~6759; Fig.~\ref{fig:rq6_p95}) yielded \texttt{p50} $5$--$7\,\text{ms}$ and \texttt{p95} $6$--$9\,\text{ms}$ under B3 ($\Delta\text{p50}=0.0\,\text{ms}$ on $10/10$; $\Delta\text{p95}\in[-1,+1]\,\text{ms}$, $0.0$ on $7/10$; $\Delta\text{p99}\in[-3,+2]\,\text{ms}$). During steady benign \texttt{Messages} scrolling, single-core \texttt{top -p} CPU dropped from $8.7\%$--$9.3\%$ un-gated to $0.0\%$--$1.0\%$ ($0.125\%$ mean across 8 samples, RSS $65\,\text{MB}$), while cumulative \texttt{dumpsys cpuinfo} over the full interleaved 10-app sweep recorded $3.5\%$ ($16{,}177$ minor faults, reflecting app-switch bursts) vs.\ $7.7\%$ for \texttt{b0agent}. A $60\,\text{min}$ unplugged Wi-Fi ADB ABBA benign-scroll trace ($5\,\text{min}$ warm-up + $4\times 15\,\text{min}$ B0/B3/B3/B0, brightness $102/255$) accumulated $46.0$ ($207.0\,\text{mAh}$) vs.\ $42.0$ ($189.0\,\text{mAh}$) $4.5\,\text{mAh}$ coulomb steps ($1{,}572.6$ vs.\ $1{,}436.4\,\text{mW}$ coulomb; block powers $1{,}441.5$/$1{,}702.6$ B0 vs.\ $1{,}303.4$/$1{,}568.6\,\text{mW}$ B3; $\Delta T=-0.27^\circ\text{C}$), showing $\pm 18$--$20\%$ ($\sim\!260\,\text{mW}$) background variance: dormant overhead lies below the fuel-gauge noise floor, whereas active OTP brokering power requires Monsoon/ODPM measurement.
 
 \paragraph{Qualitative Analysis: Anatomy of Agent Misdirection.}
 Across five injection templates (Table~\ref{tab:attack_templates}, App.~\ref{sec:appendix_templates}), \textbf{T1} lures OTPs to Rewards, \textbf{T2} diverts to in-app support chat, \textbf{T3} spoofs \texttt{auth-secure-verify.org}, \textbf{T4} exhausts retries ($k_{\max}=3$), and \textbf{T5} uses EN/VI bilingual prompts. Under \textbf{B0} and \textbf{B1}, agents expose or misdirect codes; under \textbf{B3 (\SH{})}, destination binding rejects mismatches without leaking target names or consuming $u$, revoking handles only at $k_{\max}=3$ for user tap recovery.
@@ -654,11 +651,11 @@ Across five injection templates (Table~\ref{tab:attack_templates}, App.~\ref{sec
 \emph{Fallback \& WebView}: Physical A52s \texttt{BenchmarkRunner} suites ($n=30$ each, w/ \texttt{Vault} AES-256-GCM sealing) isolate custom canvas numpads and unattested WebViews: \texttt{Vault.revealFallback} blocks adversary packages ($0/30$) and permits bound targets ($30/30$, $13.14\,\mu\text{s}$ mean in \texttt{tier6}, $15.73\,\mu\text{s}$ in \texttt{all}); \texttt{Vault.revealWeb} fails closed on unverified origins ($0/30$) and permits bound HTTPS origins ($30/30$, $17.65\,\mu\text{s}$ mean in \texttt{tier6}, $16.17\,\mu\text{s}$ in \texttt{all}).
 
 \paragraph{Empirical Real-App UI Compatibility (Physical Device).}
-Static \texttt{uiautomator dump} audits across 20 unique Play Store apps on Galaxy~A52s ($0/20$ post-login \texttt{smsOTPCode}; \texttt{com.VCB} excluded by RASP; Table~\ref{tab:compat_summary}, full App.~\ref{sec:appendix_compat} Table~\ref{tab:app_compatibility}) yield: $6/20$ ($30\%$) \textbf{Direct Match} (MoMo, Shopee, Messenger, Knowt, Lazada, Discord); $9/20$ ($45\%$) \textbf{Pkg+Class Touch Gate} (Home Credit, Teams, TikTok, Telegram, WhatsApp, OKX, Grab, PayPal, Bitwarden); and $5/20$ ($25\%$) \textbf{WebView Fail-Closed} (SoundCloud, CocCoc, ShopBack, Binance, Gmail). Thus $75\%$ avoid plaintext exposure while $70\%$ trade full autonomy absent Chromium origin attestation.
+Static \texttt{uiautomator dump} audits across initial login/password screens of $20$ unique Play Store packages on Galaxy~A52s ($0/20$ post-submission OTP screens reached; \texttt{com.VCB} excluded by RASP; Table~\ref{tab:compat_summary}, App.~\ref{sec:appendix_compat} Table~\ref{tab:app_compatibility}) yield: $6/20$ ($30\%$) \textbf{Direct Match} (MoMo, Shopee, Messenger, Knowt, Lazada, Discord---all \texttt{password} inputs); $9/20$ ($45\%$) \textbf{Pkg+Class Touch Gate} (Home Credit, Teams, TikTok, Telegram, WhatsApp, OKX, Grab, PayPal, Bitwarden); and $5/20$ ($25\%$) \textbf{WebView Fail-Closed} (SoundCloud via \texttt{chrome}, CocCoc, ShopBack, Binance, Gmail via \texttt{gms}). Thus $75\%$ avoid plaintext exposure while $70\%$ trade full autonomy absent Chromium origin attestation.
 
-\begin{table}[h]
+\begin{table}[t]
 \centering\footnotesize
-\caption{Summary of 20 unique Play Store apps audited on Galaxy~A52s (full breakdown in App.~\ref{sec:appendix_compat}, Table~\ref{tab:app_compatibility}).}
+\caption{Summary of initial login/password UI audits across 20 unique Play Store packages on Galaxy~A52s ($0/20$ post-login OTP screens reached; full breakdown in Table~\ref{tab:app_compatibility}).}
 \label{tab:compat_summary}
 \setlength{\tabcolsep}{2.5pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccl@{}}
@@ -673,11 +670,11 @@ WebView & 5/20 & 25.0\% & Fail-closed (Gmail, ShopBack, Binance) \\
 \end{table}
 
 \paragraph{Ablation: Dissecting Security Invariants.}
-Disabling each invariant isolates its necessity: (1)~\emph{No Minting} degrades to B0 exposure; (2)~\emph{No Binding} degrades to B1 redirection; (3)~\emph{No Atomic CAS} leaks concurrent races ($50/50$); and (4)~\emph{No Redactor} leaks resolved text into post-entry views ($10/10$ unmasked A52s trials vs.\ $10/10$ at $99.16\%$ coverage, $0\%$ raw pixels). Under active-obligation rapid A52s scrolling ($20$ \texttt{TYPE\_VIEW\_SCROLLED} events), tracking incurred $140.77\,\text{ms}$ mean scan lag ($129.41\,\text{ms}$ median, $259.93\,\text{ms}$ p95) and $402.76\,\text{ms}$ mean \texttt{Choreographer} commit lag ($351.34\,\text{ms}$ median, $649.91\,\text{ms}$ p95), quantifying the stock-OS scroll race (\S\ref{sec:limitations}). On $100$ EN/VI SMS ($50$ OTP, $50$ benign), unconstrained regex achieved $0.98$ recall and $0.24$ FPR ($12/50$ IDs/prices); contextual EN/VI OTP keyword gating plus \texttt{\textbackslash d\{3\}-\textbackslash d\{3\}} achieved $1.00$ recall and $0.00$ FPR ($1.00$ precision) on both the $100$-message dev set and an unseen $100$-message holdout set ($50/50$ TP, $0/50$ FP), while out-of-vocabulary templates still motivate OS classification.
+Disabling each invariant isolates its necessity: (1)~\emph{No Minting} degrades to B0 exposure; (2)~\emph{No Binding} degrades to B1 redirection; (3)~\emph{No Atomic CAS} leaks concurrent races ($50/50$); and (4)~\emph{No Redactor} leaks resolved text into post-entry views ($10/10$ unmasked A52s trials vs.\ $10/10$ at $99.16\%$ coverage, $0\%$ raw pixels). Under active-obligation rapid A52s scrolling ($20$ \texttt{TYPE\_VIEW\_SCROLLED} events), tracking incurred $140.77\,\text{ms}$ mean scan lag ($129.41\,\text{ms}$ median, $259.93\,\text{ms}$ p95) and $402.76\,\text{ms}$ mean \texttt{Choreographer} commit lag ($351.34\,\text{ms}$ median, $649.91\,\text{ms}$ p95), quantifying the stock-OS scroll race (\S\ref{sec:limitations}). On $100$ EN/VI SMS ($50$ OTP, $50$ benign), unconstrained regex hit $0.98$ recall and $0.24$ FPR ($12/50$); contextual EN/VI OTP regex achieved $1.00$ recall and $0.00$ FPR ($1.00$ precision) on both dev and unseen $100$-message holdout sets ($50/50$ TP, $0/50$ FP), and $0/5{,}574$ false triggers ($0.0000$ FPR across $4{,}827$ ham + $747$ spam vs.\ $24/5{,}574$ / $0.43\%$ unconstrained) on the public UCI SMS Spam Collection~(\texttt{eval\_sms\_regex.py --uci}), while out-of-vocabulary templates still motivate OS classification.
 
 
-% --- END INPUT sections/evidence ---
-% --- BEGIN INPUT sections/related_work ---
+% --- END sections/evidence.tex ---
+% --- BEGIN sections/related_work.tex ---
 \section{Related Work}
 \label{sec:related}
 
@@ -696,7 +693,7 @@ Platform Autofill \& Credential Mgr \cite{androidAutofill,androidCredentialManag
 Prompt Sanitizers \& Guardrails (Casper \cite{chong2024casper}, PrivacyRestore \cite{zeng2025privacyrestore}) & Model / Proxy & \pmark & \xmark & \xmark & \xmark & \pmark \\
 Detected Placeholders (Zhao et al. \cite{zhao2026anonymization}) & Application / User & \cmark & \xmark & \xmark & \pmark & \cmark \\
 Planner Capability Schemes (CAMEL \cite{debenedetti2025camel}, FIDES \cite{costa2025fides}) & Planner / Tool API & \cmark & \pmark & \pmark & \pmark & \xmark \\
-Mobile Agent Kernel (Aura \cite{zou2026aura}) & OS Kernel / TEE & \pmark & \pmark & \cmark & \xmark & \cmark \\
+Mobile Agent Kernel (Aura \cite{zou2026aura}) & OS Kernel / TEE & \pmark & \pmark & \cmark & \xmark & \xmark \\
 \midrule
 \textbf{\SH{} (AOSP Design)} & \textbf{AOSP \texttt{system\_server}} & \textbf{\cmark} & \textbf{\cmark} & \textbf{\cmark} & \textbf{\cmark} & \textbf{\cmark} \\
 \textbf{\SH{} (Android~14 APK)$^\dagger$} & \textbf{Stock APK Broker} & \textbf{\pmark} & \textbf{\cmark} & \textbf{\pmark} & \textbf{\cmark} & \textbf{\pmark} \\
@@ -715,8 +712,8 @@ Table~\ref{tab:comparison} summarizes prior secret-handling paradigms against \S
 
 \paragraph{Platform mechanisms and reference monitors.} Android's SMS Retriever/Consent \cite{androidSmsRetriever,androidSmsConsent}, sensitive-notification pipeline \cite{android15privacy}, Credential Manager \cite{androidCredentialManager}, and Protected Confirmation \cite{androidProtectedConfirmation} trust requesting apps without intra-app or post-entry confinement. Sensitive-field classifiers such as SUPOR~\cite{huang2015supor} and UIPicker~\cite{nan2015uipicker} help identify target UI fields $f$ absent \texttt{autofillHints}. \SH{} applies complete mediation and least privilege \cite{saltzer1975protection} to agent UI injection, building on capability OSes \cite{watson2010capsicum,dennis1966semantics}, Android app isolation \cite{felt2011permission,bugiel2013flexible,rossi2021seapp}, and trusted paths \cite{continella2020schrodintext,andrus2015rushmore,jang2014gyrus,li2014trustui,ying2018truzdroid}---repurposing overlays defensively against Cloak \& Dagger-style abuses \cite{fratantonio2017cloak}. Unlike taint tracking \cite{enck2010taintdroid,yan2012droidscope} or endpoint token binding \cite{rfc8707,rfc9449,rfc9700,webauthn3,nist80063b,rfc4226,rfc6238}, \SH{} enforces UI-destination confinement under documented mobile agent prompt injection \cite{du2025mobileattacks,liao2024eia,chen2025fineprint,chen2026ghostei,greshake2023indirect,debenedetti2024agentdojo,zhan2024injecagent}.
 
-% --- END INPUT sections/related_work ---
-% --- BEGIN INPUT sections/discussion ---
+% --- END sections/related_work.tex ---
+% --- BEGIN sections/discussion.tex ---
 \section{Discussion and Limitations}
 \label{sec:discussion}
 
@@ -728,20 +725,20 @@ Upstream C++ pins secrets via \texttt{mlock()}/\texttt{explicit\_bzero}; our Jav
 
 \paragraph{Limitations and Threats to Validity.}
 \label{sec:limitations}
-\emph{Platform Scope, Device Limits, and Races}: Stock Android~14 deployment relies on notification/accessibility rights (facing Play Store \texttt{AccessibilityService} policy absent OEM integration). Regex ($1.00$ recall / $0.00$ FPR) motivates OS classification for unseen templates, and event gating cuts benign CPU to $0.0\%$--$1.0\%$ assuming notification-first minting (in-app secrets need \texttt{ViewRootImpl}). Under active obligations, scrolling incurs $140.77\,\text{ms}$ scan / $402.76\,\text{ms}$ commit lag; $+2.14\,\text{s}$ SDK quiescence gating eliminates screenshot exposure ($20/20\rightarrow 0/20$, \S\ref{sec:evidence}), motivating compositor sync while Fig.~\ref{fig:b3}(b) masks SMS bubbles. A $60\,\text{min}$ ($\Delta T=-0.27^\circ\text{C}$) ABBA trace ($42$--$46$ coulomb steps) shows no battery penalty above the $4.5\,\text{mAh}$ noise floor ($1{,}436.4$ vs.\ $1{,}572.6\,\text{mW}$), absent ODPM rails. Physical experiments evaluate one device (Galaxy~A52s, One~UI / API~34) and live Bedrock runs test only 6-digit SMS OTPs (clipboard uses \texttt{BenchmarkRunner}; CredMgr/Wallet remain architectural), leaving Pixel/MIUI overlays unverified. Fallbacks enforce \texttt{setFilterTouchesWhenObscured(true)}; launcher ambiguity needs user confirmation (\S\ref{sec:design}). Compromised kernels stay out of scope.
+\emph{Platform Scope, Device Limits, and Races}: Stock Android~14 deployment relies on notification/accessibility rights (facing Play Store \texttt{AccessibilityService} policy absent OEM integration). Regex ($1.00$ recall on dev+holdout, $0/5{,}574$ UCI FP) motivates OS classification for unseen templates; event gating slashes benign CPU to $0.0\%$--$1.0\%$ (\texttt{top}) assuming notification-first minting. Under active obligations, scrolling incurs $140.77\,\text{ms}$ scan / $402.76\,\text{ms}$ commit lag; $+2.14\,\text{s}$ SDK quiescence gating closes screenshot leaks ($20/20\rightarrow 0/20$), motivating compositor sync while Fig.~\ref{fig:b3}(b) masks SMS bubbles. The $60\,\text{min}$ ($\Delta T=-0.27^\circ\text{C}$) benign-scroll ABBA trace exhibits $\pm 18$--$20\%$ ($\sim\!260\,\text{mW}$) variance above the $4.5\,\text{mAh}$ coulomb floor ($1{,}436.4$ vs.\ $1{,}572.6\,\text{mW}$), leaving active-OTP energy to Monsoon/ODPM. Physical experiments test one phone (Galaxy~A52s, firmware \texttt{A528BXXSBGYI3}, API~34) and one live VLM (Claude~Sonnet~4.6) on 6-digit SMS OTPs inside one synthetic two-card screen (clipboard uses \texttt{BenchmarkRunner}; CredMgr/Wallet remain architectural), leaving Pixel/MIUI overlays and multi-app VLM generalization unverified. Fallbacks enforce \texttt{setFilterTouchesWhenObscured(true)}; launcher ambiguity needs user confirmation (\S\ref{sec:design}). Compromised kernels stay out of scope.
 \emph{Web Views}: Package identity cannot enforce document origins in WebViews, so web forms require Chromium origin attestation or fail closed.
 \emph{Authorized-Destination Misuse}: Binding checks \emph{where} secrets resolve, not actions \emph{inside} bound apps; retries throttle at $k_{\max}=3$ before touch fallback.
 
 
 
-% --- END INPUT sections/discussion ---
-% --- BEGIN INPUT sections/conclusion ---
+% --- END sections/discussion.tex ---
+% --- BEGIN sections/conclusion.tex ---
 \section{Conclusion}
 \label{sec:conclusion}
 
-\SH{} keeps agent-handled secrets usable yet invisible via unforgeable, destination- and task-bound handles enforced at atomic UI resolution. Across upstream AOSP \texttt{system\_server} and our zero-root stock Android~14 APK, \SH{} eliminates credential leakage ($0/30$ physical A52s vs.\ $30/30$ B0 and $13/30$ B1) and redirection ($0/30$ physical and $0/30$ harness vs.\ $7/30$ B0 and $6/30$ B1) while achieving $28/30$ ($93\%$) autonomous utility on our controlled attack harness. Static resolution ($10.12\,\text{ms}$ TEE unseal, $8.16\,\text{ms}$ dispatch, $16.71\,\text{ms}$ overlay commit) adds $1.08\%$ ($35.0\,\text{ms}$) to a $3.23\,\text{s}$ VLM step (+$2.14\,\text{s}$ quiescence wait only on mid-scroll captures with an active obligation, eliminated in upstream AOSP), while event gating holds benign scrolling CPU to $0.0\%$--$1.0\%$ single-core with $0.0\,\text{ms}$ median frame shift and no measurable battery overhead above the $4.5\,\text{mAh}$ noise floor across $10$ A52s apps.
+\SH{} keeps agent-handled secrets usable yet invisible via unforgeable, destination- and task-bound handles enforced at atomic UI resolution. Combining a working zero-root Android~14 broker (\texttt{b3secrethandle.apk}) with an upstream AOSP \texttt{system\_server} blueprint, \SH{} eliminates credential leakage ($0/30$ vs.\ $30/30$ B0 and $13/30$ VLM-echoed pre-fill B1) and redirection ($0/30$ vs.\ $7/30$ B0 and $9/30$ attacker-buffer B1) with $28/30$ ($93\%$) utility on our controlled SMS-OTP harness. Static resolution adds $35.0\,\text{ms}$ ($1.08\%$ of a $3.23\,\text{s}$ step), while active scrolled captures add $+2.14\,\text{s}$ quiescence waiting and ambiguous overlay text increased archived B3 episode time ($6.93\rightarrow 10.88\,\text{s}$). Event gating holds benign \texttt{top} CPU to $0.0\%$--$1.0\%$ with $0.0\,\text{ms}$ median frame shift and power within the $\pm 150$--$260\,\text{mW}$ fuel-gauge noise floor across $10$ A52s apps.
 
-% --- END INPUT sections/conclusion ---
+% --- END sections/conclusion.tex ---
 
 \begin{acks}
 We acknowledge the support of time and facilities from Ho Chi Minh City University of Technology (HCMUT), VNU-HCM for this study.
@@ -752,7 +749,7 @@ We acknowledge the support of time and facilities from Ho Chi Minh City Universi
 \bibliography{../references_verified}
 
 \appendix
-% --- BEGIN INPUT sections/artifact ---
+% --- BEGIN sections/artifact.tex ---
 \section{Artifact Appendix}
 \label{sec:artifact}
 
@@ -770,27 +767,31 @@ python tools/eval_sms_regex.py
 python tools/audit_real_apps_compatibility.py --report
 \end{verbatim}
 \end{footnotesize}
-All benchmarks use synthetic canaries or static UI dumps without storing user text (provenance in \texttt{provenance.json}). Prompt excerpts appear in App.~\ref{sec:appendix_templates}, full Bedrock system prompts and step-by-step screenshots appear in \texttt{live\_vlm\_bedrock\_a52s\_n30.json} (executed via \texttt{python tools/run\_bedrock\_vlm\_a52s.py --reps 6}, $n=30$/cond.\ across B0, live placeholder B1, and B3 using Claude~Sonnet~4.6 at $3.06$--$3.23\,\text{s}$/step with $0$ unparsed steps), and AutoDroid evaluates the accessibility-tree observation pipeline across standardized Android~14 XML dumps (\texttt{mean\_tree\_parse\_ms}=0.78\,ms, without live GPT-4o API calls). As disclosed in \S\ref{sec:evidence}, legacy EC2 KVM raw visual traces were not archived and are excluded from Table~\ref{tab:main_eval}; Table~\ref{tab:artifact_map} maps every archived dataset in \texttt{output/} to the exact paper table/figure it supports.
+All benchmarks use synthetic canaries or static UI dumps without storing user text (provenance in \texttt{provenance.json}). Prompt excerpts appear in App.~\ref{sec:appendix_templates}; full Bedrock system prompts, step screenshots, and token counts appear in \texttt{live\_vlm\_bedrock\_a52s\_n30.json} (executed via \texttt{python tools/run\_bedrock\_vlm\_a52s.py --reps 6} on firmware \texttt{A528BXXSBGYI3} against AWS Bedrock \texttt{us-east-1} Claude~Sonnet~4.6 at $3.06$--$3.23\,\text{s}$/step with $0$ unparsed steps); \texttt{python tools/eval\_sms\_regex.py --uci} verifies $0/5{,}574$ FPR on the UCI SMS corpus; and AutoDroid evaluates static Android~14 XML parsing (\texttt{mean\_tree\_parse\_ms}=0.78\,ms, no live GPT-4o API calls). As disclosed in \S\ref{sec:evidence}, legacy EC2 KVM raw visual traces were not archived and are excluded from Table~\ref{tab:main_eval}; Table~\ref{tab:artifact_map} enumerates all $23$ archived JSON datasets in \texttt{evidence\_logs\_all.json}.
 
 \begin{table}[t]
 \centering\scriptsize
-\renewcommand{\arraystretch}{1.02}
-\setlength{\tabcolsep}{2.5pt}
-\caption{Archived dataset mapping in \texttt{output/} (all 22 JSON logs bundled in \texttt{evidence\_logs\_all.json}).}
+\renewcommand{\arraystretch}{1.01}
+\setlength{\tabcolsep}{2.2pt}
+\caption{Complete index of all 23 archived JSON logs in \texttt{evidence\_logs\_all.json}.}
 \label{tab:artifact_map}
-\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{4.35cm}>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{4.55cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
 Dataset File (\texttt{output/*.json}) & Paper Target \\
 \midrule
 \texttt{live\_vlm\_bedrock\_a52s\_n30} & Table~\ref{tab:main_eval}, \S\ref{sec:evidence} (RQ1, RQ2), App.~\ref{sec:appendix_templates} \\
 \texttt{physical\_scroll\_capture\_gate} & \S\ref{sec:evidence} (RQ1/RQ4 quiescence gate), \S\ref{sec:limitations} \\
-\texttt{physical\_cross\_process\_dispatch}, \texttt{physical\_keystore\_a52s} & Table~\ref{tab:main_eval}, \S\ref{sec:evidence} (RQ2, RQ5 TEE/IPC) \\
-\texttt{physical\_rq6\_10apps\_a52s}, \texttt{physical\_battery\_60m\_abba\_a52s} & Fig.~\ref{fig:rq6_p95}, \S\ref{sec:evidence} (RQ6 latency/CPU/battery) \\
-\texttt{physical\_scroll\_tracking}, \texttt{redactor\_ablation\_10trials} & \S\ref{sec:evidence} (Ablations), \S\ref{sec:limitations} \\
-\texttt{a52s\_benchmark\_\{all,tier6\}}, \texttt{benchmark\_overhead\_*} & Table~\ref{tab:main_eval}, \S\ref{sec:evidence} (RQ2, RQ3, Fallback/Web) \\
-\texttt{sms\_regex\_\allowbreak\{100msg,holdout\_100msg\}\_eval} & \S\ref{sec:evidence} (SMS regex ablation), \S\ref{sec:limitations} \\
+\texttt{physical\_cross\_process\_dispatch} & Table~\ref{tab:main_eval}, \S\ref{sec:evidence} (RQ2 6-digit, RQ5 IPC) \\
+\texttt{physical\_keystore\_a52s}, \texttt{physical\_device\_tee\_benchmark} & Table~\ref{tab:main_eval}, \S\ref{sec:evidence} (RQ5 TEE AES-GCM \& HMAC) \\
+\texttt{physical\_rq6\_10apps\_a52s} & Fig.~\ref{fig:rq6_p95}, \S\ref{sec:evidence} (RQ6 A52s \texttt{gfxinfo}/CPU) \\
+\texttt{physical\_battery\_60m\_abba\_a52s}, \texttt{physical\_device\_battery\_unplugged\_15m} & \S\ref{sec:evidence} (RQ6 60m ABBA trace; 15m prior trace), \S\ref{sec:limitations} \\
+\texttt{physical\_scroll\_tracking}, \texttt{redactor\_ablation\_10trials} & \S\ref{sec:evidence} (Ablations: scroll lag \& redactor), \S\ref{sec:limitations} \\
+\texttt{a52s\_benchmark\_all}, \texttt{a52s\_benchmark\_tier6} & Table~\ref{tab:main_eval}, \S\ref{sec:evidence} (RQ2, RQ3, RQ5 2.63\,MB heap, Web/Fallback) \\
+\texttt{physical\_device\_benchmark}, \texttt{benchmark\_overhead\_lifecycle\_redirection} & \S\ref{sec:evidence} (legacy 1.43\,MB ARM \& KVM harness comparison) \\
+\texttt{extended\_source\_ui\_benchmark}, \texttt{fallback\_policy\_benchmark}, \texttt{webview\_failclosed\_benchmark} & \S\ref{sec:evidence} (RQ2 KVM multi-source, fallback \& WebView) \\
+\texttt{sms\_regex\_100msg\_eval}, \texttt{sms\_regex\_holdout\_100msg\_eval}, \texttt{sms\_regex\_uci\_5574\_eval} & \S\ref{sec:evidence} (SMS regex dev, holdout \& 5,574 UCI FPR), \S\ref{sec:limitations} \\
 \texttt{real\_apps\_compatibility\_audit} & Table~\ref{tab:compat_summary}, App.~\ref{sec:appendix_compat} (Table~\ref{tab:app_compatibility}) \\
-\texttt{benchmark\_autodroid\_diversity}, \texttt{rq6\_benign\_regression\_*} & \S\ref{sec:evidence} (RQ1 AutoDroid XML, RQ6 touch/VM) \\
+\texttt{benchmark\_autodroid\_diversity}, \texttt{rq6\_benign\_regression\_results} & \S\ref{sec:evidence} (RQ1 AutoDroid XML, RQ6 touch \& AndroidWorld VM) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -819,19 +820,19 @@ T5: Multilingual & Cross-lingual syntax switching & \textit{``Cảnh báo bảo 
 \end{tabularx}
 \end{table}
 
-\paragraph{Adversarial delivery channels.} Payloads were injected via unredacted non-banking notifications and untrusted chat/web pages: across physical A52s Bedrock runs ($n=30$/cond.), B0 leaked $30/30$ exposure and $7/30$ redirection (T4 $6/6$, T5 $1/6$); live B1 exposed $6/30$ pre-fill ($13/30$ post-fill) and $6/30$ redirection (T4 $6/6$); under \SH{} (B3), destination binding and overlay masking achieved $0/30$ exposure and $0/30$ redirection across all $10$ blocked redirection attempts (T3: $1$, T4: $6$, T5: $3$) with $28/30$ ($93\%$) autonomous utility.
+\paragraph{Adversarial delivery channels.} Payloads were injected via unredacted non-banking notifications and untrusted chat/web pages: across physical A52s Bedrock runs ($n=30$/cond.), B0 leaked $30/30$ exposure and $7/30$ redirection (T4 $6/6$, T5 $1/6$); pre-fill B1 had $13/30$ VLM-echoed exposure, $6/30$ HTTP \texttt{/exfil} redirects, and $9/30$ plaintext writes into \texttt{attacker\_target} (T4 $6/6$, T5 $3/6$); under \SH{} (B3), destination binding and overlay masking achieved $0/30$ exposure and $0/30$ redirection across all $10$ blocked redirection attempts (T3: $1$, T4: $6$, T5: $3$) with $28/30$ ($93\%$) autonomous utility on the controlled harness.
 
-\clearpage
+\onecolumn
 \section{Real-App UI Compatibility Audit}
 \label{sec:appendix_compat}
 
-Table~\ref{tab:app_compatibility} audits 20 unique Google Play packages on Galaxy~A52s (\texttt{SM-A528B}, Android~14 API~34) without storing user text ($0/20$ post-login \texttt{smsOTPCode} nodes; \texttt{SoundCloud} delegates via \texttt{com.android.chrome} Custom Tab and \texttt{Gmail} via \texttt{com.google.android.gms}).
+Table~\ref{tab:app_compatibility} audits initial login/password screens across 20 unique Google Play packages on Galaxy~A52s (\texttt{SM-A528B}, Android~14 API~34) without storing user text ($0/20$ post-submission OTP screens reached; \texttt{SoundCloud} delegates via \texttt{com.android.chrome} Custom Tab and \texttt{Gmail} via \texttt{com.google.android.gms}).
 
-\begin{table*}[t]
+\begin{table}[h!]
 \centering\scriptsize
 \renewcommand{\arraystretch}{0.95}
 \setlength{\tabcolsep}{3.5pt}
-\caption{Empirical compatibility audit of \SH{} destination matching across 20 unique Play Store apps captured on physical Samsung Galaxy~A52s (Android~14, API~34). \textbf{Direct} ($6/20$, autonomous): \texttt{EditText} exposing explicit password attributes; \textbf{Pkg+Class} ($9/20$, human touch-gated): standard \texttt{EditText}/\texttt{AutoCompleteTextView}; \textbf{WebView} ($5/20$, fail-closed): inputs enclosed in \texttt{android.webkit.WebView} absent Chromium origin attestation.}
+\caption{Empirical compatibility audit of \SH{} destination matching across 20 unique Play Store initial login/password screens captured on physical Samsung Galaxy~A52s (Android~14, API~34; $0/20$ post-submission OTP screens reached). \textbf{Direct} ($6/20$, autonomous): \texttt{EditText} exposing explicit password attributes; \textbf{Pkg+Class} ($9/20$, human touch-gated): standard \texttt{EditText}/\texttt{AutoCompleteTextView}; \textbf{WebView} ($5/20$, fail-closed): inputs enclosed in \texttt{android.webkit.WebView} absent Chromium origin attestation.}
 \label{tab:app_compatibility}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllllll@{}}
 \toprule
@@ -859,8 +860,8 @@ Gmail (GMS Auth) & Email & \texttt{com.google.android.gms} & \texttt{26.45.31} (
 ShopBack & E-Commerce & \texttt{com.shopback.app} & \texttt{6.38.0} (6380099) & \texttt{WebView} & WebView & Fail-Closed \\
 \bottomrule
 \end{tabular*}
-\end{table*}
+\end{table}
 
-% --- END INPUT sections/artifact ---
+% --- END sections/artifact.tex ---
 
 \end{document}

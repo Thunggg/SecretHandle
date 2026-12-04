@@ -31,6 +31,7 @@ import javax.crypto.spec.GCMParameterSpec;
 public final class Vault {
 
     public static final long TTL_MS = 5 * 60 * 1000L;
+    public static final int K_MAX = 3;
     private static final String KEYSTORE_ALIAS = "SecretHandleVaultAesGcm";
     private static final String ANDROID_KEYSTORE = "AndroidKeyStore";
     private static final int GCM_TAG_BITS = 128;
@@ -52,7 +53,9 @@ public final class Vault {
         public final long expiresAt;
         public int budget;
         public int remainingUses;
+        public int failedAttempts;
         public boolean used;
+        public boolean revoked;
 
         Entry(String handle, String secret, String source, String target, String targetOrigin, String targetField, long expiresAt, int budget) {
             this.handle = handle;
@@ -68,7 +71,9 @@ public final class Vault {
             this.expiresAt = expiresAt;
             this.budget = budget;
             this.remainingUses = budget;
+            this.failedAttempts = 0;
             this.used = false;
+            this.revoked = false;
         }
 
         Entry(String handle, String secret, String source, String target, String targetField, long expiresAt, int budget) {
@@ -270,11 +275,20 @@ public final class Vault {
         return mint(secret, source, null, null);
     }
 
+    private static void recordDestinationMismatch(Entry e) {
+        e.failedAttempts++;
+        if (e.failedAttempts >= K_MAX) {
+            e.revoked = true;
+            e.remainingUses = 0;
+            e.used = true;
+        }
+    }
+
     /**
      * Resolves a handle with destination binding check (Algorithm 2).
-     * Enforces both Package binding and Field-Class binding (intra-app redirection defense).
-     * Returns null if handle is unknown, expired, already used, or destination mismatches.
-     * Leaves handle live (used remains false) on mismatch to prevent DoS.
+     * Enforces both Package binding and Field-Class binding (intra-app redirection defense)
+     * plus bounded mismatch throttling (K_MAX = 3).
+     * Returns null if handle is unknown, expired, revoked, already used, or destination mismatches.
      */
     public static synchronized String reveal(String handle, String callerPackage, String callerField) {
         Entry e = ENTRIES.get(handle);
@@ -285,15 +299,17 @@ public final class Vault {
             ENTRIES.remove(handle);
             return null; // Expired
         }
-        if (e.used || e.remainingUses <= 0) {
-            return null; // Replay attack prevented or budget exhausted
+        if (e.revoked || e.used || e.remainingUses <= 0) {
+            return null; // Replay prevented, revoked at K_MAX, or budget exhausted
         }
         // Destination package binding verification:
         if (e.target != null && callerPackage != null && !e.target.equals(callerPackage)) {
+            recordDestinationMismatch(e);
             return null; // Cross-app redirection attempt rejected!
         }
         // Destination field-class binding verification (intra-app redirection defense):
         if (e.targetField != null && callerField != null && !e.targetField.equals(callerField)) {
+            recordDestinationMismatch(e);
             return null; // Intra-app field redirection attempt rejected!
         }
         String pt = unsealEntry(e);
@@ -320,21 +336,24 @@ public final class Vault {
             ENTRIES.remove(handle);
             return null; // Expired
         }
-        if (e.used || e.remainingUses <= 0) {
-            return null; // Replay attack prevented or budget exhausted
+        if (e.revoked || e.used || e.remainingUses <= 0) {
+            return null; // Replay prevented, revoked at K_MAX, or budget exhausted
         }
         // Package binding check
         if (e.target != null && callerPackage != null && !e.target.equals(callerPackage)) {
+            recordDestinationMismatch(e);
             return null; // Package mismatch rejected
         }
         // Origin binding check: Fail-closed on unattested or mismatched origins (Section 4.2 & Definition 5.1)
         if (e.targetOrigin != null) {
             if (callerOrigin == null || !e.targetOrigin.equalsIgnoreCase(callerOrigin)) {
+                recordDestinationMismatch(e);
                 return null; // Fail-closed: origin unattested or mismatched!
             }
         }
         // Field-class check
         if (e.targetField != null && callerField != null && !e.targetField.equals(callerField)) {
+            recordDestinationMismatch(e);
             return null; // Field mismatch rejected
         }
         String pt = unsealEntry(e);
@@ -361,11 +380,12 @@ public final class Vault {
             ENTRIES.remove(handle);
             return null;
         }
-        if (e.used || e.remainingUses <= 0) {
+        if (e.revoked || e.used || e.remainingUses <= 0) {
             return null;
         }
         // Step 1: Verified foreground package identity check
         if (e.target != null && (foregroundPackage == null || !e.target.equals(foregroundPackage))) {
+            recordDestinationMismatch(e);
             return null; // Cross-app fallback attempt rejected immediately!
         }
         // Step 2: Single-tap user touch confirmation verification
@@ -412,7 +432,7 @@ public final class Vault {
     public static synchronized boolean hasActiveSecrets() {
         long now = System.currentTimeMillis();
         for (Entry e : ENTRIES.values()) {
-            if (!e.used && e.remainingUses > 0 && now <= e.expiresAt) {
+            if (!e.revoked && !e.used && e.remainingUses > 0 && now <= e.expiresAt) {
                 return true;
             }
         }
@@ -436,7 +456,7 @@ public final class Vault {
             String tok = m.group();
             byte[] candDigest = sha256(tok);
             for (Entry e : ENTRIES.values()) {
-                if (!e.used && e.remainingUses > 0 && now <= e.expiresAt
+                if (!e.revoked && !e.used && e.remainingUses > 0 && now <= e.expiresAt
                         && Arrays.equals(e.secretDigest, candDigest)) {
                     return true;
                 }

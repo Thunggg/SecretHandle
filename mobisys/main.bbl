@@ -409,8 +409,8 @@
   Kim}, \bibinfo{person}{Hui-Cheol Yu}, {and} \bibinfo{person}{Changick Kim}.}
   \bibinfo{year}{2026}\natexlab{}.
 \newblock \showarticletitle{{MATE}: Mobile Agent Trustworthy Execution for Safe
-  and Efficient Mobile Control}. In \bibinfo{booktitle}{\emph{Findings of the
-  Association for Computational Linguistics: EMNLP}}.
+  and Efficient Mobile Control}. In \bibinfo{booktitle}{\emph{Proceedings of
+  the Conference on Empirical Methods in Natural Language Processing (EMNLP)}}.
 \newblock
 \newblock
 \shownote{arXiv:2611.25526}.

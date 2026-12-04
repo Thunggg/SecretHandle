@@ -266,7 +266,8 @@ public class RedactionAccessibilityService extends AccessibilityService {
             String[] p = s.split(",");
             Rect r = new Rect(Integer.parseInt(p[0]), Integer.parseInt(p[1]),
                     Integer.parseInt(p[2]), Integer.parseInt(p[3]));
-            if (addMask(s, r)) {
+            boolean editable = p.length > 4 && "1".equals(p[4]);
+            if (addMask(s, r, editable)) {
                 added++;
             }
         }
@@ -316,7 +317,9 @@ public class RedactionAccessibilityService extends AccessibilityService {
             Rect r = new Rect();
             node.getBoundsInScreen(r);
             if (r.width() > 0 && r.height() > 0 && r.bottom > 88 && r.top < 2360) {
-                out.add(r.left + "," + r.top + "," + r.right + "," + r.bottom);
+                CharSequence cls = node.getClassName();
+                boolean isEditable = node.isEditable() || (cls != null && cls.toString().contains("EditText"));
+                out.add(r.left + "," + r.top + "," + r.right + "," + r.bottom + "," + (isEditable ? "1" : "0"));
             }
         }
         for (int i = 0; i < node.getChildCount(); i++) {
@@ -324,9 +327,9 @@ public class RedactionAccessibilityService extends AccessibilityService {
         }
     }
 
-    private boolean addMask(String spec, Rect r) {
+    private boolean addMask(String spec, Rect r, boolean isEditable) {
         TextView v = new TextView(this);
-        v.setText("SecretHandle: protected");
+        v.setText(isEditable ? "Protected value entered — tap Submit" : "SecretHandle: protected (hidden)");
         v.setTextColor(0xFFE8F0FE);
         v.setTextSize(11);
         v.setGravity(Gravity.CENTER);

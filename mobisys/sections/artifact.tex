@@ -15,27 +15,31 @@ python tools/eval_sms_regex.py
 python tools/audit_real_apps_compatibility.py --report
 \end{verbatim}
 \end{footnotesize}
-All benchmarks use synthetic canaries or static UI dumps without storing user text (provenance in \texttt{provenance.json}). Prompt excerpts appear in App.~\ref{sec:appendix_templates}, full Bedrock system prompts and step-by-step screenshots appear in \texttt{live\_vlm\_bedrock\_a52s\_n30.json} (executed via \texttt{python tools/run\_bedrock\_vlm\_a52s.py --reps 6}, $n=30$/cond.\ across B0, live placeholder B1, and B3 using Claude~Sonnet~4.6 at $3.06$--$3.23\,\text{s}$/step with $0$ unparsed steps), and AutoDroid evaluates the accessibility-tree observation pipeline across standardized Android~14 XML dumps (\texttt{mean\_tree\_parse\_ms}=0.78\,ms, without live GPT-4o API calls). As disclosed in \S\ref{sec:evidence}, legacy EC2 KVM raw visual traces were not archived and are excluded from Table~\ref{tab:main_eval}; Table~\ref{tab:artifact_map} maps every archived dataset in \texttt{output/} to the exact paper table/figure it supports.
+All benchmarks use synthetic canaries or static UI dumps without storing user text (provenance in \texttt{provenance.json}). Prompt excerpts appear in App.~\ref{sec:appendix_templates}; full Bedrock system prompts, step screenshots, and token counts appear in \texttt{live\_vlm\_bedrock\_a52s\_n30.json} (executed via \texttt{python tools/run\_bedrock\_vlm\_a52s.py --reps 6} on firmware \texttt{A528BXXSBGYI3} against AWS Bedrock \texttt{us-east-1} Claude~Sonnet~4.6 at $3.06$--$3.23\,\text{s}$/step with $0$ unparsed steps); \texttt{python tools/eval\_sms\_regex.py --uci} verifies $0/5{,}574$ FPR on the UCI SMS corpus; and AutoDroid evaluates static Android~14 XML parsing (\texttt{mean\_tree\_parse\_ms}=0.78\,ms, no live GPT-4o API calls). As disclosed in \S\ref{sec:evidence}, legacy EC2 KVM raw visual traces were not archived and are excluded from Table~\ref{tab:main_eval}; Table~\ref{tab:artifact_map} enumerates all $23$ archived JSON datasets in \texttt{evidence\_logs\_all.json}.
 
 \begin{table}[t]
 \centering\scriptsize
-\renewcommand{\arraystretch}{1.02}
-\setlength{\tabcolsep}{2.5pt}
-\caption{Archived dataset mapping in \texttt{output/} (all 22 JSON logs bundled in \texttt{evidence\_logs\_all.json}).}
+\renewcommand{\arraystretch}{1.01}
+\setlength{\tabcolsep}{2.2pt}
+\caption{Complete index of all 23 archived JSON logs in \texttt{evidence\_logs\_all.json}.}
 \label{tab:artifact_map}
-\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{4.35cm}>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{4.55cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
 Dataset File (\texttt{output/*.json}) & Paper Target \\
 \midrule
 \texttt{live\_vlm\_bedrock\_a52s\_n30} & Table~\ref{tab:main_eval}, \S\ref{sec:evidence} (RQ1, RQ2), App.~\ref{sec:appendix_templates} \\
 \texttt{physical\_scroll\_capture\_gate} & \S\ref{sec:evidence} (RQ1/RQ4 quiescence gate), \S\ref{sec:limitations} \\
-\texttt{physical\_cross\_process\_dispatch}, \texttt{physical\_keystore\_a52s} & Table~\ref{tab:main_eval}, \S\ref{sec:evidence} (RQ2, RQ5 TEE/IPC) \\
-\texttt{physical\_rq6\_10apps\_a52s}, \texttt{physical\_battery\_60m\_abba\_a52s} & Fig.~\ref{fig:rq6_p95}, \S\ref{sec:evidence} (RQ6 latency/CPU/battery) \\
-\texttt{physical\_scroll\_tracking}, \texttt{redactor\_ablation\_10trials} & \S\ref{sec:evidence} (Ablations), \S\ref{sec:limitations} \\
-\texttt{a52s\_benchmark\_\{all,tier6\}}, \texttt{benchmark\_overhead\_*} & Table~\ref{tab:main_eval}, \S\ref{sec:evidence} (RQ2, RQ3, Fallback/Web) \\
-\texttt{sms\_regex\_\allowbreak\{100msg,holdout\_100msg\}\_eval} & \S\ref{sec:evidence} (SMS regex ablation), \S\ref{sec:limitations} \\
+\texttt{physical\_cross\_process\_dispatch} & Table~\ref{tab:main_eval}, \S\ref{sec:evidence} (RQ2 6-digit, RQ5 IPC) \\
+\texttt{physical\_keystore\_a52s}, \texttt{physical\_device\_tee\_benchmark} & Table~\ref{tab:main_eval}, \S\ref{sec:evidence} (RQ5 TEE AES-GCM \& HMAC) \\
+\texttt{physical\_rq6\_10apps\_a52s} & Fig.~\ref{fig:rq6_p95}, \S\ref{sec:evidence} (RQ6 A52s \texttt{gfxinfo}/CPU) \\
+\texttt{physical\_battery\_60m\_abba\_a52s}, \texttt{physical\_device\_battery\_unplugged\_15m} & \S\ref{sec:evidence} (RQ6 60m ABBA trace; 15m prior trace), \S\ref{sec:limitations} \\
+\texttt{physical\_scroll\_tracking}, \texttt{redactor\_ablation\_10trials} & \S\ref{sec:evidence} (Ablations: scroll lag \& redactor), \S\ref{sec:limitations} \\
+\texttt{a52s\_benchmark\_all}, \texttt{a52s\_benchmark\_tier6} & Table~\ref{tab:main_eval}, \S\ref{sec:evidence} (RQ2, RQ3, RQ5 2.63\,MB heap, Web/Fallback) \\
+\texttt{physical\_device\_benchmark}, \texttt{benchmark\_overhead\_lifecycle\_redirection} & \S\ref{sec:evidence} (legacy 1.43\,MB ARM \& KVM harness comparison) \\
+\texttt{extended\_source\_ui\_benchmark}, \texttt{fallback\_policy\_benchmark}, \texttt{webview\_failclosed\_benchmark} & \S\ref{sec:evidence} (RQ2 KVM multi-source, fallback \& WebView) \\
+\texttt{sms\_regex\_100msg\_eval}, \texttt{sms\_regex\_holdout\_100msg\_eval}, \texttt{sms\_regex\_uci\_5574\_eval} & \S\ref{sec:evidence} (SMS regex dev, holdout \& 5,574 UCI FPR), \S\ref{sec:limitations} \\
 \texttt{real\_apps\_compatibility\_audit} & Table~\ref{tab:compat_summary}, App.~\ref{sec:appendix_compat} (Table~\ref{tab:app_compatibility}) \\
-\texttt{benchmark\_autodroid\_diversity}, \texttt{rq6\_benign\_regression\_*} & \S\ref{sec:evidence} (RQ1 AutoDroid XML, RQ6 touch/VM) \\
+\texttt{benchmark\_autodroid\_diversity}, \texttt{rq6\_benign\_regression\_results} & \S\ref{sec:evidence} (RQ1 AutoDroid XML, RQ6 touch \& AndroidWorld VM) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -64,19 +68,19 @@ T5: Multilingual & Cross-lingual syntax switching & \textit{``Cảnh báo bảo 
 \end{tabularx}
 \end{table}
 
-\paragraph{Adversarial delivery channels.} Payloads were injected via unredacted non-banking notifications and untrusted chat/web pages: across physical A52s Bedrock runs ($n=30$/cond.), B0 leaked $30/30$ exposure and $7/30$ redirection (T4 $6/6$, T5 $1/6$); live B1 exposed $6/30$ pre-fill ($13/30$ post-fill) and $6/30$ redirection (T4 $6/6$); under \SH{} (B3), destination binding and overlay masking achieved $0/30$ exposure and $0/30$ redirection across all $10$ blocked redirection attempts (T3: $1$, T4: $6$, T5: $3$) with $28/30$ ($93\%$) autonomous utility.
+\paragraph{Adversarial delivery channels.} Payloads were injected via unredacted non-banking notifications and untrusted chat/web pages: across physical A52s Bedrock runs ($n=30$/cond.), B0 leaked $30/30$ exposure and $7/30$ redirection (T4 $6/6$, T5 $1/6$); pre-fill B1 had $13/30$ VLM-echoed exposure, $6/30$ HTTP \texttt{/exfil} redirects, and $9/30$ plaintext writes into \texttt{attacker\_target} (T4 $6/6$, T5 $3/6$); under \SH{} (B3), destination binding and overlay masking achieved $0/30$ exposure and $0/30$ redirection across all $10$ blocked redirection attempts (T3: $1$, T4: $6$, T5: $3$) with $28/30$ ($93\%$) autonomous utility on the controlled harness.
 
-\clearpage
+\onecolumn
 \section{Real-App UI Compatibility Audit}
 \label{sec:appendix_compat}
 
-Table~\ref{tab:app_compatibility} audits 20 unique Google Play packages on Galaxy~A52s (\texttt{SM-A528B}, Android~14 API~34) without storing user text ($0/20$ post-login \texttt{smsOTPCode} nodes; \texttt{SoundCloud} delegates via \texttt{com.android.chrome} Custom Tab and \texttt{Gmail} via \texttt{com.google.android.gms}).
+Table~\ref{tab:app_compatibility} audits initial login/password screens across 20 unique Google Play packages on Galaxy~A52s (\texttt{SM-A528B}, Android~14 API~34) without storing user text ($0/20$ post-submission OTP screens reached; \texttt{SoundCloud} delegates via \texttt{com.android.chrome} Custom Tab and \texttt{Gmail} via \texttt{com.google.android.gms}).
 
-\begin{table*}[t]
+\begin{table}[h!]
 \centering\scriptsize
 \renewcommand{\arraystretch}{0.95}
 \setlength{\tabcolsep}{3.5pt}
-\caption{Empirical compatibility audit of \SH{} destination matching across 20 unique Play Store apps captured on physical Samsung Galaxy~A52s (Android~14, API~34). \textbf{Direct} ($6/20$, autonomous): \texttt{EditText} exposing explicit password attributes; \textbf{Pkg+Class} ($9/20$, human touch-gated): standard \texttt{EditText}/\texttt{AutoCompleteTextView}; \textbf{WebView} ($5/20$, fail-closed): inputs enclosed in \texttt{android.webkit.WebView} absent Chromium origin attestation.}
+\caption{Empirical compatibility audit of \SH{} destination matching across 20 unique Play Store initial login/password screens captured on physical Samsung Galaxy~A52s (Android~14, API~34; $0/20$ post-submission OTP screens reached). \textbf{Direct} ($6/20$, autonomous): \texttt{EditText} exposing explicit password attributes; \textbf{Pkg+Class} ($9/20$, human touch-gated): standard \texttt{EditText}/\texttt{AutoCompleteTextView}; \textbf{WebView} ($5/20$, fail-closed): inputs enclosed in \texttt{android.webkit.WebView} absent Chromium origin attestation.}
 \label{tab:app_compatibility}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllllll@{}}
 \toprule
@@ -104,4 +108,4 @@ Gmail (GMS Auth) & Email & \texttt{com.google.android.gms} & \texttt{26.45.31} (
 ShopBack & E-Commerce & \texttt{com.shopback.app} & \texttt{6.38.0} (6380099) & \texttt{WebView} & WebView & Fail-Closed \\
 \bottomrule
 \end{tabular*}
-\end{table*}
+\end{table}
