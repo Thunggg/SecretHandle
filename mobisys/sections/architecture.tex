@@ -14,21 +14,21 @@
 \node[sh/component, text width=12.4cm, minimum height=0.78cm] (agent) at (6.5, 4.1)
   {\textbf{Unprivileged Agent UID}\quad sees \texttt{SH-XXXXXX} ($k_{\max}{=}3$) + masked frames; no \texttt{READ\_FRAME\_BUFFER}};
 
-\node[sh/defense]        (mint)     at ( 1.4, 1.8) {\textbf{SecretBrokerSvc}\\EN/VI regex + clipb.\\$\rightarrow$ \texttt{SH-XXXXXX}};
-\node[sh/infrastructure] (keys)     at ( 4.8, 1.8) {\textbf{AndroidKeyStore}\\TEE AES-256-GCM\\SHA-256 + \texttt{Vault}};
-\node[sh/defense]        (resolver) at ( 8.3, 1.8) {\textbf{SDK Bridge / Resolver}\\Binder IPC + bind\\atomic CAS ($k_{\max}{=}3$)};
-\node[sh/defense]        (redactor) at (11.8, 1.8) {\textbf{RedactionA11ySvc}\\overlay + touch pass\\quiescence gate};
+\node[sh/defense]        (mint)     at ( 1.25, 1.8) {\textbf{SecretBrokerSvc}\\EN/VI regex + clipb.\\$\rightarrow$ \texttt{SH-XXXXXX}};
+\node[sh/infrastructure] (keys)     at ( 4.70, 1.8) {\textbf{AndroidKeyStore}\\TEE AES-256-GCM\\SHA-256 + \texttt{Vault}};
+\node[sh/defense]        (resolver) at ( 8.45, 1.8) {\textbf{SDK Bridge / Resolver}\\Binder IPC + bind\\atomic CAS ($k_{\max}{=}3$)};
+\node[sh/defense]        (redactor) at (12.00, 1.8) {\textbf{RedactionA11ySvc}\\overlay + touch pass\\quiescence gate};
 
-\node[sh/source, minimum height=1.25cm] (src) at (1.4,-0.65)
+\node[sh/source, minimum height=1.25cm] (src) at (1.25,-0.65)
   {\textbf{Stock Android~14}\\NotifListener (API~34),\\clipboard w/ flag};
-\node[sh/infrastructure] (confirm) at (4.8,-0.65) {\textbf{Touch Gate}\\Pkg+Class confirm};
-\node[sh/component]      (app)     at (8.3,-0.65) {\textbf{Target App / WebView}\\native \texttt{EditText}\\or fail-closed WebView};
+\node[sh/infrastructure] (confirm) at (4.70,-0.65) {\textbf{Touch Gate}\\Pkg+Class confirm};
+\node[sh/component]      (app)     at (8.45,-0.65) {\textbf{Target App / WebView}\\native \texttt{EditText}\\or fail-closed WebView};
 
 \begin{scope}[on background layer]
   \node[sh/group, draw=shgreen, very thick, solid, fit=(mint)(keys)(resolver)(redactor)] (trusted) {};
 \end{scope}
-\node[font=\footnotesize\bfseries, anchor=south, text=shgreen!80!black, fill=white, inner sep=1.5pt] at ($(keys.north |- trusted.north)+(0.35,0.03)$)
-  {(a) Zero-Root Broker (\texttt{b3secrethandle.apk}, API~34)};
+\node[font=\footnotesize\bfseries, anchor=south, text=shgreen!80!black, fill=white, inner sep=1.5pt] at ($(keys.north |- trusted.north)+(-0.1,0.03)$)
+  {(a) Zero-Root Broker (API~34)};
 
 \draw[sh/secureflow] (src.north) -- node[sh/label,midway]{raw text} (mint.south);
 \draw[sh/flow] (mint.north) -- node[sh/label,pos=0.62]{\texttt{SH-XXXXXX}} (agent.south -| mint.north);

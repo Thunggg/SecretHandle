@@ -71,7 +71,7 @@ By Theorem~\ref{thm:confinement}, any injected \Enter{} at an attacker target $x
 Let an adversary make at most $Q$ online acceptance attempts and observe handles of its choice through authorized mint events. Under Assumptions~\ref{ass:tcb} and~\ref{ass:crypto}, the probability that it causes acceptance of handle metadata not emitted by \Mint{} is at most $\Adv^{\mathsf{euf}}_{F,\mathcal{B}}(\lambda)+Q/2^\lambda$.
 \end{theorem}
 \begin{proof}
-Producing un-minted valid metadata reduces to forging the EUF-CMA authenticator $\Adv^{\mathsf{euf}}_{F,\mathcal{B}}(\lambda)$, while online identifier guessing succeeds with probability $\le Q/2^\lambda$ (for the broker's $2^{24}$ visual alias, online $k_{\max}=3$ throttling bounds guesses to $3/2^{24}$ per handle).
+Producing un-minted valid metadata reduces to forging the EUF-CMA authenticator $\Adv^{\mathsf{euf}}_{F,\mathcal{B}}(\lambda)$, while online identifier guessing succeeds with probability $\le Q/2^\lambda$ (for the broker's $2^{24}$ visual alias, Alg.~\ref{alg:resolve} Line~2's global per-caller miss limit bounds blind guessing, while $k_{\max}=3$ caps retries per live handle).
 \end{proof}
 
 \begin{proposition}[Single-use linearizability]

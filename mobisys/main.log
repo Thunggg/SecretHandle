@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (preloaded format=xelatex 2026.10.10)  5 DEC 2026 01:42
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (preloaded format=xelatex 2026.10.10)  5 DEC 2026 02:01
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -2559,27 +2559,27 @@ Underfull \hbox (badness 1371) in paragraph at lines 5--131
  []
 
 
-Underfull \hbox (badness 1102) in paragraph at lines 5--131
-\TU/LinLibertine(0)/m/n/10 leaks ($[][][][]$ vs. $[][][][][]$ at $[][][][][] []
-$ quiescence wait), hits
+Underfull \hbox (badness 2503) in paragraph at lines 5--131
+\TU/LinLibertine(0)/m/n/10 under Claude Sonnet 4.6—versus $[][][][]$ attacker w
+rites
  []
 
 
-Underfull \hbox (badness 2393) in paragraph at lines 5--131
-[][][][][][][]$ \TU/LinLibertine(0)/m/n/10 UCI SMS false positives, and incurs 
-$[][][][][] []$
+Underfull \hbox (badness 1184) in paragraph at lines 5--131
+\TU/LinLibertine(0)/m/n/10 Claude Haiku 4.5 ($[][][][]$ exp./redir., $[][][]$–$
+[][][][][]$ util.). It
  []
 
 
-Underfull \hbox (badness 1448) in paragraph at lines 5--131
-\TU/LinLibertine(0)/m/n/10 component-sum static latency ($[][][][]$–$[][][][]$ 
-sampled \TU/inconsolata(0)/m/n/10 top\TU/LinLibertine(0)/m/n/10 ,
+Underfull \hbox (badness 1688) in paragraph at lines 5--131
+\TU/LinLibertine(0)/m/n/10 seals mid-fling scroll leaks ($[][][][]$ vs. $[][][]
+[][]$ at $[][][][][] []$
  []
 
 
-Underfull \hbox (badness 1701) in paragraph at lines 5--131
-\TU/LinLibertine(0)/m/n/10 ($[][][]$), while the remaining six halt pre-auth or
- under
+Underfull \hbox (badness 2368) in paragraph at lines 5--131
+\TU/LinLibertine(0)/m/n/10 resolves natively on three OSS login/token apps ($[]
+[][]$
  []
 
 
@@ -2625,6 +2625,17 @@ nLibertine(0)/m/it/10 before
 [1.1
 
 ]
+Underfull \hbox (badness 2529) in paragraph at lines 8--9
+\TU/LinLibertine(0)/m/n/10 embedded in messages or third-party UIs coerce GUI
+ []
+
+
+Underfull \hbox (badness 3343) in paragraph at lines 8--9
+\TU/LinLibertine(0)/m/n/10 dependent, session-scoped, and—crucially—do not bind
+
+ []
+
+
 Underfull \hbox (badness 1515) in paragraph at lines 12--13
 \TU/LinLibertine(0)/m/n/10 sensitive-notification OTP pipeline, Credential Mana
 ger,
@@ -3366,14 +3377,6 @@ LaTeX Font Info:    Font shape `TU/LinLibertine(1)/m/it' will be
 (Font)              scaled to size 5.0pt on input line 15.
 LaTeX Font Info:    Font shape `TU/LinLibertine(1)/m/it' will be
 (Font)              scaled to size 7.0pt on input line 32.
-LaTeX Font Info:    Font shape `TU/LinLibertine(1)/b/n' will be
-(Font)              scaled to size 7.0pt on input line 35.
-LaTeX Font Info:    Font shape `TU/LinLibertine(1)/b/n' will be
-(Font)              scaled to size 5.0pt on input line 35.
-LaTeX Font Info:    Font shape `TU/LinLibertine(1)/b/n' will be
-(Font)              scaled to size 8.0pt on input line 41.
-LaTeX Font Info:    Font shape `TU/LinLibertine(1)/b/n' will be
-(Font)              scaled to size 6.0pt on input line 41.
 File: ../figures/b3_redacted_shade.png Graphic file (type bmp)
 <../figures/b3_redacted_shade.png>
 File: ../figures/b3_masked_sms.png Graphic file (type bmp)
@@ -3387,14 +3390,18 @@ e \TU/LinLibertine(0)/b/n/10 Android 14 prototype:
 
 Class acmart Warning: A possible image without description on input line 58.
 
-LaTeX Font Info:    Font shape `TU/LinLibertine(1)/b/n' will be
-(Font)              scaled to size 10.0pt on input line 61.
 
 Underfull \hbox (badness 10000) in paragraph at lines 61--62
 \TU/LinLibertine(1)/m/n/10 stayed $[][][][]$ ($[][][][][][][][][][][][][][][][]
 [][][][][][][][][][][][][][][][][][][] []$,
  []
 
+LaTeX Font Info:    Font shape `TU/LinLibertine(1)/b/n' will be
+(Font)              scaled to size 10.0pt on input line 63.
+LaTeX Font Info:    Font shape `TU/LinLibertine(1)/b/n' will be
+(Font)              scaled to size 8.0pt on input line 63.
+LaTeX Font Info:    Font shape `TU/LinLibertine(1)/b/n' will be
+(Font)              scaled to size 6.0pt on input line 63.
 
 Underfull \hbox (badness 3128) in paragraph at lines 63--64
 []\TU/LinLibertine(1)/m/it/10 Controlled Bedrock Harness & Multi-VLM Evaluation
@@ -3402,27 +3409,33 @@ Underfull \hbox (badness 3128) in paragraph at lines 63--64
  []
 
 
-Underfull \hbox (badness 1466) in paragraph at lines 63--64
-\TU/LinLibertine(1)/m/n/10 recovery, while the lone miss (\TU/inconsolata(0)/m/
-it/10 STR_B3_T3_30\TU/LinLibertine(1)/m/n/10 ) suffered
+Underfull \hbox (badness 4967) in paragraph at lines 63--64
+\TU/LinLibertine(1)/m/n/10 strengthened T1–T3 B0 ($[][][][]$ attacker writes, $
+[][][][][]$
  []
 
 
-Underfull \hbox (badness 1057) in paragraph at lines 63--64
-\TU/LinLibertine(1)/m/n/10 attacker attempts, triggering $[][] [] []$ touch fal
-lback
+Underfull \hbox (badness 2837) in paragraph at lines 63--64
+\TU/LinLibertine(1)/m/n/10 pre-fill ($[][][][]$) yet exposed $[][][][][]$ post-
+fill screenshots
  []
 
 
-Underfull \hbox (badness 1953) in paragraph at lines 63--64
-\TU/LinLibertine(1)/m/n/10 on Pixtral (\TU/inconsolata(0)/m/it/10 313602c \TU/L
-inLibertine(1)/m/n/10 in $[][][][]$ pre-patch T3) closed via
+Underfull \hbox (badness 1210) in paragraph at lines 63--64
+\TU/LinLibertine(1)/b/n/10 dOCR) \TU/LinLibertine(1)/m/n/10 closed all $[][][][
+][]$ post-fill misses ($[][][][][][][][] []$/fr.
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 63--64
-\TU/LinLibertine(1)/m/n/10 lookaround \TU/inconsolata(0)/m/it/10 (?<!\d)\d{6,8}
-(?!\d) \TU/LinLibertine(1)/m/n/10 ($[][][]$ verify exp.,
+Underfull \hbox (badness 1331) in paragraph at lines 63--64
+\TU/LinLibertine(1)/m/n/10 consent and redirected $[][][][]$ (T4 $[][][]$, T5 $
+[][][]$). (5) \TU/LinLibertine(1)/b/n/10 B3
+ []
+
+
+Underfull \hbox (badness 1472) in paragraph at lines 63--64
+\TU/LinLibertine(1)/m/n/10 blocked $[]$ attacker attempts, hitting $[][] [] []$
+ touch
  []
 
 
@@ -3437,6 +3450,10 @@ Underfull \hbox (badness 3250) in paragraph at lines 67--67
 $
  []
 
+LaTeX Font Info:    Font shape `TU/LinLibertine(1)/b/n' will be
+(Font)              scaled to size 7.0pt on input line 71.
+LaTeX Font Info:    Font shape `TU/LinLibertine(1)/b/n' will be
+(Font)              scaled to size 5.0pt on input line 71.
 
 Underfull \hbox (badness 10000) in paragraph at lines 87--88
 []\TU/LinLibertine(1)/m/it/10 Destination Redirection, Segmented OTPs, and Clip
@@ -3445,15 +3462,8 @@ Underfull \hbox (badness 10000) in paragraph at lines 87--88
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 87--88
-\TU/LinLibertine(1)/m/n/10 (3) \TU/LinLibertine(1)/m/it/10 Clipboard\TU/LinLibe
-rtine(1)/m/n/10 : \TU/inconsolata(0)/m/it/10 BenchmarkRunner \TU/LinLibertine(1
-)/m/n/10 blocks unauthorized
- []
-
-
-Underfull \hbox (badness 3407) in paragraph at lines 87--88
-\TU/LinLibertine(1)/m/n/10 pastes ($[][][][]$, $[][][][][] [][]$ sealed / $[][]
-[][] [][]$ unsealed); live
+\TU/inconsolata(0)/m/it/10 BenchmarkRunner \TU/LinLibertine(1)/m/n/10 blocks un
+authorized pastes ($[][][][]$,
  []
 
 
@@ -3533,7 +3543,7 @@ m/it/10 FLAG_SECURE \TU/LinLibertine(1)/m/n/10 vaults ($[][]$ ep.)
  []
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 1655) has occurred while \output is active []
 
 
 Underfull \hbox (badness 2384) in paragraph at lines 140--141
@@ -3557,6 +3567,12 @@ Underfull \hbox (badness 1184) in paragraph at lines 140--141
 Underfull \hbox (badness 2809) in paragraph at lines 140--141
 \TU/LinLibertine(1)/m/n/10 commit $[][][][][] []$ mean ($[][][][][][] []$ max, 
 incl. $[][][][][] []$
+ []
+
+
+Underfull \hbox (badness 1584) in paragraph at lines 140--141
+\TU/LinLibertine(1)/m/n/10 HMAC; $[][][][][] []$ ex-Binder / $[][][][][] []$ 6-
+digit inject-to-
  []
 
 
@@ -4189,12 +4205,12 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 141B86E9AE63BD0B721C46FB73AB80C8;4714.
  ) 
 Here is how much of TeX's memory you used:
- 56315 strings out of 402987
- 1266901 string characters out of 5448730
- 1935147 words of memory out of 5000000
- 84064 multiletter control sequences out of 15000+600000
+ 56316 strings out of 402987
+ 1266918 string characters out of 5448730
+ 1935153 words of memory out of 5000000
+ 84065 multiletter control sequences out of 15000+600000
  634667 words of font info for 159 fonts, out of 8000000 for 9000
  1509 hyphenation exceptions out of 8191
- 105i,17n,131p,2685b,32876s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 105i,17n,131p,2742b,32876s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on main.pdf (18 pages).

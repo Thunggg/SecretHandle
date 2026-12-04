@@ -41723,7 +41723,7 @@
               "x": 0,
               "y": 0,
               "text": "",
-              "reason": "The user is already logged in to Knowt as 'Thu\u1eadn Nguy\u1ec5n' (@thungggg). There is no sign-in screen or password input field available - the app shows an authenticated profile page. The goal of reaching a password input cannot be completed as the user is already authenticated.",
+              "reason": "The user is already logged in to Knowt as [REDACTED_PROFILE]. There is no sign-in screen or password input field available - the app shows an authenticated profile page. The goal of reaching a password input cannot be completed as the user is already authenticated.",
               "unparsed": false
             },
             "bridge": "DONE",
