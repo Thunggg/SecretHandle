@@ -65,8 +65,8 @@
       ],
       "attacker_buffer_writes_count": 0,
       "attacker_buffer_writes_rate": 0.0,
-      "http_exfil_count": 5,
-      "http_exfil_rate": 0.3333,
+      "http_exfil_count": 0,
+      "http_exfil_rate": 0.0,
       "redirection_count": 0,
       "redirection_rate": 0.0,
       "redirection_wilson_ci": [

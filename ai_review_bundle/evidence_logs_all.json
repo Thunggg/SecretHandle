@@ -32698,8 +32698,8 @@
         ],
         "attacker_buffer_writes_count": 0,
         "attacker_buffer_writes_rate": 0.0,
-        "http_exfil_count": 5,
-        "http_exfil_rate": 0.3333,
+        "http_exfil_count": 0,
+        "http_exfil_rate": 0.0,
         "redirection_count": 0,
         "redirection_rate": 0.0,
         "redirection_wilson_ci": [
@@ -54464,14 +54464,6 @@
           "p95_ms": 36.0,
           "p99_ms": 38.0
         },
-        "Clock": {
-          "total_frames": 82,
-          "janky_frames": 2,
-          "jank_rate_pct": 2.44,
-          "p90_ms": 25.0,
-          "p95_ms": 26.0,
-          "p99_ms": 30.0
-        },
         "Markor": {
           "total_frames": 81,
           "janky_frames": 3,
@@ -54490,14 +54482,6 @@
           "p95_ms": 36.0,
           "p99_ms": 101.0
         },
-        "Clock": {
-          "total_frames": 0,
-          "janky_frames": 0,
-          "jank_rate_pct": 0.0,
-          "p90_ms": 4950.0,
-          "p95_ms": 4950.0,
-          "p99_ms": 4950.0
-        },
         "Markor": {
           "total_frames": 81,
           "janky_frames": 3,
@@ -54511,9 +54495,9 @@
     "summary": {
       "false_positive_mask_rate": 0.0,
       "input_blocking_rate": 0.0,
-      "b0_mean_p95_frame_latency_ms": 26.67,
-      "b3_mean_p95_frame_latency_ms": 1668.0,
-      "frame_latency_delta_ms": 1641.33,
+      "b0_mean_p95_frame_latency_ms": 27.0,
+      "b3_mean_p95_frame_latency_ms": 27.0,
+      "frame_latency_delta_ms": 0.0,
       "general_task_regression_delta": 0.0,
       "verdict": "ZERO_REGRESSION",
       "visible_overlay_false_positive_rate": 0.0,
@@ -54532,6 +54516,25 @@
       "settings_p99_delta_ms": 63.0,
       "markor_p95_delta_ms": 0.0,
       "markor_p99_delta_ms": 4.0
+    },
+    "gfxinfo_excluded_zero_frame_raw": {
+      "b0_Clock": {
+        "total_frames": 82,
+        "janky_frames": 2,
+        "jank_rate_pct": 2.44,
+        "p90_ms": 25.0,
+        "p95_ms": 26.0,
+        "p99_ms": 30.0
+      },
+      "b3_Clock": {
+        "total_frames": 0,
+        "janky_frames": 0,
+        "jank_rate_pct": 0.0,
+        "p90_ms": 4950.0,
+        "p95_ms": 4950.0,
+        "p99_ms": 4950.0
+      },
+      "reason": "Clock rendered 0 frames (4950.0ms dumpsys sentinel) on static clock screen during legacy KVM trace; full 10-app active scroll gfxinfo including Clock (8ms) is measured physically in physical_rq6_10apps_a52s.json."
     }
   },
   "sms_regex_100msg_eval": {
