@@ -57,7 +57,7 @@ public class RedactionAccessibilityService extends AccessibilityService {
 
     private static final String TAG = "SHRedact";
     private static final Pattern LOOKS_LIKE_SECRET =
-            Pattern.compile("(\\bSH-[A-Z0-9]{6,10}\\b)|(\\b\\d{6,8}\\b)");
+            Pattern.compile("(\\bSH-[A-Z0-9]{6,10}\\b)|(?<!\\d)(\\d{6,8})(?!\\d)");
     private static final long SCAN_INTERVAL_MS = 200;
 
     private WindowManager wm;

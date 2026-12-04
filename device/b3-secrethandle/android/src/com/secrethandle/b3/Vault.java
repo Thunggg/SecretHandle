@@ -440,7 +440,7 @@ public final class Vault {
     }
 
     private static final java.util.regex.Pattern CONTAINS_TOKEN_PAT =
-            java.util.regex.Pattern.compile("(\\bSH-[A-Z0-9]{4,10}\\b)|(?<![\\d-])(\\d{3}-\\d{3})(?![\\d-])|\\b(\\d{6,8})\\b");
+            java.util.regex.Pattern.compile("(\\bSH-[A-Z0-9]{4,10}\\b)|(?<![\\d-])(\\d{3}-\\d{3})(?![\\d-])|(?<!\\d)(\\d{6,8})(?!\\d)");
 
     public static synchronized boolean containsSecret(String text) {
         if (text == null || text.isEmpty() || !hasActiveSecrets()) {

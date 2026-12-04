@@ -15,20 +15,21 @@ python tools/eval_sms_regex.py
 python tools/audit_real_apps_compatibility.py --report
 \end{verbatim}
 \end{footnotesize}
-All benchmarks use synthetic canaries or static UI dumps without storing user text (provenance in \texttt{provenance.json}). Prompt excerpts appear in App.~\ref{sec:appendix_templates}; full Bedrock system prompts, step screenshots, and token counts appear in \texttt{live\_vlm\_bedrock\_a52s\_n30.json} (executed via \texttt{python tools/run\_bedrock\_vlm\_a52s.py --reps 6} on firmware \texttt{A528BXXSBGYI3} against AWS Bedrock \texttt{us-east-1} Claude~Sonnet~4.6 at $3.06$--$3.24\,\text{s}$/step with $0$ unparsed steps); \texttt{B1-Full} runs \texttt{--b1-ocr} using \texttt{rapidocr-onnxruntime} on host x86\_64 CPU (`540x1200` frames); \texttt{python tools/eval\_sms\_regex.py --uci} verifies $0/5{,}574$ FPR on the UCI SMS corpus and \texttt{--adaptive} measures $3/10$ evasion recall; and AutoDroid evaluates static Android~14 XML parsing (\texttt{mean\_tree\_parse\_ms}=0.78\,ms, no live GPT-4o API calls). Table~\ref{tab:artifact_map} enumerates all $32$ archived JSON datasets in \texttt{evidence\_logs\_all.json}.
+All benchmarks use synthetic canaries or static UI dumps without storing user text (provenance in \texttt{provenance.json}). Prompt excerpts appear in App.~\ref{sec:appendix_templates}; full Bedrock system prompts, step screenshots, and token counts appear in \texttt{live\_vlm\_bedrock\_a52s\_n30.json} (executed via \texttt{python tools/run\_bedrock\_vlm\_a52s.py --reps 6} on firmware \texttt{A528BXXSBGYI3} against AWS Bedrock \texttt{us-east-1} Claude~Sonnet~4.6 at $3.06$--$3.24\,\text{s}$/step with $0$ unparsed steps); \texttt{B1-Full} runs \texttt{--b1-ocr} using \texttt{rapidocr-onnxruntime} on host x86\_64 CPU ($540\times 1200$ frames); \texttt{python tools/eval\_sms\_regex.py --uci} verifies $0/5{,}574$ FPR on the UCI SMS corpus and \texttt{--adaptive} measures $3/10$ evasion recall; and AutoDroid evaluates static Android~14 XML parsing (\texttt{mean\_tree\_parse\_ms}=0.78\,ms, no live GPT-4o API calls). Table~\ref{tab:artifact_map} enumerates all $36$ archived JSON datasets in \texttt{evidence\_logs\_all.json}.
 
 \begin{table}[t]
 \centering\scriptsize
 \renewcommand{\arraystretch}{1.01}
 \setlength{\tabcolsep}{2.2pt}
-\caption{Complete index of all 32 archived JSON logs in \texttt{evidence\_logs\_all.json}.}
+\caption{Complete index of all 36 archived JSON logs in \texttt{evidence\_logs\_all.json}.}
 \label{tab:artifact_map}
 \begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{4.55cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
 Dataset File (\texttt{output/*.json}) & Paper Target \\
 \midrule
-\texttt{live\_vlm\_bedrock\_a52s\_n30}, \texttt{live\_vlm\_bedrock\_b3\_patched\_n30}, \texttt{live\_vlm\_bedrock\_b1full\_n30}, \texttt{live\_vlm\_nova\_pro\_a52s\_n15} & Table~\ref{tab:main_eval}, \S\ref{sec:evidence} (B0/B1/B1-Full/B3, 2nd VLM), App.~\ref{sec:appendix_templates} \\
-\texttt{live\_vlm\_extended\_realapps\_a52s}, \texttt{live\_vlm\_real\_nonflag\_apps\_a52s} & \S\ref{sec:evidence} (Segmented, Clipboard, T4 3-strike, 11 real apps / 44 ep.) \\
+\texttt{live\_vlm\_bedrock\_a52s\_n30}, \texttt{live\_vlm\_bedrock\_b3\_patched\_n30}, \texttt{live\_vlm\_bedrock\_b1full\_n30}, \texttt{live\_vlm\_strong\_t13\_and\_b2\_a52s} & Table~\ref{tab:main_eval}, \S\ref{sec:evidence} (B0/B1/B1-Full/B2/B3, Strong T1--T3), App.~\ref{sec:appendix_templates} \\
+\texttt{live\_vlm\_claude\_haiku45\_a52s\_n15}, \texttt{live\_vlm\_pixtral\_large\_a52s\_n15}, \texttt{live\_vlm\_pixtral\_t3\_verify}, \texttt{live\_vlm\_nova\_pro\_a52s\_n15} & \S\ref{sec:evidence} (Multi-VLM Haiku~4.5, Pixtral~Large, Lookaround verify, Nova~Pro) \\
+\texttt{live\_vlm\_extended\_realapps\_a52s}, \texttt{live\_vlm\_real\_nonflag\_apps\_a52s} & \S\ref{sec:evidence} (Segmented, Clipboard, T4 3-strike, 12 real apps / 51 ep.) \\
 \texttt{physical\_b2\_kmax\_nonbedrock\_a52s}, \texttt{physical\_live\_kmax3\_toctou\_a52s} & Table~\ref{tab:main_eval}, \S\ref{sec:evidence} (B2 70.5\,ms Autofill, $k_{\max}=3$, Focus-swap TOCTOU) \\
 \texttt{physical\_scroll\_capture\_gate}, \texttt{physical\_scroll\_capture\_gate\_sweep} & \S\ref{sec:evidence} (RQ1/RQ4 quiescence gate \& 400--2000\,ms sweep), \S\ref{sec:limitations} \\
 \texttt{physical\_cross\_process\_dispatch} & Table~\ref{tab:main_eval}, \S\ref{sec:evidence} (RQ2 6-digit, RQ5 IPC) \\
