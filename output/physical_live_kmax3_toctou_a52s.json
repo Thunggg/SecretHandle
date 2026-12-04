@@ -1,0 +1,12 @@
+{
+  "experiment": "live_a52s_toctou_focus_hijack",
+  "timestamp": "2026-12-04T08:19:58.862579+00:00",
+  "device": "SM-A528B",
+  "toctou_focus_swap": {
+    "trials": 10,
+    "aborted_cleanly_on_focus_swap": 10,
+    "leaks_to_swapped_window": 0,
+    "abort_rate": 1.0,
+    "mean_swap_and_recheck_ms": 271.11
+  }
+}
