@@ -3,7 +3,7 @@
 
 \paragraph{Assets.} OTPs; account credentials; phone numbers, email addresses, and postal addresses; payment and account identifiers; and any secret whose value is usable if disclosed.
 
-\paragraph{Trusted.} The \texttt{system\_server} and the \SH{} service; the OS source pipelines (SMS/notification OTP classifier, Credential Manager, clipboard, wallet); and hardware-backed key storage (StrongBox, or a software keystore where hardware is unavailable).
+\paragraph{Trusted.} In our evaluated zero-root Android~14 deployment (Fig.~\ref{fig:architecture}(a)), the trusted computing base (TCB) comprises the isolated broker APK (\texttt{SecretBrokerService}, \texttt{Vault}, \texttt{RedactionAccessibilityService}), \texttt{AndroidKeyStore} TEE storage, and the mediating SDK Bridge. In our upstream AOSP target blueprint (Fig.~\ref{fig:architecture}(b)), the TCB shifts inside \texttt{system\_server}, OS source pipelines (SMS/CredMgr/wallet), and StrongBox.
 
 \paragraph{Untrusted.} The agent and its model, which may be prompt-injected; third-party applications, one of which may render handle-like strings or send a fake OTP message; cloud model endpoints; and web content reached through an in-app WebView.
 

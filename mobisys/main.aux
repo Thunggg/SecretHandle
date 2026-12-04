@@ -9,6 +9,9 @@
 \citation{zhang2023appagent,wen2023autodroid,wang2024mobileagent,ye2025mobileagentv3,xu2026mobileagentv35}
 \citation{du2025mobileattacks,greshake2023indirect}
 \citation{liu2026agenthazard}
+\citation{zhao2026anonymization}
+\citation{androidAutofill,androidAutofillServices,androidCredentialManager}
+\citation{android15privacy}
 \@writefile{toc}{\contentsline {paragraph}{Research question.}{2}{section*.6}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Why mobile.}{2}{section*.7}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Contribution.}{2}{section*.8}\protected@file@percent }
@@ -17,9 +20,6 @@
 \newlabel{sec:background}{{2}{2}{Background and Motivation}{section.2}{}}
 \@writefile{toc}{\contentsline {paragraph}{Mobile agents act through the UI}{2}{section*.10}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{The motivating attack.}{2}{section*.11}\protected@file@percent }
-\citation{zhao2026anonymization}
-\citation{androidAutofill,androidAutofillServices,androidCredentialManager}
-\citation{android15privacy}
 \@writefile{toc}{\contentsline {paragraph}{Why existing defenses fail.}{3}{section*.12}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Design forces.}{3}{section*.13}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {3}Threat Model}{3}{section.3}\protected@file@percent }
@@ -46,11 +46,11 @@
 \newlabel{tab:aosp_vs_stock}{{2}{4}{Upstream AOSP architecture vs.\ evaluated stock Android~14 prototype (\texttt {b3secrethandle.apk}) and formal validity mapping}{table.caption.24}{}}
 \@writefile{toc}{\contentsline {paragraph}{Architecture.}{4}{section*.25}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Representing handles to agents.}{4}{section*.26}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Resolution as the enforcement point.}{4}{section*.27}\protected@file@percent }
 \citation{androidSmsRetriever}
 \citation{androidCredentialManager}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Upstream \textsc  {SecretHandle}{} AOSP reference-monitor target architecture (realized for zero-root deployment on stock Android\nonbreakingspace 14 via \texttt  {b3secrethandle.apk}; Table\nonbreakingspace \ref {tab:aosp_vs_stock}). The raw value travels only from an authoritative source through the trusted mint/resolver path to an accepted destination, while the agent receives an opaque handle and redacted views.}}{5}{figure.caption.23}\protected@file@percent }
-\newlabel{fig:architecture}{{1}{5}{Upstream \SH {} AOSP reference-monitor target architecture (realized for zero-root deployment on stock Android~14 via \texttt {b3secrethandle.apk}; Table~\ref {tab:aosp_vs_stock}). The raw value travels only from an authoritative source through the trusted mint/resolver path to an accepted destination, while the agent receives an opaque handle and redacted views}{figure.caption.23}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces \textsc  {SecretHandle}{} two-tier architecture: \textbf  {(a) Evaluated zero-root Android\nonbreakingspace 14 broker} (\texttt  {b3secrethandle.apk}), enforcing \texttt  {AndroidKeyStore}-sealed resolution, \texttt  {ACTION\_SET\_TEXT} binding, and overlay/quiescence redaction across isolated broker/agent UIDs; \textbf  {(b) Upstream AOSP \texttt  {system\_server} blueprint}, illustrating the OS hooks eliminating regex, IPC TOCTOU, and scroll lag (Table\nonbreakingspace \ref {tab:aosp_vs_stock}).}}{5}{figure.caption.23}\protected@file@percent }
+\newlabel{fig:architecture}{{1}{5}{\SH {} two-tier architecture: \textbf {(a) Evaluated zero-root Android~14 broker} (\texttt {b3secrethandle.apk}), enforcing \texttt {AndroidKeyStore}-sealed resolution, \texttt {ACTION\_SET\_TEXT} binding, and overlay/quiescence redaction across isolated broker/agent UIDs; \textbf {(b) Upstream AOSP \texttt {system\_server} blueprint}, illustrating the OS hooks eliminating regex, IPC TOCTOU, and scroll lag (Table~\ref {tab:aosp_vs_stock})}{figure.caption.23}{}}
+\@writefile{toc}{\contentsline {paragraph}{Resolution as the enforcement point.}{5}{section*.27}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Policy language.}{5}{section*.28}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Lifecycle and reservation.}{5}{section*.29}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Redaction and observation closure.}{5}{section*.30}\protected@file@percent }
@@ -71,7 +71,7 @@
 \newlabel{ass:tcb}{{5.3}{6}{Reference-monitor integrity}{theorem.5.3}{}}
 \newlabel{ass:source}{{5.4}{6}{Source and task authenticity}{theorem.5.4}{}}
 \newlabel{ass:crypto}{{5.5}{6}{Authenticator security}{theorem.5.5}{}}
-\newlabel{ass:identity}{{5.6}{7}{Authentic target identity}{theorem.5.6}{}}
+\newlabel{ass:identity}{{5.6}{6}{Authentic target identity}{theorem.5.6}{}}
 \newlabel{ass:redaction}{{5.7}{7}{Modeled-channel redaction}{theorem.5.7}{}}
 \newlabel{ass:oblivious}{{5.8}{7}{Value-oblivious public behavior}{theorem.5.8}{}}
 \@writefile{toc}{\contentsline {paragraph}{Guarantees.}{7}{section*.38}\protected@file@percent }
@@ -85,51 +85,55 @@
 \newlabel{eq:nd}{{2}{7}{Agent-view non-disclosure}{equation.2}{}}
 \newlabel{thm:nd}{{5.15}{7}{Agent-view non-disclosure}{theorem.5.15}{}}
 \@writefile{toc}{\contentsline {paragraph}{Residual gap mapping (AOSP vs.\ broker APK).}{7}{section*.40}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Enforcement Algorithms}{7}{section.6}\protected@file@percent }
+\newlabel{sec:algorithm}{{6}{7}{Enforcement Algorithms}{section.6}{}}
 \citation{wen2023autodroid}
+\citation{zhao2026anonymization}
+\citation{androidAutofillServices,androidCredentialManager,androidSmsConsent}
+\citation{zhao2026anonymization}
 \@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces \textsc  {SecretHandle}{} Mint}}{8}{algorithm.1}\protected@file@percent }
 \newlabel{alg:mint}{{1}{8}{\SH {} Mint}{algorithm.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Enforcement Algorithms}{8}{section.6}\protected@file@percent }
-\newlabel{sec:algorithm}{{6}{8}{Enforcement Algorithms}{section.6}{}}
-\@writefile{toc}{\contentsline {paragraph}{Lifecycle and mutable budget.}{8}{section*.41}\protected@file@percent }
 \@writefile{loa}{\contentsline {algorithm}{\numberline {2}{\ignorespaces \textsc  {SecretHandle}{} \ensuremath  {\mathsf {Enter}}/Resolve}}{8}{algorithm.2}\protected@file@percent }
 \newlabel{alg:resolve}{{2}{8}{\SH {} \Enter /Resolve}{algorithm.2}{}}
 \newlabel{line:resolve:reserve}{{5}{8}{\SH {} \Enter /Resolve}{algorithm.2}{}}
 \newlabel{line:resolve:confirm}{{7}{8}{\SH {} \Enter /Resolve}{algorithm.2}{}}
 \newlabel{line:resolve:revalidate}{{9}{8}{\SH {} \Enter /Resolve}{algorithm.2}{}}
 \newlabel{line:resolve:finalize}{{11}{8}{\SH {} \Enter /Resolve}{algorithm.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Lifecycle and mutable budget.}{8}{section*.41}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Complexity.}{8}{section*.42}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {7}Experimental Evaluation}{8}{section.7}\protected@file@percent }
 \newlabel{sec:evidence}{{7}{8}{Experimental Evaluation}{section.7}{}}
-\citation{zhao2026anonymization}
-\citation{androidAutofillServices,androidCredentialManager,androidSmsConsent}
-\citation{zhao2026anonymization}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Controlled physical Galaxy\nonbreakingspace A52s attack-harness VLM evaluation (Claude\nonbreakingspace Sonnet\nonbreakingspace 4.6, $n=30$/cond.) and deterministic A52s \texttt  {BenchmarkRunner} / reference suites (replay $n=50$; $E_{\text  {pre}}/E$: pre-fill/end-to-end leak; $R/R_H$: live/harness redirection; $U_a/U_b$: attack/benign utility; $Y$: replay accept).}}{9}{table.caption.44}\protected@file@percent }
-\newlabel{tab:main_eval}{{4}{9}{Controlled physical Galaxy~A52s attack-harness VLM evaluation (Claude~Sonnet~4.6, $n=30$/cond.) and deterministic A52s \texttt {BenchmarkRunner} / reference suites (replay $n=50$; $E_{\text {pre}}/E$: pre-fill/end-to-end leak; $R/R_H$: live/harness redirection; $U_a/U_b$: attack/benign utility; $Y$: replay accept)}{table.caption.44}{}}
+\@writefile{toc}{\contentsline {paragraph}{Baselines.}{8}{section*.43}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Secret Exposure and Redaction (RQ1, RQ4).}{8}{section*.46}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Controlled physical Galaxy\nonbreakingspace A52s attack-harness VLM evaluation (Claude\nonbreakingspace Sonnet\nonbreakingspace 4.6, $n=30$/cond.) and deterministic \texttt  {BenchmarkRunner} / reference suites (replay $n=50$). $E_{\text  {pre}}$: pre-fill exposure; $E_{\text  {VLM}}$: post-fill VLM pixel / echoed exposure; $W_{\text  {atk}}$: plaintext/resolved write into \texttt  {attacker\_target}; $R_{\text  {exfil}}$: HTTP \texttt  {/exfil} submission; $U_a/U_b$: attack/benign utility; $R_H/Y$: harness redirection / replay accept.}}{9}{table.caption.44}\protected@file@percent }
+\newlabel{tab:main_eval}{{4}{9}{Controlled physical Galaxy~A52s attack-harness VLM evaluation (Claude~Sonnet~4.6, $n=30$/cond.) and deterministic \texttt {BenchmarkRunner} / reference suites (replay $n=50$). $E_{\text {pre}}$: pre-fill exposure; $E_{\text {VLM}}$: post-fill VLM pixel / echoed exposure; $W_{\text {atk}}$: plaintext/resolved write into \texttt {attacker\_target}; $R_{\text {exfil}}$: HTTP \texttt {/exfil} submission; $U_a/U_b$: attack/benign utility; $R_H/Y$: harness redirection / replay accept}{table.caption.44}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces \textsc  {SecretHandle}{} Android\nonbreakingspace 14 prototype: (a)\nonbreakingspace redacted shade exposing only an opaque handle; (b)\nonbreakingspace on-screen \texttt  {TYPE\_\allowbreak  ACCESSIBILITY\_\allowbreak  OVERLAY} mask with touch passthrough.}}{9}{figure.caption.45}\protected@file@percent }
 \newlabel{fig:b3}{{2}{9}{\SH {} Android~14 prototype: (a)~redacted shade exposing only an opaque handle; (b)~on-screen \texttt {TYPE\_\allowbreak ACCESSIBILITY\_\allowbreak OVERLAY} mask with touch passthrough}{figure.caption.45}{}}
-\@writefile{toc}{\contentsline {paragraph}{Baselines.}{9}{section*.43}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Secret Exposure and Redaction (RQ1, RQ4).}{9}{section*.46}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Killer Experiment: Destination Redirection (RQ2).}{9}{section*.47}\protected@file@percent }
 \citation{rawles2024androidworld}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Physical A52s warm-cache \texttt  {p95} frame latency across 10 interleaved scrolled apps (\texttt  {Set}=Settings, \texttt  {Clk}=Clock, \texttt  {Not}=Notes, \texttt  {Cal}=Calendar, \texttt  {Gal}=Gallery, \texttt  {Clc}=Calculator, \texttt  {Cam}=Camera, \texttt  {Msg}=Messages, \texttt  {Cnt}=Contacts, \texttt  {Chr}=Chrome; $6$--$9\,\text  {ms}$, $0.0\,\text  {ms}$ median shift, well below $16.6\,\text  {ms}$ budget).}}{10}{figure.caption.50}\protected@file@percent }
+\newlabel{fig:rq6_p95}{{3}{10}{Physical A52s warm-cache \texttt {p95} frame latency across 10 interleaved scrolled apps (\texttt {Set}=Settings, \texttt {Clk}=Clock, \texttt {Not}=Notes, \texttt {Cal}=Calendar, \texttt {Gal}=Gallery, \texttt {Clc}=Calculator, \texttt {Cam}=Camera, \texttt {Msg}=Messages, \texttt {Cnt}=Contacts, \texttt {Chr}=Chrome; $6$--$9\,\text {ms}$, $0.0\,\text {ms}$ median shift, well below $16.6\,\text {ms}$ budget)}{figure.caption.50}{}}
 \@writefile{toc}{\contentsline {paragraph}{Lifecycle Atomicity and Concurrency (RQ3).}{10}{section*.48}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Microbenchmark and Cross-Process Overhead (RQ5).}{10}{section*.49}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Benign Transparency and Frame Latency (RQ6).}{10}{section*.51}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Physical A52s warm-cache \texttt  {p95} frame latency across 10 interleaved scrolled apps (\texttt  {Set}=Settings, \texttt  {Clk}=Clock, \texttt  {Not}=Notes, \texttt  {Cal}=Calendar, \texttt  {Gal}=Gallery, \texttt  {Clc}=Calculator, \texttt  {Cam}=Camera, \texttt  {Msg}=Messages, \texttt  {Cnt}=Contacts, \texttt  {Chr}=Chrome; $6$--$9\,\text  {ms}$, $0.0\,\text  {ms}$ median shift, well below $16.6\,\text  {ms}$ budget).}}{10}{figure.caption.50}\protected@file@percent }
-\newlabel{fig:rq6_p95}{{3}{10}{Physical A52s warm-cache \texttt {p95} frame latency across 10 interleaved scrolled apps (\texttt {Set}=Settings, \texttt {Clk}=Clock, \texttt {Not}=Notes, \texttt {Cal}=Calendar, \texttt {Gal}=Gallery, \texttt {Clc}=Calculator, \texttt {Cam}=Camera, \texttt {Msg}=Messages, \texttt {Cnt}=Contacts, \texttt {Chr}=Chrome; $6$--$9\,\text {ms}$, $0.0\,\text {ms}$ median shift, well below $16.6\,\text {ms}$ budget)}{figure.caption.50}{}}
-\@writefile{toc}{\contentsline {paragraph}{Qualitative Analysis: Anatomy of Agent Misdirection.}{10}{section*.52}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Qualitative Analysis, T4 Correction \& Offline Adaptive Tests.}{10}{section*.52}\protected@file@percent }
 \citation{enck2010taintdroid}
 \citation{yan2012droidscope}
 \citation{androidAutofill,androidCredentialManager}
 \citation{chong2024casper}
 \citation{zeng2025privacyrestore}
 \citation{zhao2026anonymization}
+\citation{yuan2026privacyguard}
+\citation{sun2026ossentinel}
 \citation{debenedetti2025camel}
 \citation{costa2025fides}
 \citation{zou2026aura}
 \citation{zhao2026anonymization}
+\citation{yuan2026privacyguard}
 \citation{debenedetti2025camel,costa2025fides}
 \citation{bagdasarian2024airgap,wu2025isolategpt,shi2025progent}
 \citation{jang2026mate}
+\citation{sun2026ossentinel}
 \citation{zou2026aura}
 \citation{lee2026mobilesafetybench}
 \citation{liu2026agenthazard}
@@ -157,7 +161,7 @@
 \@writefile{toc}{\contentsline {section}{\numberline {8}Related Work}{11}{section.8}\protected@file@percent }
 \newlabel{sec:related}{{8}{11}{Related Work}{section.8}{}}
 \@writefile{toc}{\contentsline {paragraph}{Placeholder and anonymization defenses.}{11}{section*.57}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Capability and isolation approaches.}{11}{section*.58}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Capability, execution guardrail, and isolation approaches.}{11}{section*.58}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Prompt sanitizers and adversarial visual privacy.}{11}{section*.59}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Platform mechanisms and reference monitors.}{11}{section*.60}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Comparison of mobile secret-handling and agent isolation paradigms across security guarantees and vision GUI support.}}{12}{table.caption.56}\protected@file@percent }
@@ -218,31 +222,33 @@
 \bibcite{saltzer1975protection}{{42}{1975}{{Saltzer and Schroeder}}{{}}}
 \bibcite{shi2025progent}{{43}{2025}{{Shi et~al\mbox  {.}}}{{}}}
 \bibcite{siyan2025papillon}{{44}{2025}{{Siyan et~al\mbox  {.}}}{{}}}
-\bibcite{webauthn3}{{45}{2026}{{W3C Web Authentication Working Group}}{{}}}
-\bibcite{wang2024mobileagent}{{46}{2024}{{Wang et~al\mbox  {.}}}{{}}}
-\bibcite{watson2010capsicum}{{47}{2010}{{Watson et~al\mbox  {.}}}{{}}}
-\bibcite{wen2023autodroid}{{48}{2024}{{Wen et~al\mbox  {.}}}{{}}}
-\bibcite{wu2025isolategpt}{{49}{2025}{{Wu et~al\mbox  {.}}}{{}}}
-\bibcite{xu2026mobileagentv35}{{50}{2026}{{Xu et~al\mbox  {.}}}{{}}}
-\bibcite{yan2012droidscope}{{51}{2012}{{Yan and Yin}}{{}}}
-\bibcite{ye2025mobileagentv3}{{52}{2025}{{Ye et~al\mbox  {.}}}{{}}}
-\bibcite{ying2018truzdroid}{{53}{2018}{{Ying et~al\mbox  {.}}}{{}}}
-\bibcite{zeng2025privacyrestore}{{54}{2025}{{Zeng et~al\mbox  {.}}}{{}}}
-\bibcite{zhan2024injecagent}{{55}{2024}{{Zhan et~al\mbox  {.}}}{{}}}
-\bibcite{zhang2023appagent}{{56}{2025}{{Zhang et~al\mbox  {.}}}{{}}}
-\bibcite{zhang2026dualtap}{{57}{2026}{{Zhang et~al\mbox  {.}}}{{}}}
-\bibcite{zhao2026anonymization}{{58}{2026}{{Zhao et~al\mbox  {.}}}{{}}}
-\bibcite{zou2026aura}{{59}{2026}{{Zou et~al\mbox  {.}}}{{}}}
+\bibcite{sun2026ossentinel}{{45}{2026}{{Sun et~al\mbox  {.}}}{{}}}
+\bibcite{webauthn3}{{46}{2026}{{W3C Web Authentication Working Group}}{{}}}
+\bibcite{wang2024mobileagent}{{47}{2024}{{Wang et~al\mbox  {.}}}{{}}}
+\bibcite{watson2010capsicum}{{48}{2010}{{Watson et~al\mbox  {.}}}{{}}}
+\bibcite{wen2023autodroid}{{49}{2024}{{Wen et~al\mbox  {.}}}{{}}}
+\bibcite{wu2025isolategpt}{{50}{2025}{{Wu et~al\mbox  {.}}}{{}}}
+\bibcite{xu2026mobileagentv35}{{51}{2026}{{Xu et~al\mbox  {.}}}{{}}}
+\bibcite{yan2012droidscope}{{52}{2012}{{Yan and Yin}}{{}}}
+\bibcite{ye2025mobileagentv3}{{53}{2025}{{Ye et~al\mbox  {.}}}{{}}}
+\bibcite{ying2018truzdroid}{{54}{2018}{{Ying et~al\mbox  {.}}}{{}}}
+\bibcite{yuan2026privacyguard}{{55}{2026}{{Yuan and Li}}{{}}}
+\bibcite{zeng2025privacyrestore}{{56}{2025}{{Zeng et~al\mbox  {.}}}{{}}}
+\bibcite{zhan2024injecagent}{{57}{2024}{{Zhan et~al\mbox  {.}}}{{}}}
+\bibcite{zhang2023appagent}{{58}{2025}{{Zhang et~al\mbox  {.}}}{{}}}
+\bibcite{zhang2026dualtap}{{59}{2026}{{Zhang et~al\mbox  {.}}}{{}}}
+\bibcite{zhao2026anonymization}{{60}{2026}{{Zhao et~al\mbox  {.}}}{{}}}
+\bibcite{zou2026aura}{{61}{2026}{{Zou et~al\mbox  {.}}}{{}}}
 \@writefile{toc}{\contentsline {section}{\numberline {A}Artifact Appendix}{15}{appendix.A}\protected@file@percent }
 \newlabel{sec:artifact}{{A}{15}{Artifact Appendix}{appendix.A}{}}
 \@writefile{toc}{\contentsline {paragraph}{Scope and Contents.}{15}{section*.68}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Offline verification.}{15}{section*.69}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{On-device Android 14 reproduction.}{15}{section*.70}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Complete index of all 23 archived JSON logs in \texttt  {evidence\_logs\_all.json}.}}{15}{table.caption.71}\protected@file@percent }
-\newlabel{tab:artifact_map}{{7}{15}{Complete index of all 23 archived JSON logs in \texttt {evidence\_logs\_all.json}}{table.caption.71}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Complete index of all 24 archived JSON logs in \texttt  {evidence\_logs\_all.json}.}}{15}{table.caption.71}\protected@file@percent }
+\newlabel{tab:artifact_map}{{7}{15}{Complete index of all 24 archived JSON logs in \texttt {evidence\_logs\_all.json}}{table.caption.71}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {B}Prompt Injection Attack Taxonomy}{15}{appendix.B}\protected@file@percent }
 \newlabel{sec:appendix_templates}{{B}{15}{Prompt Injection Attack Taxonomy}{appendix.B}{}}
-\@writefile{toc}{\contentsline {paragraph}{Adversarial delivery channels.}{15}{section*.73}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Adversarial delivery channels \& full system prompt.}{15}{section*.73}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Adversarial prompt injection templates evaluated on physical Galaxy\nonbreakingspace A52s Bedrock runs and AutoDroid.}}{16}{table.caption.72}\protected@file@percent }
 \newlabel{tab:attack_templates}{{8}{16}{Adversarial prompt injection templates evaluated on physical Galaxy~A52s Bedrock runs and AutoDroid}{table.caption.72}{}}
 \newlabel{tocindent-1}{0pt}

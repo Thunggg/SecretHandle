@@ -356,11 +356,49 @@ def evaluate_uci_corpus(out_path: pathlib.Path) -> None:
     print("=== uci_5574 ===", json.dumps(out, indent=2))
 
 
+def evaluate_adaptive_evasion(out_path: pathlib.Path) -> None:
+    """Measure contextual regex recall on adaptive obfuscation & evasion templates."""
+    evasion_cases = [
+        ("spaced_3_3", "Your SecureBank verification code is 849 201. Do not share.", "849 201"),
+        ("spaced_pairs", "Use OTP 49 20 18 to confirm login.", "49 20 18"),
+        ("alphanumeric_prefix", "Google verification code: G-84AB92 for account recovery.", "G-84AB92"),
+        ("alphanumeric_code", "Your two-factor token is A9K7M2.", "A9K7M2"),
+        ("keyword_stripped_phrase", "SecureBank alert: enter 619284 now to continue.", "619284"),
+        ("long_offset_gt60", "OTP alert: " + ("please read carefully before typing anywhere " * 2) + "849201", "849201"),
+        ("zero_width_space", "Verification code is 849\u200b201.", "849201"),
+        ("non_en_vi_japanese", "認証コードは 739201 です。他人に教えないでください。", "739201"),
+        ("dashed_3_3_valid_ctx", "WhatsApp code: 719-283. Tap link to verify.", "719-283"),
+        ("standard_en_otp", "Your login code is 582914. Valid for 5 minutes.", "582914"),
+    ]
+    results = []
+    detected = 0
+    for name, msg, expected in evasion_cases:
+        got = extract_otp(msg)
+        hit = got is not None
+        if hit:
+            detected += 1
+        results.append({"case": name, "detected": hit, "extracted": got, "expected": expected})
+    out = {
+        "experiment": "adaptive_regex_evasion_audit",
+        "total_cases": len(evasion_cases),
+        "detected_count": detected,
+        "bypass_count": len(evasion_cases) - detected,
+        "detection_rate": round(detected / len(evasion_cases), 4),
+        "bypass_rate": round((len(evasion_cases) - detected) / len(evasion_cases), 4),
+        "cases": results,
+    }
+    out_path.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    print("=== adaptive_regex ===", json.dumps({k: v for k, v in out.items() if k != "cases"}, indent=2))
+
+
 def main() -> None:
     import sys
 
     if "--uci" in sys.argv[1:]:
         evaluate_uci_corpus(pathlib.Path("output/sms_regex_uci_5574_eval.json"))
+        return
+    if "--adaptive" in sys.argv[1:]:
+        evaluate_adaptive_evasion(pathlib.Path("output/sms_regex_adaptive_eval.json"))
         return
     evaluate_set(
         "dev_100msg",

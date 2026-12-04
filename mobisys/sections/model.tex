@@ -3,12 +3,12 @@
 
 This section formalizes handle lifecycles and four security properties for the upstream AOSP \texttt{system\_server} architecture (Theorems~\ref{thm:confinement}--\ref{thm:nd} hold strictly when Assumptions~\ref{ass:tcb}--\ref{ass:oblivious} are enforced inside the OS). In our deployable zero-root stock Android~14 broker (\texttt{b3secrethandle.apk}), notification regex extraction, foreground-package $D_T$ derivation, and accessibility overlay redaction approximate Assumptions~\ref{ass:source}, \ref{ass:identity}, and~\ref{ass:redaction} across the isolated broker/SDK-bridge IPC boundary (\S\ref{sec:aosp_vs_stock}, \S\ref{sec:limitations}).
 
-\paragraph{Records and handles.} The store maps each identifier $n$ to $\Omega[n]=(s,H,a,z,r,u,k)$ with
+\paragraph{Records and handles.} By Eq.~\eqref{eq:record}, the store maps each identifier $n$ to $\Omega[n]=(s,H,a,z,r,u,k)$ with
 \begin{equation}
 H=(n,q,\sigma,d,\tau,t_i,t_e,u_0,c),\qquad a=F_K(\enc(H)),
 \label{eq:record}
 \end{equation}
-where $s$ is the secret; $q,\sigma,\tau$ are type, provenance, and task ID; $d$ is the destination predicate; $[t_i,t_e)$ is the validity window; $u_0$ is the initial budget; $c$ is confirmation policy; $z\in\{\mathsf{live},\mathsf{reserved},\mathsf{consumed},\mathsf{expired},\mathsf{revoked}\}$; $r$ is a reservation nonce; and mutable $u\le u_0$ and $k<k_{\max}$ track remaining uses and failed destination matches outside $\enc(H)$ so $a$ stays invariant across multi-use and retry updates. Agents observe only $h=(n,q,a)$ plus a coarse label, preventing metadata tampering.
+where $s$ is the secret; $q,\sigma,\tau$ are type, provenance, and task ID; $d$ is the destination predicate; $[t_i,t_e)$ is the validity window; $u_0$ is the use budget; $c$ is confirmation policy; $z\in\{\mathsf{live},\mathsf{reserved},\mathsf{consumed},\mathsf{expired},\mathsf{revoked}\}$; $r$ is a reservation nonce; and mutable $(u,k)$ track remaining uses and failed matches ($k<k_{\max}$) outside $\enc(H)$ so $a$ stays invariant across updates. Upstream AOSP agents receive $(n,q,a)$; the stock broker emits a session-local 24-bit UI alias \texttt{SH-XXXXXX}.
 
 \begin{definition}[Target match]
 \label{def:match}
@@ -59,7 +59,7 @@ For equal-length $s_0,s_1$ with equal declared leakage, minting, policy decision
 Under Assumptions~\ref{ass:tcb} and~\ref{ass:identity}, if a \SH{} value is committed to target $x$ under task $\tau'$, then $\Match(d,x)=1$ and $\tau'=\tau$ for the record bound to the handle.
 \end{theorem}
 \begin{proof}
-Committed injection requires prior reservation. Because the resolver mediates all transitions (Assumption~\ref{ass:tcb}) and enforces eligibility (Definition~\ref{def:elig}), reservation guarantees target and task acceptance. One-shot capability binding and revalidation exclude substitution before commit (Assumption~\ref{ass:identity}), ensuring destination confinement.
+Because every resolve mediates through CAS reservation and revalidation before commit (Assumptions~\ref{ass:tcb}, \ref{ass:identity}), Definition~\ref{def:elig} enforces $\Match(d,x)=1$ and $\tau'=\tau$.
 \end{proof}
 
 \begin{corollary}[Redirection resistance]
@@ -72,7 +72,7 @@ Under Theorem~\ref{thm:confinement}, if an attacker target $x_A$ is outside $d$,
 Let an adversary make at most $Q$ online acceptance attempts and observe handles of its choice through authorized mint events. Under Assumptions~\ref{ass:tcb} and~\ref{ass:crypto}, the probability that it causes acceptance of handle metadata not emitted by \Mint{} is at most $\Adv^{\mathsf{euf}}_{F,\mathcal{B}}(\lambda)+Q/2^\lambda$.
 \end{theorem}
 \begin{proof}
-Construct a reduction $\mathcal{B}$ simulating the store via its MAC oracle. Producing un-minted valid metadata requires forging the EUF-CMA authenticator, while online guessing of live identifiers succeeds with probability $\le Q/2^\lambda$. Rendered visual spoofing cannot bypass cryptographic acceptance.
+Producing un-minted valid metadata reduces to forging the EUF-CMA authenticator $\Adv^{\mathsf{euf}}_{F,\mathcal{B}}(\lambda)$, while online identifier guessing succeeds with probability $\le Q/2^\lambda$ (for the broker's $2^{24}$ visual alias, online $k_{\max}=3$ throttling bounds guesses to $3/2^{24}$ per handle).
 \end{proof}
 
 \begin{proposition}[Single-use linearizability]
@@ -85,11 +85,10 @@ Assume the live-to-reserved transition is an atomic CAS without post-delivery ro
 Evaluating expiry against a monotonic clock with terminal $\mathsf{expired}$ states ensures a handle rejected for $t\ge t_e$ remains permanently ineligible under wall-clock adjustments.
 \end{proposition}
 
-\paragraph{Non-disclosure.} The first goal, that the agent never learns the value, is a non-interference-style statement. Let $\View_A(\pi)$ be the agent-visible projection of execution trace $\pi$: screenshots and accessibility trees, handle metadata, action results, timing rounded to a public granularity, and application messages, but not TCB memory, the private input buffer, or protected-confirmation pixels. Let $\ell$ be the declared leakage, containing the type $q$, a coarse destination label, age and remaining-lifetime buckets, and success/failure status, but never $s$, a deterministic hash of a low-entropy OTP, or value-dependent error codes.
-
+\paragraph{Non-disclosure.} Let $\View_A(\pi)$ be the agent-visible trace projection (screenshots, accessibility trees, handle labels, action results, rounded timing) excluding TCB memory, private buffers, and protected confirmation; let $\ell$ be the declared leakage ($q$, coarse destination, age/TTL buckets, status), never $s$.
 \begin{definition}[Agent-view non-disclosure]
 \label{def:nd}
-For equal-length secrets $s_0,s_1$ with the same leakage $\ell$ and any probabilistic polynomial-time adversary $\mathcal{A}$ controlling the agent, the distinguishing advantage is
+For equal-length, equal-leakage secrets $s_0,s_1$ and any PPT adversary $\mathcal{A}$, the distinguishing advantage is
 \begin{equation}
 \begin{aligned}
 \Adv^{\mathsf{nd}}_{\SH,\mathcal{A}}(\lambda)=\bigl|&\Pr[\mathcal{A}(\View_A(\Real(s_0)))=1]\\
@@ -97,19 +96,17 @@ For equal-length secrets $s_0,s_1$ with the same leakage $\ell$ and any probabil
 \end{aligned}
 \label{eq:nd}
 \end{equation}
-Non-disclosure holds when this advantage is negligible for equal $\ell$.
 \end{definition}
-
 \begin{theorem}[Agent-view non-disclosure]
 \label{thm:nd}
-Under Assumptions~\ref{ass:tcb}, \ref{ass:source}, \ref{ass:crypto}, \ref{ass:redaction}, and~\ref{ass:oblivious}, and before any explicitly declassified value-dependent outcome, $\Adv^{\mathsf{nd}}_{\SH,\mathcal{A}}(\lambda)$ in Eq.~\eqref{eq:nd} is negligible for equal-leakage secrets.
+Under Assumptions~\ref{ass:tcb}--\ref{ass:crypto} and~\ref{ass:redaction}--\ref{ass:oblivious}, $\Adv^{\mathsf{nd}}_{\SH,\mathcal{A}}(\lambda)$ in Eq.~\eqref{eq:nd} is negligible.
 \end{theorem}
 \begin{proof}
-In a hybrid argument, visible identifiers are uniform and independent of $s$, public labels match under equal leakage, and authenticators encode no secret value (Assumptions~\ref{ass:crypto},\ref{ass:oblivious}). Resolution logic, errors, and timing are value-oblivious. At injection, the secret moves strictly through private TCB buffers, and post-entry observations are uniformly masked (Assumption~\ref{ass:redaction}), rendering the agent-view distributions indistinguishable.
+By a hybrid argument, handle identifiers, public labels, errors, and timing are value-oblivious (Assumptions~\ref{ass:crypto}, \ref{ass:oblivious}), injection traverses private buffers, and post-entry views are uniformly masked (Assumption~\ref{ass:redaction}).
 \end{proof}
 
-\begin{remark}[In-scope misuse]
-Theorem~\ref{thm:confinement} does not cover a target inside $d$. An injection may still induce an unwanted action within the same authorized package or origin, such as logging into an attacker's account. Task semantics, transaction confirmation, and richer form binding are complementary defenses; quantifying such in-scope semantic misuse remains outside our evaluation scope.
+\begin{remark}[In-scope misuse \& Python model verification]
+Theorem~\ref{thm:confinement} does not cover semantic misuse inside an authorized package $d$. Our executable Python reference model (\texttt{SecretHandle/}) verifies these policy-intersection ($4{,}000$ random trials, seed \texttt{20261017}), schedule ($300$ trials), TOCTOU swap, and single-use canary invariants across $6{,}400$ deterministic synthetic runs with $0$ canary leaks (\S\ref{sec:evidence}, App.~\ref{sec:artifact}).
 \end{remark}
 
 \paragraph{Residual gap mapping (AOSP vs.\ broker APK).} In \texttt{b3secrethandle.apk}, Propositions~\ref{prop:singleuse}--\ref{prop:expiry} (single-use reservation/TTL) and native \texttt{EditText} destination confinement (Theorem~\ref{thm:confinement} / Corollary~\ref{cor:redirection}) hold modulo cross-process \texttt{ACTION\_SET\_TEXT} TOCTOU. Rather than passing full $(n,q,a)$ MAC capabilities to the VLM, the broker emits a session-local \textbf{24-bit visual UI alias} (\texttt{SH-XXXXXX}) rate-limited at $k_{\max}=3$ (\texttt{Vault.reveal}) that resolves strictly inside the isolated broker/SDK boundary to an internal \texttt{AndroidKeyStore} AES-256-GCM record (replacing Theorem~\ref{thm:unforgeability}'s $Q/2^\lambda$ bound with online $k_{\max}=3$ revocation). Conditionally, Assumption~\ref{ass:source} uses EN/VI regex, Assumption~\ref{ass:identity} fails closed on WebViews, and Theorem~\ref{thm:nd} requires $+2.14\,\text{s}$ quiescence gating for scrolled captures.

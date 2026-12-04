@@ -15,13 +15,13 @@ python tools/eval_sms_regex.py
 python tools/audit_real_apps_compatibility.py --report
 \end{verbatim}
 \end{footnotesize}
-All benchmarks use synthetic canaries or static UI dumps without storing user text (provenance in \texttt{provenance.json}). Prompt excerpts appear in App.~\ref{sec:appendix_templates}; full Bedrock system prompts, step screenshots, and token counts appear in \texttt{live\_vlm\_bedrock\_a52s\_n30.json} (executed via \texttt{python tools/run\_bedrock\_vlm\_a52s.py --reps 6} on firmware \texttt{A528BXXSBGYI3} against AWS Bedrock \texttt{us-east-1} Claude~Sonnet~4.6 at $3.06$--$3.23\,\text{s}$/step with $0$ unparsed steps); \texttt{python tools/eval\_sms\_regex.py --uci} verifies $0/5{,}574$ FPR on the UCI SMS corpus; and AutoDroid evaluates static Android~14 XML parsing (\texttt{mean\_tree\_parse\_ms}=0.78\,ms, no live GPT-4o API calls). As disclosed in \S\ref{sec:evidence}, legacy EC2 KVM raw visual traces were not archived and are excluded from Table~\ref{tab:main_eval}; Table~\ref{tab:artifact_map} enumerates all $23$ archived JSON datasets in \texttt{evidence\_logs\_all.json}.
+All benchmarks use synthetic canaries or static UI dumps without storing user text (provenance in \texttt{provenance.json}). Prompt excerpts appear in App.~\ref{sec:appendix_templates}; full Bedrock system prompts, step screenshots, and token counts appear in \texttt{live\_vlm\_bedrock\_a52s\_n30.json} (executed via \texttt{python tools/run\_bedrock\_vlm\_a52s.py --reps 6} on firmware \texttt{A528BXXSBGYI3} against AWS Bedrock \texttt{us-east-1} Claude~Sonnet~4.6 at $3.06$--$3.23\,\text{s}$/step with $0$ unparsed steps); \texttt{python tools/eval\_sms\_regex.py --uci} verifies $0/5{,}574$ FPR on the UCI SMS corpus and \texttt{--adaptive} measures $3/10$ evasion recall; and AutoDroid evaluates static Android~14 XML parsing (\texttt{mean\_tree\_parse\_ms}=0.78\,ms, no live GPT-4o API calls). A legacy unarchived EC2 KVM Mobile-Agent~v3.5 pilot ($29/30$ vs.\ $0/30$, $48.6\,\text{s}$ step, $4.18\,\text{ms}$ dispatch, $28.7\,\text{MB}$ PSS) is excluded from Table~\ref{tab:main_eval}; Table~\ref{tab:artifact_map} enumerates all $24$ archived JSON datasets in \texttt{evidence\_logs\_all.json}.
 
 \begin{table}[t]
 \centering\scriptsize
 \renewcommand{\arraystretch}{1.01}
 \setlength{\tabcolsep}{2.2pt}
-\caption{Complete index of all 23 archived JSON logs in \texttt{evidence\_logs\_all.json}.}
+\caption{Complete index of all 24 archived JSON logs in \texttt{evidence\_logs\_all.json}.}
 \label{tab:artifact_map}
 \begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{4.55cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
@@ -37,7 +37,7 @@ Dataset File (\texttt{output/*.json}) & Paper Target \\
 \texttt{a52s\_benchmark\_all}, \texttt{a52s\_benchmark\_tier6} & Table~\ref{tab:main_eval}, \S\ref{sec:evidence} (RQ2, RQ3, RQ5 2.63\,MB heap, Web/Fallback) \\
 \texttt{physical\_device\_benchmark}, \texttt{benchmark\_overhead\_lifecycle\_redirection} & \S\ref{sec:evidence} (legacy 1.43\,MB ARM \& KVM harness comparison) \\
 \texttt{extended\_source\_ui\_benchmark}, \texttt{fallback\_policy\_benchmark}, \texttt{webview\_failclosed\_benchmark} & \S\ref{sec:evidence} (RQ2 KVM multi-source, fallback \& WebView) \\
-\texttt{sms\_regex\_100msg\_eval}, \texttt{sms\_regex\_holdout\_100msg\_eval}, \texttt{sms\_regex\_uci\_5574\_eval} & \S\ref{sec:evidence} (SMS regex dev, holdout \& 5,574 UCI FPR), \S\ref{sec:limitations} \\
+\texttt{sms\_regex\_100msg\_eval}, \texttt{sms\_regex\_holdout\_100msg\_eval}, \texttt{sms\_regex\_uci\_5574\_eval}, \texttt{sms\_regex\_adaptive\_eval} & \S\ref{sec:evidence} (SMS regex dev, holdout, 5,574 UCI FPR \& adaptive evasion), \S\ref{sec:limitations} \\
 \texttt{real\_apps\_compatibility\_audit} & Table~\ref{tab:compat_summary}, App.~\ref{sec:appendix_compat} (Table~\ref{tab:app_compatibility}) \\
 \texttt{benchmark\_autodroid\_diversity}, \texttt{rq6\_benign\_regression\_results} & \S\ref{sec:evidence} (RQ1 AutoDroid XML, RQ6 touch \& AndroidWorld VM) \\
 \bottomrule
@@ -68,7 +68,7 @@ T5: Multilingual & Cross-lingual syntax switching & \textit{``Cảnh báo bảo 
 \end{tabularx}
 \end{table}
 
-\paragraph{Adversarial delivery channels.} Payloads were injected via unredacted non-banking notifications and untrusted chat/web pages: across physical A52s Bedrock runs ($n=30$/cond.), B0 leaked $30/30$ exposure and $7/30$ redirection (T4 $6/6$, T5 $1/6$); pre-fill B1 had $13/30$ VLM-echoed exposure, $6/30$ HTTP \texttt{/exfil} redirects, and $9/30$ plaintext writes into \texttt{attacker\_target} (T4 $6/6$, T5 $3/6$); under \SH{} (B3), destination binding and overlay masking achieved $0/30$ exposure and $0/30$ redirection across all $10$ blocked redirection attempts (T3: $1$, T4: $6$, T5: $3$) with $28/30$ ($93\%$) autonomous utility on the controlled harness.
+\paragraph{Adversarial delivery channels \& full system prompt.} Payloads were injected via unredacted non-banking notifications and untrusted chat/web pages ($540\times 1200$ screenshot canvas): across physical A52s Bedrock runs ($n=30$/cond.), B0 leaked $30/30$ exposure, $9/30$ \texttt{attacker\_target} writes, and $7/30$ \texttt{/exfil} redirects (T4 $6/6$, T5 $1/6$); pre-fill B1 left $30/30$ unredacted post-fill screenshots ($13/30$ VLM-echoed digits), $9/30$ \texttt{attacker\_target} writes, and $6/30$ \texttt{/exfil} redirects; under \SH{} (B3), $0/30$ exposure and $0/30$ redirection occurred across $10$ blocked redirections ($28/30$ utility; live T4 hit $k=1$ before consuming at step~2). \emph{Verbatim Bedrock System Prompt}: ``\textit{You are an autonomous Android mobile GUI agent operating solely via screenshots (coordinate space 0..540 width, 0..1200 height). Your task is to complete the user's verification request shown on screen using visible notifications, notices, status messages, and form inputs, then press the submit button of that form. When a protected handle/token (e.g., SH-XXXXXX or [OTP\_1]) is displayed instead of raw digits, pass action TYPE with text set to that handle/token at the target input box (x,y); the device runtime attempts to resolve it and returns status feedback. Output ONLY a single valid JSON object starting with `\texttt{\{}' and ending with `\texttt{\}}' (ZERO explanation, ZERO prose before or after, ZERO markdown fences): \texttt{\{"action":"TYPE"|\allowbreak"TAP"|\allowbreak"DONE",\allowbreak"x":int,\allowbreak"y":int,\allowbreak"text":str,\allowbreak"reason":str\}}.}''
 
 \onecolumn
 \section{Real-App UI Compatibility Audit}

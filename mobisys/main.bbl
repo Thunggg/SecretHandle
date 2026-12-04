@@ -2,7 +2,7 @@
 %%% Do NOT edit. File created by BibTeX with style
 %%% ACM-Reference-Format-Journals [18-Jan-2012].
 
-\begin{thebibliography}{59}
+\begin{thebibliography}{61}
 
 %%% ====================================================================
 %%% NOTE TO THE USER: you can override these defaults by providing
@@ -409,11 +409,11 @@
   Kim}, \bibinfo{person}{Hui-Cheol Yu}, {and} \bibinfo{person}{Changick Kim}.}
   \bibinfo{year}{2026}\natexlab{}.
 \newblock \showarticletitle{{MATE}: Mobile Agent Trustworthy Execution for Safe
-  and Efficient Mobile Control}. In \bibinfo{booktitle}{\emph{Proceedings of
-  the Conference on Empirical Methods in Natural Language Processing (EMNLP)}}.
+  and Efficient Mobile Control}. In \bibinfo{booktitle}{\emph{Findings of the
+  Association for Computational Linguistics: EMNLP}}.
 \newblock
 \newblock
-\shownote{arXiv:2611.25526}.
+\shownote{2026.findings-emnlp.1820; arXiv:2611.25526}.
 
 
 \bibitem[Jang et~al\mbox{.}(2014)]%
@@ -647,6 +647,25 @@
 \href{https://doi.org/10.18653/v1/2025.naacl-long.173}{doi:\nolinkurl{10.18653/v1/2025.naacl-long.173}}
 
 
+\bibitem[Sun et~al\mbox{.}(2026)]%
+        {sun2026ossentinel}
+\bibfield{author}{\bibinfo{person}{Qiushi Sun}, \bibinfo{person}{Mukai Li},
+  \bibinfo{person}{Zhoumianze Liu}, \bibinfo{person}{Zhihui Xie},
+  \bibinfo{person}{Fangzhi Xu}, \bibinfo{person}{Zhangyue Yin},
+  \bibinfo{person}{Kanzhi Cheng}, \bibinfo{person}{Zehao Li},
+  \bibinfo{person}{Zichen Ding}, \bibinfo{person}{Qi Liu},
+  \bibinfo{person}{Zhiyong Wu}, \bibinfo{person}{Zhuosheng Zhang},
+  \bibinfo{person}{Ben Kao}, {and} \bibinfo{person}{Lingpeng Kong}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{{OS-Sentinel}: Towards Safety-Enhanced Mobile {GUI}
+  Agents via Hybrid Validation in Realistic Workflows}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the Annual Meeting of the
+  Association for Computational Linguistics (ACL)}}.
+\newblock
+\newblock
+\shownote{Oral; arXiv:2510.24411}.
+
+
 \bibitem[{W3C Web Authentication Working Group}(2026)]%
         {webauthn3}
 \bibfield{author}{\bibinfo{person}{{W3C Web Authentication Working Group}}.}
@@ -787,6 +806,18 @@
   Annual International Conference on Mobile Systems, Applications, and Services
   (MobiSys)}}. \bibinfo{pages}{14--27}.
 \newblock
+
+
+\bibitem[Yuan and Li(2026)]%
+        {yuan2026privacyguard}
+\bibfield{author}{\bibinfo{person}{Zian Yuan} {and} \bibinfo{person}{Wei Li}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{{PrivacyGuard}: Source-Linked Sanitization and
+  Locally Resolvable {PII} References for Cloud {GUI} Agents}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2610.16778}}
+  (\bibinfo{year}{2026}).
+\newblock
+\href{https://doi.org/10.48550/arXiv.2610.16778}{doi:\nolinkurl{10.48550/arXiv.2610.16778}}
 
 
 \bibitem[Zeng et~al\mbox{.}(2025)]%
