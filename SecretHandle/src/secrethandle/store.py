@@ -4,8 +4,6 @@ from __future__ import annotations
 
 import copy
 import threading
-from dataclasses import replace
-from typing import Dict, Iterable, Optional
 
 from .schemas import LifecycleState, SecretRecord
 
@@ -21,7 +19,7 @@ class SecretStore:
     """
 
     def __init__(self) -> None:
-        self._records: Dict[str, SecretRecord] = {}
+        self._records: dict[str, SecretRecord] = {}
         self._lock = threading.RLock()
 
     def insert(self, record: SecretRecord) -> None:
@@ -31,13 +29,17 @@ class SecretStore:
                 raise StoreError("identifier collision")
             self._records[identifier] = copy.deepcopy(record)
 
-    def load(self, identifier: str) -> Optional[SecretRecord]:
+    def load(self, identifier: str) -> SecretRecord | None:
         with self._lock:
             record = self._records.get(identifier)
             return None if record is None else copy.deepcopy(record)
 
-    def reserve(self, identifier: str, nonce: str, now: float) -> Optional[SecretRecord]:
-        """Atomic live-to-reserved transition used by Proposition 1."""
+    def reserve(self, identifier: str, nonce: str, now: float) -> SecretRecord | None:
+        """Atomic live-to-reserved transition used by Proposition 1.
+
+        Decision D4: the use budget is decremented here, at reservation, so a
+        concurrent or crashed attempt cannot replay the gap before delivery.
+        """
 
         with self._lock:
             record = self._records.get(identifier)
@@ -47,20 +49,21 @@ class SecretStore:
                 record.state = LifecycleState.EXPIRED
                 record.version += 1
                 return None
-            if record.state is not LifecycleState.LIVE or record.metadata.use_budget <= 0:
+            if record.state is not LifecycleState.LIVE or record.remaining_uses <= 0:
                 return None
             record.state = LifecycleState.RESERVED
             record.reservation_nonce = nonce
+            record.remaining_uses -= 1
             record.version += 1
             return copy.deepcopy(record)
 
     def commit(self, identifier: str, nonce: str, uncertain: bool = False) -> SecretRecord:
         with self._lock:
             record = self._require_reserved(identifier, nonce)
-            remaining = record.metadata.use_budget - 1
-            record.metadata = replace(record.metadata, use_budget=remaining)
             record.state = (
-                LifecycleState.CONSUMED if uncertain or remaining <= 0 else LifecycleState.LIVE
+                LifecycleState.CONSUMED
+                if uncertain or record.remaining_uses <= 0
+                else LifecycleState.LIVE
             )
             record.reservation_nonce = None
             record.version += 1
@@ -72,6 +75,7 @@ class SecretStore:
         with self._lock:
             record = self._require_reserved(identifier, nonce)
             record.state = LifecycleState.LIVE
+            record.remaining_uses += 1  # refund the reservation; delivery never happened
             record.reservation_nonce = None
             record.version += 1
             return copy.deepcopy(record)
@@ -126,7 +130,7 @@ class SecretStore:
                     count += 1
             return count
 
-    def states(self) -> Dict[str, str]:
+    def states(self) -> dict[str, str]:
         with self._lock:
             return {key: value.state.value for key, value in self._records.items()}
 

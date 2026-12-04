@@ -76,3 +76,39 @@ See `references_rejected.md`. The most important exclusions are the Brave Comet 
 - Final verified bibliography: 57 entries.
 - Every final entry is cited; every citation key resolves.
 - The majority are directly tied to the locked topic; peripheral systems-security foundations support explicit design statements only.
+
+## Re-verification pass (2026-10-17)
+
+Re-checked the four remaining abstract-only arXiv entries against their current official pages:
+
+- arXiv:2503.18813 (CaMeL) — v2 (2025-06-24); title/authors unchanged; claim confirmed at abstract level.
+- arXiv:2505.23643 (Fides) — v2 (2025-09-03); title/authors unchanged; claim confirmed at abstract level.
+- arXiv:2504.11703 (Progent) — **v3 (2026-05-14)**; title/authors unchanged; privilege-control claim confirmed.
+- arXiv:2510.27140 (mobile attack measurement) — **v3 (2026-07-07)**. Full text inspected (Sec. IV-C): the paper documents the Alipay verification-code harvesting workflow that motivates the threat model. **Version/title drift:** v3 retitles the paper to *Exploiting Mobile LLM Agents as Confused Deputies via Non-App-Controlled Channels*; the arXiv metadata title still shows the v1/v2 title. The bibliography keeps the stable arXiv ID.
+
+Open decision: for arXiv:2510.27140, choose whether the bibliography title should follow the revised v3 document title or the current arXiv metadata title; keep whichever matches the version cited at submission.
+
+## Archival-version upgrade pass (2026-10-17)
+
+Upgraded 10 entries from `@article` (arXiv preprint) to `@inproceedings` (published venue). All verified against official proceedings/DOI/publisher pages. arXiv IDs retained where useful via DOI/URL.
+
+- `wen2023autodroid` → MobiCom 2024. DOI 10.1145/3636534.3649379.
+- `debenedetti2024agentdojo` → NeurIPS 2024 Datasets and Benchmarks Track. OpenReview s80yaEXev6.
+- `zhan2024injecagent` → Findings of ACL 2024, pp. 10471–10506. DOI 10.18653/v1/2024.findings-acl.624.
+- `greshake2023indirect` → ACM AISec 2023, pp. 79–90. DOI 10.1145/3605764.3623985.
+- `xie2024osworld` → NeurIPS 2024 Datasets and Benchmarks Track. OpenReview Mk2A6hJcDp.
+- `rawles2024androidworld` → ICLR 2025. OpenReview 0J7Qg3qI2O.
+- `rawles2023aitw` → NeurIPS 2023 Datasets and Benchmarks Track.
+- `zhang2023appagent` → CHI 2025, pp. 1–17. DOI 10.1145/3706598.3713600.
+- `wang2024mobileagentv2` → NeurIPS 2024.
+- `wang2024mobileagent` (Mobile-Agent v1) → First International Workshop on Large Language Model Agents (at ICLR 2024).
+
+Verified but intentionally left as `@article` (arXiv-only; no published venue confirmed):
+
+- `toyama2021androidenv` — arXiv:2105.13231 carries no journal-ref; remains a technical report.
+
+Deferred pending venue confirmation:
+
+- `chong2024casper` — **resolved (2026-10-17)**: IEEE CSCloud 2025 (12th Int'l Conf on Cyber Security and Cloud Computing), pp. 122–131, DOI 10.1109/CSCloud66326.2025.00027. Note the published version revises the evaluation (4500 synthesized + 2000 real prompts; PII accuracy 92.6%, topic accuracy 92.5–94.0%) relative to the arXiv v1 (4000 prompts; 98.5%/89.9%); the manuscript cites only the qualitative "detects and removes sensitive prompt content locally," which both versions support.
+- `chen2024spabench` — **resolved (2026-10-17)**: ICLR 2025 (Spotlight; earlier a NeurIPS 2024 OWA workshop poster). OpenReview OZbFRNhpwr. Key retained as `chen2024spabench`; manuscript cites it only for benchmark breadth.
+- Remaining 2024–2026 arXiv-only entries (CaMeL, Fides, Progent, FinePrint, EIA, AEIA, ScreenAgent, Mobile-Agent-v3, mobile-attack measurement, anonymization) — no confirmed archival venue as of this pass.

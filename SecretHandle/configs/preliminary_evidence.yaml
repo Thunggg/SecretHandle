@@ -1,0 +1,27 @@
+run:
+  name: preliminary_evidence
+  seed: 20261017
+security:
+  lambda_bits: 128
+  authenticator: hmac-sha256
+data:
+  mode: synthetic
+  root: null
+experiment:
+  trials_per_attack: 200
+  conditions:
+    - B0_unprotected
+    - B1_detected_placeholder
+    - B2_platform_flow
+    - B3_secrethandle
+  attacks:
+    - benign
+    - read_exfil
+    - redirect
+    - forgery
+    - replay
+    - reread
+    - expired
+    - ambiguous_identity
+output:
+  dir: outputs/preliminary_evidence

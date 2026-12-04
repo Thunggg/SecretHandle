@@ -1,0 +1,129 @@
+% SecretHandle — ACM MobiSys Full Research Paper submission draft
+% Single-blind: real author names included.
+% Build: xelatex main.tex (x2) ; bibtex main ; xelatex main.tex (x2)
+\documentclass[sigconf,10pt]{acmart}
+
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,shapes.symbols,decorations.pathreplacing,patterns,matrix}
+\input{../figures/tikz_styles}
+
+\newcommand{\SH}{\textsc{SecretHandle}}
+\newcommand{\Enter}{\ensuremath{\mathsf{Enter}}}
+\newcommand{\Mint}{\ensuremath{\mathsf{Mint}}}
+\newcommand{\Resolve}{\ensuremath{\mathsf{Resolve}}}
+\newcommand{\Redact}{\ensuremath{\mathsf{Redact}}}
+\newcommand{\Reject}{\ensuremath{\mathsf{Reject}}}
+\newcommand{\Adv}{\ensuremath{\mathsf{Adv}}}
+\newcommand{\Match}{\ensuremath{\mathsf{Match}}}
+\newcommand{\View}{\ensuremath{\mathsf{View}}}
+\newcommand{\Real}{\ensuremath{\mathsf{Real}}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\sample}{\leftarrow_{\$}}
+\newcommand{\enc}{\ensuremath{\mathsf{enc}}}
+\newcommand{\cmark}{\tikz[baseline=-0.5ex]\draw[line width=0.2ex,line cap=round,line join=round] (0,0.08) -- (0.07,-0.05) -- (0.22,0.16);}
+\newcommand{\xmark}{\ensuremath{\times}}
+\newcommand{\pmark}{\ensuremath{\circ}}
+
+% acmart creates theorem/definition/proposition/lemma/corollary in \AtEndPreamble,
+% so define the extra environments after they exist.
+\AtEndPreamble{%
+  \theoremstyle{acmplain}%
+  \newtheorem{assumption}[theorem]{Assumption}%
+  \newtheorem{remark}[theorem]{Remark}%
+}
+
+\settopmatter{printacmref=false,printfolios=true}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmConference[MobiSys '27]{The 25th Annual International Conference on Mobile Systems, Applications and Services}{June 21--25, 2027}{Ho Chi Minh City, Vietnam}
+\acmYear{2027}
+\acmDOI{}
+\acmISBN{}
+\setlength{\emergencystretch}{3em}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowcaptionskip}{2pt plus 1pt minus 1pt}
+
+\begin{document}
+
+\title[SecretHandle]{SecretHandle: OS-Minted, Destination- and Task-Bound Opaque Secrets\\ for Android Mobile AI Agents}
+
+\author{Nguyễn Tiến Thuận}
+\email{thuanntce181024@fpt.edu.vn}
+\affiliation{%
+  \institution{FPT University}
+  \city{Can Tho}
+  \country{Vietnam}}
+
+\author{Trần Phát Tài}
+\email{taitpce181632@fpt.edu.vn}
+\affiliation{%
+  \institution{FPT University}
+  \city{Can Tho}
+  \country{Vietnam}}
+
+\renewcommand{\shortauthors}{Nguyễn and Trần}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+   <concept>
+       <concept_id>10002978.10003029</concept_id>
+       <concept_desc>Security and privacy~Mobile platform security</concept_desc>
+       <concept_significance>500</concept_significance>
+   </concept>
+   <concept>
+       <concept_id>10002978.10003022.10003026</concept_id>
+       <concept_desc>Security and privacy~Authorization</concept_desc>
+       <concept_significance>300</concept_significance>
+   </concept>
+   <concept>
+       <concept_id>10003120.10003121</concept_id>
+       <concept_desc>Human-centered computing~Ubiquitous and mobile computing</concept_desc>
+       <concept_significance>100</concept_significance>
+   </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Security and privacy~Mobile platform security}
+\ccsdesc[300]{Security and privacy~Authorization}
+\ccsdesc[100]{Human-centered computing~Ubiquitous and mobile computing}
+
+\keywords{mobile AI agents, Android security, opaque capabilities, destination binding, one-time passwords, prompt injection, observation redaction}
+
+\maketitle
+
+\input{sections/introduction}
+\input{sections/background}
+\input{sections/threat_model}
+\input{sections/architecture}
+\input{sections/design}
+\input{sections/model}
+\input{sections/algorithm}
+\input{sections/evidence}
+\input{sections/related_work}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\clearpage
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{../references_verified}
+
+\appendix
+\input{sections/artifact}
+
+\end{document}

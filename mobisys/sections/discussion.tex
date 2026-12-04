@@ -1,0 +1,16 @@
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+\paragraph{Deployment Roadmap and AOSP Upstream.}
+While evaluated via an Accessibility Service and Notification Broker on stock Android, \SH's architecture (Section~\ref{sec:design}) targets upstream AOSP \texttt{system\_server} integration: (1)~\textbf{Input Dispatch:} The \texttt{Resolver} hooks into \texttt{InputDispatcher} and \texttt{ViewRootImpl}, injecting secrets into private text buffers without accessibility exports or overlay delays. (2)~\textbf{Hardware Keystore Root:} Keys reside in TrustZone/StrongBox, preventing handle MAC forgery even under root compromise. (3)~\textbf{Unified Service:} Mint points and Vault consolidate into an AIDL-exposed, SELinux-confined \texttt{SecretHandleManagerService}.
+
+\paragraph{Memory Hygiene, Cross-Device Use, and Transparency.}
+Vault secrets are pinned to non-swappable memory (\texttt{mlock()}) and zeroed upon resolution or expiry (\texttt{explicit\_bzero}). For manual cross-device typing, users can tap the notification to authenticate biometrically (\texttt{BiometricPrompt}) and view digits in a hardware-isolated dialog unexposed to accessibility. For anti-bot SDKs, resolvers emit an \texttt{AttestedResolutionReceipt}. All experiments use synthetic canaries and open benchmarks (Apache 2.0; Appendix~\ref{sec:artifact}). LLM tools were used solely for language proofreading; all designs, proofs, and measurements were produced by the authors.
+
+\paragraph{Limitations and Threats to Validity.}
+\label{sec:limitations}
+\emph{Platform Scope}: Prototype evaluation exercises Android~14 via an unprivileged broker and accessibility overlay; production deployment targets in-tree \texttt{system\_server} dispatch. Our trust model excludes compromised kernels and unmonitored OEM debug channels.
+\emph{Web Views}: Package identity cannot enforce document origins inside WebViews; binding web forms requires Chromium origin attestation, falling back safely to fail-closed rejection.
+\emph{Authorized-Destination Misuse}: Destination binding restricts \emph{where} secrets resolve, not semantic actions \emph{within} legitimate apps. Repeated invalid attempts are throttled by retry bound $k_{\max}=3$ before falling back to local touch confirmation, thwarting DoS depletion.
+
+

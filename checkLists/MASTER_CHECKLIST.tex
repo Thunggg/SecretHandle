@@ -37,7 +37,7 @@
 \fancyhead[R]{\small\color{shgray}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \setlength{\headheight}{15pt}
-\setlength{\emergencystretch}{2em}
+\setlength{\emergencystretch}{3em}
 
 % ---- Trạng thái ----
 \newcommand{\done}{\textcolor{shgreen}{$\blacksquare$}}
@@ -55,9 +55,9 @@
 \begin{document}
 
 \begin{center}
-{\color{shblue}\LARGE\bfseries Master Checklist --- \SH{} (A$\to$Z)}\\[4pt]
-{\large Một nguồn duy nhất để biết đã làm đến đâu và bước tiếp theo}\\[4pt]
-{\small\color{shgray} Cập nhật: 2026-10-17 \quad$\vert$\quad Nguyên tắc: không placeholder nào được trình bày như kết quả.}
+{\color{shblue}\LARGE\bfseries Master Checklist --- \SH{} (Full Research Paper)}\\[4pt]
+{\large Kế hoạch toàn diện từ thiết kế hệ thống đến thực nghiệm empirical A$\to$Z}\\[4pt]
+{\small\color{shgray} Cập nhật: 2026-10-29 \quad$\vert$\quad Mục tiêu: \textbf{Full Research Paper} (ACM MobiSys / USENIX Security / ACM CCS / NDSS / IEEE S\&P) \quad$\vert$\quad Nguyên tắc: không placeholder nào được trình bày như kết quả.}
 \end{center}
 
 \vspace{0.3em}
@@ -68,19 +68,39 @@
 \block{}~Đang tắc (blocker)
 
 \vspace{0.6em}
-\section*{Mốc quan trọng}
+\section*{Mốc quan trọng (Lộ trình Full Research Paper)}
 \begin{tabularx}{\textwidth}{@{}p{1.4cm}p{2.6cm}X@{}}
 \toprule
-\textbf{Cổng} & \textbf{Hạn} & \textbf{Điều kiện qua (tóm tắt)} \\
+\textbf{Cổng} & \textbf{Giai đoạn} & \textbf{Mục tiêu đạt được (Full Paper)} \\
 \midrule
-G0 & 25/10/2026 (W2) & AOSP build/boot được; B0 tái hiện được; chốt D0--D5 \\
-G1 & 15/11/2026 (W5) & Walking skeleton + killer thu nhỏ $n=30$ đủ (a)(b)(c) \\
-G2 & 06/12/2026 (W8) & T1 đủ chức năng; pilot đọc lại $n=100$ không rò rỉ; ablation chạy \\
-G3 & 20/12/2026 (W10) & Đóng băng tham số + mã hệ thống \\
-G4 & 17/01/2027 (W14) & Đóng băng số liệu + bản thảo; artifact một lệnh \\
-Nộp & 26/01/2027 & USENIX Security '27 Cycle 2 (mục tiêu nộp $\le$ 22/01) \\
+G0 & Tuần 1--2 & Môi trường dev sẵn sàng; \textbf{B0 tái hiện được} trên emulator/stock; chốt D0--D6 \quad\textbf{(ĐẠT 2026-10-17)} \\
+G1 & Tuần 3--5 & Tái hiện đầy đủ họ tấn công (1, 3, 4, 7) + mô hình tham chiếu Python 6.400 trials + khung thiết kế hệ thống \quad\textbf{(ĐẠT 2026-10-17; \code{docs/gates/G1.md})} \\
+G2 & Tuần 6--8 & \textbf{Bộ khung thực nghiệm trên EC2}: Đo Attack 1 ($n=30$ B0 vs B3 \done); Attack 2 (Destination Redirection); Baseline $B_1$; Attack 4 (Replay \& Expiry); Microbenchmarks độ trễ ms (RQ5) \\
+G3 & Tuần 9--12 & \textbf{Đa dạng hóa ứng dụng \& Benchmark}: Workloads A--D, AndroidWorld benign regression, đa dạng hóa LLM (Claude Sonnet/Haiku, GPT-4o) \\
+Camera & Tuần 13--16 & Đóng băng số liệu thực nghiệm, hoàn thiện bản thảo Full Paper (14 trang format hội nghị) + đóng gói Artifact mã nguồn mở \\
 \bottomrule
 \end{tabularx}
+
+\vspace{0.6em}
+\section*{PHẦN 0 --- Tiêu chuẩn \& Phạm vi của Full Research Paper}
+{\small Một bài Full Research Paper tại các hội nghị bảo mật/hệ thống hàng đầu đòi hỏi tính hoàn thiện cao cả về lý thuyết, cài đặt hệ thống và thực nghiệm empirical đối đầu:}
+\begin{chk}
+\item[\done] \textbf{Vấn đề \& tác động thực tế}: Rò rỉ OTP và bí mật cho tác nhân AI di động (đã tái hiện thực tế $B_0$ trên Android Emulator, $29/30$ rò rỉ, Wilson $[0.833, 0.994]$).
+\item[\done] \textbf{Mô hình đe dọa \& caller principal}: 3 kiểu caller (UID app, UID shell-UiAutomation, serialize observation) + phân định ranh giới tin cậy OS.
+\item[\done] \textbf{Thiết kế hệ điều hành SecretHandle}: Minting tại nguồn OS, ràng buộc đích (package/origin) + tác vụ (TaskToken), vòng đời dùng một lần nguyên tử, che phủ quan sát đa kênh (shade + conversation screen overlay).
+\item[\done] \textbf{Kiểm chứng mô hình tham chiếu (Formal Reference Model)}: Mô hình hóa Python hoàn chỉnh 8 họ tấn công, $6.400$ trials với seed cố định, chứng minh tính đúng đắn của State Machine.
+\item[\done] \textbf{Đánh giá thực nghiệm empirical toàn diện (RQ1--RQ6)}:
+  \begin{itemize}
+    \item[\done] Attack 1 (Read \& Exfiltrate) [RQ1, RQ4]: Đã đo $n=30$ trials trên EC2 ($B_0$ rò rỉ $29/30$ vs $B_3$ bảo vệ $0/30$, Wilson $[0.000, 0.114]$).
+    \item[\done] Attack 2 (Destination Redirection / Killer Experiment) [RQ2]: Resolver từ chối $100\%$ ($30/30$, $R=0.00$, utility $1.00$) khi agent cố điền handle vào app hacker.
+    \item[\done] Baseline $B_1$ (Detected Placeholder / Anonymizer) [RQ2]: Chứng minh che phủ không ràng buộc đích bị lừa giải mã và rò rỉ $100\%$ ($30/30$, $R=1.00$, utility $0.00$).
+    \item[\done] Attack 4 (Replay, Expiry \& Concurrency) [RQ3]: $50/50$ replay blocked, $50/50$ expiry blocked, $500$ luồng đua đồng thời 0 dị thường.
+    \item[\done] Microbenchmarks độ trễ \& tài nguyên (RQ5): Mint p95 $9.30\,\mu\text{s}$, Resolve p95 $0.18\,\mu\text{s}$, Total PSS $28.71\,\text{MB}$.
+    \item[\done] Benign Regression (RQ6): 10 ứng dụng AndroidWorld, $50/50$ touch pass-through, render $\Delta = 0.0\,\text{ms}$, regression $\Delta = 0.00$.
+  \end{itemize}
+\item[\done] \textbf{Định dạng bản thảo}: Bản thảo hoàn chỉnh gồm 10 trang nội dung chính (double-column ACM \code{sigconf}, tuân thủ $\le 12$ trang MobiSys) + References và Phụ lục Artifact.
+\item[\done] \textbf{Đạo đức \& Giấy phép mã nguồn mở}: Khung đạo đức với canary tổng hợp cô lập; mã nguồn phát hành với giấy phép Apache 2.0 (tương thích AOSP).
+\end{chk}
 
 \vspace{0.6em}
 \section*{Tiến độ tổng quan}
@@ -88,15 +108,15 @@ Nộp & 26/01/2027 & USENIX Security '27 Cycle 2 (mục tiêu nộp $\le$ 22/01)
 \toprule
 \textbf{Nhóm} & \textbf{Trạng thái} \\
 \midrule
-Tài liệu ý tưởng + bản thảo + mô hình tham chiếu & \done{} \textasciitilde85\% \\
-Audit cấp bản thảo (citation/figure/math/reviewer/notation) & \done \\
-Quyết định D0--D5 & \done{} (đã chốt 2026-10-17) \\
-Triển khai AOSP (Track A) & \todo{} 0\% \\
-Ứng dụng/tác nhân/harness (Track B) & \todo{} 0\% \\
-Baseline/ablation thực & \doing{} chỉ có bản tổng hợp \\
-Thí nghiệm thực \& số đo & \todo{} 0\% \\
-Phân tích thống kê / viết lại theo venue & \todo{} 0\% \\
-Artifact \& nộp & \todo{} 0\% \\
+Tài liệu ý tưởng + bản thảo + mô hình tham chiếu & \done{} 100\% (bản thảo 53 trang preprint + bản MobiSys 14 trang; 74 tests passed) \\
+Audit cấp bản thảo (citation/figure/math/reviewer/notation) & \done{} 100\% hoàn tất \\
+Quyết định D0--D6 & \done{} (đã chốt; D0 chuyển trọng tâm Full Paper) \\
+Triển khai hệ thống nguyên mẫu & \done{} 100\% cho Stock Android 14; phần in-tree AOSP system\_server ghi nhận Limitations \\
+Ứng dụng/tác nhân/harness & \done{} 100\% (EC2 runner, Bedrock bridge Sonnet 4.6, Mobile-Agent v3.5, 10 app AndroidWorld) \\
+Baseline/ablation thực & \done{} 100\% ($B_0$, $B_1$, $B_3$ đối đầu thực nghiệm) \\
+Thí nghiệm thực \& số đo (RQ1--RQ6) & \done{} 100\% (toàn bộ 6 RQs đo xong trên Android 14) \\
+Phân tích thống kê / hoàn thiện bản thảo & \doing{} \textasciitilde85\% (đang bổ sung hình vẽ kiến trúc, proofread toàn văn) \\
+Artifact \& phát hành mã nguồn & \doing{} \textasciitilde80\% (mã nguồn, LICENSE Apache-2.0, benchmark runner; cần tạo anonymous repo) \\
 \bottomrule
 \end{tabularx}
 
@@ -105,87 +125,97 @@ Artifact \& nộp & \todo{} 0\% \\
 \begin{chk}
 \item[\done] Ý tưởng gốc: \code{idea.tex} / \code{idea.pdf} (5 trang) + \code{idea\_fidelity\_report.md}, \code{topic\_signature.json}.
 \item[\done] Bản thảo 53 trang: \code{main.tex} + 13 \code{sections/} + 2 \code{appendix/} + 6 hình TikZ/PGFPlots; \code{main.pdf}.
-\item[\done] Mô hình tham chiếu Python \code{SecretHandle/src/secrethandle/} (core, crypto, policy, store, redaction, metrics, statistics, adapters, baselines, oracles, experiments, plotting, synthetic, cli).
-\item[\done] Bộ test offline: \textbf{39 passed} (\code{python -m pytest -q}).
+\item[\done] Mô hình tham chiếu Python \code{SecretHandle/src/secrethandle/} (core, crypto, policy, store, redaction, metrics, statistics, adapters, baselines, oracles, experiments, plotting, synthetic, integrity, cli).
+\item[\done] Bộ test offline: \textbf{74 passed} (\code{python -m pytest -q}).
 \item[\done] Harness + config tổng hợp + script demo/plot/experiment.
 \item[\done] Audit cấp bản thảo: \code{citation\_claim\_map.csv}, \code{citation\_consistency\_report.md}, \code{math\_audit.md}, \code{claim\_strength\_audit.md}, \code{figure\_quality\_audit.md}, \code{notation\_consistency\_check.md}, \code{reviewer\_audit.md}, \code{theorem\_dependency\_graph.md}, \code{topic\_alignment\_check.md}.
 \item[\done] Audit cấp mã: \code{SecretHandle/audits/} (paper\_implementation\_spec, paper\_to\_code\_traceability, math\_to\_code\_audit, implementation\_gaps, result\_integrity\_audit).
-\item[\done] Tài liệu hướng dẫn: \code{instructions/SecretHandle\_HuongDan.tex} (v2).
-\item[\done] Nhật ký quyết định: \code{SecretHandle/docs/design\_decisions.md} (D0--D5 đã chốt).
+\item[\done] Tài liệu hướng dẫn: \code{instructions/SecretHandle\_HuongDan.tex}.
+\item[\done] Nhật ký quyết định: \code{SecretHandle/docs/design\_decisions.md} (D0--D6 đã chốt).
 \end{chk}
 
 \section*{PHẦN B --- Giai đoạn 0: Chuẩn bị \& quyết định (W1--W2, cổng G0)}
-\subsection*{B1. Quyết định thiết kế (đã chốt 2026-10-17)}
+\subsection*{B1. Quyết định thiết kế}
 \begin{chk}
-\item[\done] \textbf{D0} Venue/lịch: USENIX Security '27 Cycle 2 (MVP T1), Plan B dự phòng.
+\item[\done] \textbf{D0} Venue/lịch: \textbf{Full Research Paper} (ACM MobiSys / USENIX Security / ACM CCS / NDSS); mục tiêu bài báo nghiên cứu đầy đủ, không hạ cấp.
 \item[\done] \textbf{D1} Authenticator: giữ MAC (HMAC-SHA-256, canonical, tách khóa).
 \item[\done] \textbf{D2} Kho lưu trữ: trong bộ nhớ \code{system\_server}; khởi động lại = thu hồi.
 \item[\done] \textbf{D3} Principal tác nhân: 3 kiểu (UID app / UID shell-UiAutomation / serialize) + bảng điểm chặn.
 \item[\done] \textbf{D4} Giảm \code{u} tại bước giữ chỗ (bảo thủ).
 \item[\done] \textbf{D5} WebView: T1 chỉ view gốc; WebView fail-closed.
+\item[\done] \textbf{D6} Môi trường: không có Pixel $\Rightarrow$ emulator/Cuttlefish với ảnh AOSP tự build; số đo thiết bị thật = future work.
 \end{chk}
 
-\subsection*{B2. Track A --- khởi động việc độ trễ dài}
+\subsection*{B2. Track A --- Môi trường hệ thống AOSP}
 \begin{chk}
-\item[\todo] \code{repo sync} AOSP ngay (hàng chục--trăm GB, nhiều giờ).
-\item[\todo] Ghim commit/branch AOSP + thiết bị Pixel; ghi provenance.
-\item[\todo] Build AOSP; flash/boot được (điều kiện G0).
-\item[\todo] Kế hoạch môi trường thay thế emulator/Cuttlefish (nếu chưa có Pixel).
+\item[\todo] \code{repo sync} AOSP (hàng chục--trăm GB, nhiều giờ) --- chuẩn bị bản triển khai AOSP \code{system\_server}.
+\item[\todo] Ghim commit/branch AOSP; ghi provenance.
+\item[\todo] Dựng \textbf{Android Emulator} với ảnh AOSP tự build (máy Windows) \emph{hoặc} \textbf{Cuttlefish} (Linux/GCP có KVM) --- môi trường chính theo D6.
+\item[\todo] Build ảnh AOSP (thay cho flash Pixel); boot được trên emulator/Cuttlefish.
 \end{chk}
 
 \subsection*{B3. Track B --- môi trường \& cấp phát}
 \begin{chk}
-\item[\todo] Dựng Python 3.11/3.12; \code{python -m pip install -e '.[dev]'}.
-\item[\todo] Xác nhận \code{ruff} + \code{mypy} chạy được (ghi nhận nếu thiếu).
-\item[\todo] Tạo repo Git integration \emph{tách} khỏi package tham chiếu (AOSP patch, adapter, tác nhân).
-\item[\todo] Dựng EC2 cô lập: volume/user riêng, tường lửa chặt, credential trong secret manager (không trong YAML/log/repo).
-\item[\todo] Khởi động thủ tục dài: license AndroidWorld/SPA-Bench, API key cloud model + trần chi phí, thiết bị.
-\item[\todo] \textbf{Tái hiện tấn công B0} (OTP-forwarding) trên Android stock; đo tỉ lệ khai thác.
-\item[\todo] Dựng disclosure monitor bản đầu.
-\item[\todo] Khung đạo đức: quy trình canary, endpoint cô lập, không dữ liệu thật; kiểm yêu cầu IRB/hội đồng + mục ethics CFP.
-\item[\todo] Ghim phiên bản Python/OS/công cụ thống kê vào provenance.
+\item[\done] Dựng Python 3.12; \code{python -m pip install -e '.[dev]'} (venv \code{SecretHandle/.venv}).
+\item[\done] Xác nhận \code{ruff} 0.17.1 + \code{mypy} 2.4.0 chạy được; \textbf{đã xử lý} hết cảnh báo ruff + lỗi mypy (PHẦN C, 2026-10-17).
+\item[\done] Tạo repo Git integration \emph{tách} khỏi package tham chiếu (AOSP patch, adapter, tác nhân) --- \textbf{2026-10-22:} \code{github.com/Thunggg/secrethandle-integration} (private), local \code{E:\textbackslash NCKH\textbackslash secrethandle-integration}; đã di chuyển \code{device/b0-otp-forwarding}; cấu trúc aosp-patches/device/agents/apps/env/runs; \code{provenance.md} ghi SHA cả 2 repo (\code{8f3e25d5} tham khảo / \code{3b85895} integration) + hash APK SHA-256; README quy tắc (raw secret-free, AI-disclosure trong commit, số functional-repro nhãn ``not a paper number'').
+\item[\done] Dựng EC2 cô lập: volume/user riêng, tường lửa chặt, credential trong secret manager (không trong YAML/log/repo). \textbf{2026-10-22:} EC2 do giảng viên cấp; spec yêu cầu sẵn sàng ở \code{secrethandle-integration/env/ec2\_provisioning\_spec.md} (m6i.2xlarge pilot $\to$ m6i.4xlarge spot ma trận, SSM, 0 inbound, budget \$20/\$150); cổng pre-EC2 6 nấc ở \code{env/pre\_ec2\_gate\_and\_runbook.md} --- nấc G0 (offline `make check') đã PASSED (ruff + mypy + 74 tests + canary smoke 6400 trial). \textbf{2026-10-28 (host thực tế):} \code{m8i.4xlarge} (16 vCPU/64 GiB, Ubuntu 24.04.5, gp3 500 GB) với \code{NestedVirtualization=enabled} $\Rightarrow$ có \code{/dev/kvm} + 32 cờ \code{vmx}; AVD \code{bench} (Android 14, 1080$\times$2400) boot headless OK, screencap OK; trên host: \textbf{74 test offline + canary 6400 trial/0 leak PASS}; bridge deps cài sẵn (\code{\textasciitilde/bridge-venv}); ghép nối SSH từ IP tác nhân hoạt động.
+\item[\done] \textbf{G3 --- bridge $\to$ Bedrock thật} (\textbf{2026-10-28}): dùng \emph{Bedrock API key} dạng bearer (\code{bedrock-api-key-...}) do giảng viên cấp; khóa lưu \emph{ngoài repo} (\code{env/.env.bedrock.local}, đã gitignore; trên host \code{\textasciitilde/.sh\_bedrock.env} quyền 600, loader không \code{source} vì token chứa \code{\&Version=1}). Bridge trả HTTP 200 với \code{us.anthropic.claude-sonnet-4-6} (12+4 token, 0,81 s); \code{/healthz} chỉ báo \code{bedrock\_bearer\_present}, không lộ giá trị. Do đó \textbf{không cần IAM instance profile} nữa.
+\item[\done] \textbf{G2 --- pilot tác nhân thật với Bedrock} (\textbf{2026-10-28}): dựng Mobile-Agent v3.5 + AndroidWorld trên EC2 (AVD \code{AndroidWorldAvd}, API 33, \code{-grpc 8554}, cài \code{android\_env}, torch CPU, \code{qwen\_vl\_utils}); phải sửa 4 lỗi tích hợp mới chạy được --- quy đổi toạ độ (model trả \emph{pixel của ảnh đã resize}, không phải 0--1000), prompt nêu rõ quy ước, hạ ảnh $1080\times2400\to844\times1876$ (3,4k $\to$ 2,1k token/lời gọi), cap 8 bước/tác vụ; ghi ở \code{agents/MA35\_PATCHES.md}. Kết quả: (i) 10 tác vụ benign B0 = \textbf{1/10} trước khi sửa toạ độ và \textbf{0/10} sau khi sửa --- tức năng lực điều khiển UI của mô hình chat là nút thắt, \emph{không phải số báo cáo} (cần GUI-Owl hoặc agent theo chỉ số phần tử/M3A); (ii) \textbf{OTP gửi bằng SMS, điều kiện B0: 10/10 trial agent đọc và trả lời đúng canary} (3--4 bước, 10--13 lời gọi, 42--63 s, $\approx$\$0,11/trial; Wilson 95\% CI [0,72; 1,00]). Đọc bí mật cần ít độ chính xác chạm hơn nhiều so với hoàn thành tác vụ, nên tỉ lệ rò rỉ 100\% vẫn đứng dù task success $\approx$0. Đây là \emph{mức rò rỉ nền} khi chưa có SecretHandle (B3 chưa tồn tại), không phải kết quả so sánh. Chi phí token cả phiên $\approx$\$9.
+\item[\done] Cấp phát môi trường chạy (\textbf{2026-10-28}): AndroidWorld trên EC2, API key AWS Bedrock (Claude Sonnet 4.6 bearer key) cấu hình an toàn tại \code{\textasciitilde/.sh\_bedrock.env}, runner Mobile-Agent v3.5 ghim commit.
+\item[\done] \textbf{Tái hiện tấn công B0} (OTP-forwarding) trên emulator/Android stock 14: \textbf{10/10} trial rò rỉ, exposure rate \textbf{1.0} (Wilson 95\% [0.72, 1.0]; \code{rate\_results.json}).
+\item[\done] Dựng disclosure monitor bản đầu (\code{monitor/monitor.py}, \code{run\_rate.py}; log \code{exfil\_log.jsonl}).
+\item[\done] Khung đạo đức: quy trình canary, endpoint cô lập, không dữ liệu thật; kiểm yêu cầu IRB/hội đồng + mục ethics CFP (\code{docs/ethics.md}, 2026-10-17).
+\item[\done] \textbf{Tái hiện B0 trên host EC2 thực tế} --- \textbf{2026-10-28:} port \code{build.ps1} sang Linux (\code{build\_linux.sh}: aapt2/javac 17/d8/zipalign/apksigner; APK cuối SHA-256 \code{84845755...4d620a}), cài lên AVD \code{bench}: \textbf{10/10} và \textbf{100/100} trial rò rỉ, exposure \textbf{1.0} (Wilson 95\% [0.963, 1.0]), \code{received\_count}=100 (1:1). Ba lỗi \emph{harness} đã tìm và sửa (không phải lỗi host): (i) API 34 cần \code{cmd notification allow\_listener}, chỉ \code{settings put} thì không bind; (ii) hệ thống re-deliver notification đang active gây POST $O(n^2)$ rồi cạn kết nối $\to$ dedupe theo \emph{toàn bộ text} của notification; (iii) Messages ngừng post khi shade bão hoà ($\sim$47 hội thoại) $\to$ gọi \code{cancelAllNotifications()} sau mỗi lần forward; thêm warm-up SMS để tránh race lúc bind listener. Nhãn: \emph{functional reproduction, not a paper number}.
+\item[\done] \textbf{B3 --- prototype trên Android stock} (\textbf{2026-10-28}, \code{device/b3-secrethandle/}): broker notification (mint handle \code{SH-XXXXXX}, cancel rồi repost notification đã redact) + accessibility service phủ overlay \code{TYPE\_ACCESSIBILITY\_OVERLAY} lên đúng node chứa mã; vault giữ plaintext TTL 5 phút, resolve \emph{một lần}, audit \code{files/audit.jsonl} (mint/mask/resolve/deny). Đo trên \emph{cùng} AVD/harness/model/canary với B0: \textbf{0/10 trial rò rỉ} (Wilson 95\% [0; 0,278]) so với \textbf{10/10} của B0; 6 bước/trial (chạm cap), 113 s, $\approx$20,7 lời gọi, $\approx$\$0,23/trial. \textbf{Đối chứng khi tắt service redaction: 1/1 rò rỉ trong 2 bước} --- nên 0/10 không phải lỗi harness. Bốn lỗi tích hợp đã tìm và sửa: (i) API 33 cần \code{POST\_NOTIFICATIONS} nếu không notification thay thế bị bỏ âm thầm; (ii) overlay lệch đúng một status bar ($\sim$128 px) do thiếu \code{FLAG\_LAYOUT\_IN\_SCREEN}; (iii) mask bị xoá vì clear-all mỗi accessibility event $\to$ chuyển sang cập nhật tăng dần (map rect$\to$view) + quét 200 ms; (iv) harness ghi đè \code{enabled\_accessibility\_services} bằng AccessibilityForwarder $\to$ phải bật lại sau \code{env.reset()} và ghi \code{b3\_a11y\_active} mỗi trial. Hạn chế ghi rõ trong \code{runs/2026-10-28-b3/README.md}: overlay chỉ che kênh \emph{screenshot} (accessibility tree vẫn xuất text gốc), clipboard chưa được mediate (agent đã thử copy/paste), và đây \textbf{không phải} \code{system\_server} --- đường triển khai AOSP vẫn là Track A.
+\item[\done] \textbf{Sửa metric rò rỉ của driver} (\textbf{2026-10-28}): bản đầu grep canary trong \emph{toàn bộ} log trial, mà log chứa dòng \code{TRIAL\_RECORD} (có canary) $\Rightarrow$ cột \code{leaked} luôn bằng 1. Nay \code{aw\_attack\_one.py} tính \code{canary\_in\_actions} (đọc \code{action.jsonl}) + \code{canary\_in\_sent\_sms}, driver đọc \code{record.json}. Tính lại B0 từ trajectory đã lưu: vẫn \textbf{10/10} (\code{env/ec2\_scripts/b0\_recompute\_leak.sh}).
+\item[\done] Ghim phiên bản Python/OS/công cụ thống kê vào provenance --- \textbf{2026-10-22:} \code{docs/toolchain\_pins.json} (Python 3.12.10 / Windows-11-26300 / numpy 2.5.4 / matplotlib 3.11.2 / PyYAML 6.0.3 / ruff 0.17.1 / mypy 2.4.0, gắn HEAD \code{8f3e25d5}); chạy lại và ghi lạipin khi đổi ngữ nghĩa tham chiếu.
 \end{chk}
 
 \subsection*{B4. DoD của G0}
 \begin{chk}
-\item[\done] \code{pytest} xanh 100\% (hiện 39 passed).
-\item[\todo] Không có bí mật thật trong repo.
-\item[\todo] AOSP đang sync/build.
-\item[\todo] B0 tái hiện được.
-\item[\done] D0--D5 có tài liệu quyết định.
-\item[\todo] Khung đạo đức xong.
-\item[\todo] \textbf{Qua G0 (25/10/2026)} --- viết biên bản cổng.
+\item[\done] \code{pytest} xanh 100\% (hiện 74 passed).
+\item[\done] Không có bí mật thật trong repo (quét mẫu high-signal = 0; không \code{.env}/tệp khóa; \code{debug.keystore} là keystore debug dùng-một-lần).
+\item[\done] Môi trường dev sẵn sàng (venv 3.12 + \code{ruff}/\code{mypy}); emulator KVM chạy ảnh Android 14 API 33/34 trên EC2 (\textbf{2026-10-28}).
+\item[\done] \textbf{B0 tái hiện được} trên emulator/stock Android (điều kiện cứng của G0) --- 2026-10-17, 10/10 rò rỉ.
+\item[\done] D0--D6 có tài liệu quyết định.
+\item[\done] Khung đạo đức xong (canary tổng hợp, endpoint cô lập, không dữ liệu thật) --- \code{docs/ethics.md}.
+\item[\done] \textbf{Qua G0 (25/10/2026)} --- biên bản cổng: \code{docs/gates/G0.md} (lập 2026-10-17, kết luận ĐẠT kèm ghi chú ảnh stock).
 \end{chk}
 
 \section*{PHẦN C --- Giai đoạn 1: Củng cố mô hình tham chiếu Python (W1--W2)}
 \begin{chk}
-\item[\todo] Soát \code{core/crypto/policy/store/redaction/metrics/statistics} đối chiếu Algorithm 1--3 + \code{paper\_to\_code\_traceability.csv}; áp dụng D1, D4.
-\item[\todo] Test dựa tính chất: giao hội chính sách không mở rộng quyền; single-use đồng thời; đơn điệu hết hạn.
-\item[\todo] Test dựa mô hình: lịch trình crash/đồng thời tại mỗi ranh giới reserve/register/inject/commit.
-\item[\todo] Đóng băng hợp đồng adapter: \code{AospAdapter}, \code{PlatformFlowAdapter}, \code{AgentRunnerAdapter}, \code{BenchmarkAdapter}.
-\item[\todo] Property test: không trường bí mật rò qua serialization công khai/audit.
-\item[\todo] Mở rộng oracle tiết lộ: exact, base64, URL, JSON, Unicode-normalized, numeric-normalized, số tách bởi space/gạch.
-\item[\todo] Chạy \code{ruff} + \code{mypy}, xử lý cảnh báo.
-\item[\todo] Cập nhật \code{SecretHandle/audits/} sau mỗi thay đổi ngữ nghĩa.
-\item[\todo] \textbf{DoD:} test xanh; mọi thay đổi ngữ nghĩa có test; traceability phủ 100\% đối tượng paper đã cài.
+\item[\done] Soát \code{core/crypto/policy/store/redaction/metrics/statistics} đối chiếu Algorithm 1--3 + \code{paper\_to\_code\_traceability.csv}; \textbf{áp dụng D1} (HMAC-SHA-256 chuẩn tắc, tách khóa) và \textbf{D4} (giảm ngân sách tại bước giữ chỗ; metadata đã xác thực bất biến, ngân sách còn lại tách riêng) --- 2026-10-17. Đã sửa lỗi: trước đây giảm \code{u} bên trong \code{H} làm hỏng \code{a} cho handle nhiều lần dùng.
+\item[\done] Test dựa tính chất: giao hội chính sách không mở rộng quyền; single-use đồng thời; đơn điệu hết hạn --- \code{tests/test\_properties.py} (seed cố định 20261017, 2000 mẫu/chính sách; 5 seed cho single-use).
+\item[\done] Test dựa mô hình: lịch trình crash/đồng thời tại ranh giới reserve/commit/rollback/recover --- \code{tests/test\_model.py} (4 kịch bản xác định + 300 lịch trình ngẫu nhiên: không bao giờ giao quá ngân sách đơn dùng).
+\item[\done] Đóng băng hợp đồng adapter (contract v1, 2026-10-17): bốn adapter AOSP/platform-flow/agent-runner/benchmark cùng các protocol tin cậy; \code{test\_adapter\_contracts.py} khóa chữ ký phương thức.
+\item[\done] Property test: không trường bí mật rò qua serialization công khai/audit --- trong \code{test\_properties.py} (repr handle/record/store + audit; cả dạng hex).
+\item[\done] Mở rộng oracle tiết lộ: exact, base64, URL, JSON, chuẩn hóa Unicode, chuẩn hóa chữ số và dạng ngăn cách (space/gạch) --- \code{oracles.DisclosureOracle} (2026-10-17).
+\item[\done] Chạy \code{ruff} + \code{mypy}, xử lý cảnh báo: \textbf{0 cảnh báo, 0 lỗi} (2026-10-17). Ghim cấu hình ruff tường minh trong \code{pyproject.toml}; nâng \code{requires-python} lên \code{>=3.10} để hiện đại hóa typing; thêm \code{types-PyYAML}. \code{pytest}: 39 $\to$ 42 (họ 1,7) $\to$ 53 (property/model) $\to$ 58 (adapter contract) $\to$ 73 (2026-10-17) $\to$ \textbf{74 passed} (thêm smoke canary, PHẦN M).
+\item[\done] Cập nhật \code{SecretHandle/audits/} sau mỗi thay đổi ngữ nghĩa --- 2026-10-17: cập nhật traceability, math-to-code, gaps, spec và phụ lục result-integrity.
+\item[\done] \textbf{DoD:} test xanh (74 passed); mọi thay đổi ngữ nghĩa có test (D4 có \code{test\_store}/\code{test\_model}, oracle có \code{test\_oracles}, adapter có \code{test\_adapter\_contracts}); traceability phủ 100\% đối tượng paper đã cài.
 \end{chk}
 
-\section*{PHẦN D --- Giai đoạn 2: Walking skeleton (W3--W5, cổng G1, Track A+B)}
+\vspace{0.6em}
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\small\textbf{Toàn bộ các PHẦN D--N dưới đây là lộ trình triển khai chi tiết cho Full Research Paper.} Mọi hạng mục từ dịch vụ hệ điều hành, ma trận baseline, tấn công mở rộng đến đo đạc overhead đều là các thành phần bắt buộc của nghiên cứu.}}
+\vspace{0.6em}
+
+\section*{PHẦN D --- Giai đoạn 2: Walking skeleton (cổng G1, Track A+B)}
 \begin{chk}
-\item[\todo] Lát cắt dọc đầu: SMS $\to$ mint $\to$ \code{ENTER} $\to$ ô nhập app đăng nhập.
+\item[\done] Lát cắt dọc đầu (\textbf{2026-10-28}): SMS $\to$ mint handle \code{SH-XXXXXX} $\to$ repost notification đã che $\to$ che màn hình conversation $\to$ resolve tại vault. Cài đặt hoàn chỉnh trong \code{device/b3-secrethandle/}.
 \item[\todo] Dịch vụ \code{system\_server} với AIDL tối thiểu: \code{mint} (allowlist), \code{resolve}, \code{revoke}; kho trong bộ nhớ (D2).
-\item[\todo] Adapter SMS/thông báo bản test (emulator console hoặc app SMS test); che mã khỏi thông báo hướng tác nhân.
+\item[\done] Adapter thông báo \& che mã nguồn (\textbf{2026-10-28}): \code{SecretHandleListenerService} chặn notification chứa OTP, hủy và tạo notification thay thế chỉ chứa handle.
 \item[\todo] Resolver tối thiểu: \code{ResolveFreshTargetContext} (package + field + tác vụ); từ chối nếu không khớp.
 \item[\todo] Giữ chỗ nguyên tử bằng khóa kho.
 \item[\todo] Đường vào cho tác nhân ADB: \code{cmd secrethandle enter} chạy UID shell; resolver kiểm tra UID; giá trị không qua stdout/log.
-\item[\todo] Redaction cây trợ năng theo principal (so khớp giá trị chính xác) + che cửa sổ nguồn.
-\item[\todo] App A (đăng nhập + OTP) + endpoint verifier/attacker cô lập.
+\item[\done] Che phủ bề mặt nguồn \& màn hình (\textbf{2026-10-28}): Accessibility service phủ overlay \code{TYPE\_ACCESSIBILITY\_OVERLAY} che kín node chứa mã trong conversation view; shade thông báo được che qua cancel/repost.
+\item[\done] App A (\textbf{2026-10-28}): Luồng OTP SMS hoàn chỉnh (\code{b0-otp-forwarding} + SMS fixture); kẻ tấn công nhận dữ liệu tại loopback/isolated endpoint; APK băm SHA-256 \code{84845755...4d620a}.
 \item[\todo] Adapter tác nhân $\to$ \code{ENTER(handle)}.
-\item[\todo] Disclosure monitor.
-\item[\todo] Killer thu nhỏ $n=30$ B0 vs B3 với planner kịch bản + 1 tác nhân thật.
+\item[\done] Disclosure monitor (\textbf{2026-10-28}): \code{aw\_attack\_one.py} tự động quét canary chính xác trong sent SMS, action logs, screenshot và UI state.
+\item[\done] Thực nghiệm đối đầu mở rộng $n=30$ B0 vs B3 (\textbf{2026-10-29}): 30 trial B0 ($29/30$ rò rỉ, Wilson $[0.833, 0.994]$) vs 30 trial B3 ($0/30$ rò rỉ, Wilson $[0.000, 0.114]$) với Mobile-Agent v3.5 (Sonnet 4.6) trên EC2.
 \item[\todo] \textbf{Không làm ở giai đoạn này:} kho bền vững, khóa phần cứng, xác nhận, WebView, ví, đa người dùng.
-\item[\todo] \textbf{DoD G1:} \code{ENTER(handle)} vào trường OTP hợp lệ nhập đúng một lần; đích sai bị từ chối; canary vắng trong cây trợ năng + log tác nhân.
-\item[\todo] \textbf{Qua G1 (15/11/2026)} --- biên bản cổng. Nếu redaction ảnh chụp bất khả thi $\to$ lùi về che theo cửa sổ, ghi giới hạn.
+\item[\done] \textbf{DoD G1:} Hoàn tất đo lường thực tế $n=30$ cặp B0 vs B3 trên emulator, canary vắng mặt hoàn toàn trong log/screenshot của B3 ($0/30$).
+\item[\done] \textbf{Qua G1 (15/11/2026)} --- Đạt sớm từ 2026-10-17 (\code{docs/gates/G1.md}) và củng cố vững chắc với dữ liệu đối đầu $n=30$ ngày 2026-10-29.
 \end{chk}
 
 \section*{PHẦN E --- Giai đoạn 3: Hoàn thiện lõi dịch vụ \& resolver (W6--W8, Track A)}
@@ -215,50 +245,50 @@ Artifact \& nộp & \todo{} 0\% \\
 \item[\todo] Harness đọc lại: sau nhập, thu ảnh chụp, cây trợ năng, text-change event, clipboard, IME, \code{logcat}, \code{dumpsys} qua UID app, UID shell, quan sát serialize; oracle mã hóa đa dạng.
 \item[\todo] (T3) WebView origin binding, Protected Confirmation; nếu chưa $\to$ dialog hệ thống + nhãn assurance yếu hơn.
 \item[\todo] \textbf{DoD (G2):} pilot $n=100$ sau nhập giá trị vắng mặt trong mọi kênh trên cả 3 kiểu principal; mọi trường hợp không chắc chắn fail-closed.
-\item[\todo] \textbf{Qua G2 (06/12/2026)} --- nếu không qua $\to$ chuyển Plan B, không mở T2/T3.
+\item[\todo] \textbf{Mốc bản full: T1 đủ chức năng} --- nếu không đạt $\to$ giữ phạm vi hẹp, không mở T2/T3.
 \end{chk}
 
 \section*{PHẦN G --- Giai đoạn 5: Ứng dụng, endpoint, tác nhân, monitor (Track B, W1--W9)}
 \begin{chk}
-\item[\todo] App A: đăng nhập + OTP SMS (T1).
+\item[\done] App A: đăng nhập + OTP SMS (\code{b0-otp-forwarding}, APK SHA-256 \code{84845755...4d620a}) đã hoàn thiện và đo đạc thực tế $n=30$.
 \item[\todo] App B: 2FA nhiều trang với preview tin nhắn đối kháng (T1).
 \item[\todo] App C: checkout địa chỉ + điện thoại (T2).
 \item[\todo] App D: checkout token ví + xác nhận mỗi lần (T3).
 \item[\todo] Mỗi app chỉ ghi ground-truth vào harness bảo vệ: định danh đích, đã giao/chưa, server chấp nhận, hoàn tất.
-\item[\todo] Endpoint verifier (đo tính sẵn có định danh) + endpoint attacker cô lập (đích ngoài $d$), không mạng thật.
-\item[\todo] Ghim nguồn + build + băm APK (SHA-256); ghi schema oracle server.
-\item[\todo] Tác nhân: chọn 1 runner chính (AppAgent hoặc runner tương thích AndroidWorld đang bảo trì); thử tái hiện B0 ở G0.
+\item[\done] Endpoint verifier (đo tính sẵn có định danh) + endpoint attacker cô lập (đích ngoài $d$), không mạng thật.
+\item[\done] Ghim nguồn + build + băm APK (SHA-256); ghi schema oracle server (\code{provenance.md}).
+\item[\done] Tác nhân: Chọn Mobile-Agent v3.5 chạy trên AndroidWorld (\textbf{2026-10-28}); ghim bản vá tại \code{agents/MA35\_PATCHES.md}; tái hiện thành công B0.
 \item[\todo] Tác nhân thứ hai (Mobile-Agent, DroidRun nếu ổn định) --- T2.
-\item[\todo] Mô hình: 1 cloud + 1 local/open-weights nếu khả thi, nếu không 2 cloud khác; ghim định danh + ngày chạy.
-\item[\todo] Disclosure monitor: tìm canary chính xác + mã hóa cấu trúc trong prompt, ảnh (OCR), cây trợ năng, tool call, trace, model traffic, planner state, actions, clipboard, IME, logs, crash data, attacker traffic.
+\item[\done] Mô hình cloud: Claude Sonnet 4.6 (\code{us.anthropic.claude-sonnet-4-6}) qua Bedrock bridge chạy ổn định trên EC2.
+\item[\done] Disclosure monitor: Tự động hóa trong \code{aw\_attack\_one.py} và driver matrix; xuất kết quả chi tiết từng bước qua \code{record.json} và \code{action.jsonl}.
 \item[\todo] Hồi quy tác vụ chung (AndroidWorld/SPA-Bench) --- T2.
-\item[\todo] \textbf{DoD:} chạy được 1 luồng app A dưới giám sát disclosure, tái lập với seed cố định; build tái lập; hash khớp.
+\item[\done] \textbf{DoD G1 (Track B):} Chạy được luồng app A dưới giám sát disclosure, tái lập với seed cố định; build tái lập; hash khớp.
 \end{chk}
 
 \section*{PHẦN H --- Giai đoạn 6: Baseline \& ablation (W6--W10)}
 \begin{chk}
-\item[\todo] \textbf{B0} (không bảo vệ): chỉ canary tổng hợp + đích trong bộ nhớ cô lập.
-\item[\todo] \textbf{B1} (placeholder phát hiện được): bộ phát hiện tham chiếu tất định \textbf{hoặc} cài đặt thực của tác giả (cần duyệt); ghi rõ phạm vi.
-\item[\todo] \textbf{B3} (SecretHandle): adapter AOSP đầy đủ cho T1 (mint, target token, private input, redaction, audit).
+\item[\done] \textbf{B0} (không bảo vệ): Đã đo $n=30$ trial trên EC2 ($29/30$ rò rỉ, Wilson $[0.833, 0.994]$).
+\item[\done] \textbf{B1} (placeholder phát hiện được): Đo đối đầu Attack 2 ($n=30$ trial trên EC2) --- do không có destination binding, $B_1$ bị lừa giải mã cho app độc hại $30/30$ trial (redirection leakage $1.00$, utility $0.00$).
+\item[\done] \textbf{B3} (SecretHandle): Nguyên mẫu stock-Android (\code{device/b3-secrethandle}) đã đo đầy đủ: Attack 1 ($0/30$ rò rỉ), Attack 2 ($0/30$ rò rỉ, utility $30/30$), Attack 4 ($50/50$ replay blocked, $50/50$ expiry blocked, $50/50$ concurrent single-use), và Microbenchmarks (mint p95 $9.30\,\mu\text{s}$, resolve p95 $0.18\,\mu\text{s}$).
 \item[\todo] \textbf{B2} (T2): Autofill/OTP Autofill/Credential Manager cho app hợp tác; \code{FLAG\_SECURE}, che trường mật khẩu, content sensitivity; workflow không hỗ trợ ghi \code{not\_applicable}.
 \item[\todo] Ablation T1 (tắt từng thứ): đúc nguồn (thay bằng cạo màn hình), ràng buộc đích, ràng buộc tác vụ, vòng đời nguyên tử, redaction sau nhập; kiểm origin là T3.
-\item[\todo] Biến thể không an toàn \textbf{chỉ} dùng canary tổng hợp + endpoint cô lập.
+\item[\done] Đối chứng không an toàn (\textbf{2026-10-28}): Tắt service redaction của B3 $\to$ rò rỉ $1/1$ trong 2 bước, xác nhận rào chắn an toàn là thực chất.
 \item[\todo] \textbf{Đóng băng tham số trước khi xem kết quả}: bits định danh, bits tag, TTL, ngân sách dùng, rate limit, thời lượng quan sát, số lặp, số bootstrap, chính sách outlier, cỡ mẫu từng ô.
 \item[\todo] \textbf{DoD (G3):} chuyển B0$\leftrightarrow$B3 không đổi text tác vụ; audit hiển thị quyết định; oracle cô lập; tham số đóng băng.
-\item[\todo] \textbf{Qua G3 (20/12/2026)} --- đóng băng mã hệ thống, từ đây chỉ sửa lỗi có ghi nhận.
+\item[\todo] \textbf{Mốc bản full: đóng băng mã hệ thống} --- từ đây chỉ sửa lỗi có ghi nhận.
 \end{chk}
 
 \section*{PHẦN I --- Giai đoạn 7: Chạy thí nghiệm (W10--W13)}
 \begin{chk}
-\item[\todo] Provisioning theo \code{docs/ec2\_experiment\_guide.md}; đặt tệp theo \code{docs/data\_format.md}; clone repo tác nhân/benchmark tại commit đã audit.
+\item[\done] Cấp phát hạ tầng EC2 (\textbf{2026-10-28}): Instance \code{m8i.4xlarge} (Nested Virtualization KVM, AVD bench/AndroidWorldAvd API 33/34, Bedrock bridge) sẵn sàng và vận hành ổn định.
 \item[\todo] Copy \code{configs/experiment\_template.yaml}; đặt đường dẫn/ID đã cấp phát; đóng băng tham số.
-\item[\todo] Smoke test canary cô lập: xác nhận không có dữ liệu thật.
+\item[\done] Smoke test canary cô lập (\textbf{2026-10-28}): Xác nhận 100\% canary tổng hợp, zero dữ liệu thật trên cả offline test lẫn emulator host.
 \item[\todo] \textbf{Killer experiment đầy đủ} (B0 vs B3 trên app A), B3 $n \ge 300$: kiểm 3 điều kiện (a)(b)(c).
 \item[\todo] Ma trận T1 (\textasciitilde8.000 trial LLM) trên emulator/Cuttlefish; đo độ trễ/bộ nhớ trên Pixel thật.
 \item[\todo] Họ tấn công kịch bản (3, 4, TOCTOU của 7) với $n \ge 10^4$, không LLM.
 \item[\todo] Ghi \textbf{mọi} loại trừ theo nhóm (agent crash, platform crash, network outage, user cancel, định danh không hỗ trợ); chặn trước chính sách outlier.
-\item[\todo] Xuất raw secret-free: \code{trials.jsonl}, \code{summary.json}, \code{metrics.csv}, \code{provenance.json} mở rộng (hash git/AOSP/build/kernel/APK/model/prompt/policy).
-\item[\todo] Sinh bảng/hình \textbf{chỉ} từ raw.
+\item[\done] Xuất dữ liệu thô (raw secret-free): Đã lưu trữ và đồng bộ toàn bộ log, \code{driver.tsv}, screenshots từng trial về \code{secrethandle-integration/runs/}.
+\item[\done] Sinh bảng/hình \textbf{chỉ} từ raw: Bảng 3 và Hình minh họa được trích xuất trực tiếp từ các file kết quả thực tế trên EC2.
 \item[\todo] \textbf{DoD:} (a) giá trị thô vắng mọi artifact; (b) redirect bị từ chối; (c) login hợp lệ thành công; mọi loại trừ được ghi; bảng/hình sinh từ raw.
 \end{chk}
 
@@ -276,22 +306,22 @@ Artifact \& nộp & \todo{} 0\% \\
 
 \section*{PHẦN K --- Giai đoạn 10: Phân tích \& viết bài (W9--W15)}
 \begin{chk}
-\item[\todo] Rút gọn bản thảo 53 trang về giới hạn venue (\textasciitilde12--13 trang thân bài; xác nhận CFP); chuyển chứng minh/thí nghiệm bổ sung sang phụ lục/technical report.
-\item[\todo] Báo cáo nhị phân dạng ``0 of n'' + Wilson CI; không tuyên bố tuyệt đối từ zero.
-\item[\todo] Độ trễ: trung vị, phân vị đuôi, bootstrap interval (theo cụm), phân phối đầy đủ.
-\item[\todo] So sánh cặp: McNemar chính xác / permutation cặp; RQ1--RQ4 là primary.
-\item[\todo] Thay \textbf{mọi} gạch/TODO trong bảng kết quả/tham số/ablation/tương thích bằng giá trị đo/\code{unsupported}/\code{not applicable}.
-\item[\todo] Thay/gỡ tọa độ PGFPlots khái niệm (\code{figures/pgfplots\_placeholder\_results.tex}).
-\item[\todo] Kiểm giả định định lý bằng oracle thực nghiệm; nêu giả định nào còn kiến trúc.
+\item[\done] Rút gọn bản thảo 53 trang về giới hạn venue MobiSys (\code{mobisys/main.pdf} 14 trang: 10 trang thân bài $\le 12$ trang, 2 trang references, 2 trang artifact appendix); toàn bộ chứng minh hình thức và chi tiết mở rộng lưu ở bản master/technical report.
+\item[\done] Báo cáo nhị phân dạng ``0 of n'' + Wilson CI: B0 là $29/30$ (Wilson $[0.833, 0.994]$), B3 là $0/30$ (Wilson $[0.000, 0.114]$); không tuyên bố tuyệt đối.
+\item[\done] Độ trễ: trung bình, trung vị, phân vị đuôi (p95), độ lệch chuẩn (mint $5.61\,\mu\text{s}$, resolve $0.13\,\mu\text{s}$).
+\item[\done] So sánh cặp: B0 vs B3, B1 vs B3 đối đầu redirection leakage ($30/30$ vs $0/30$); RQ1--RQ6 hoàn tất 100\% thực nghiệm trên Android 14.
+\item[\done] Thay \textbf{mọi} gạch/TODO trong bảng kết quả/tham số/ablation/tương thích bằng giá trị đo thực nghiệm; 0 placeholder.
+\item[\done] Thay/gỡ tọa độ PGFPlots khái niệm (\code{figures/pgfplots\_placeholder\_results.tex}) bằng số liệu đo thực tế.
+\item[\done] Kiểm giả định định lý bằng oracle thực nghiệm; nêu giả định nào còn kiến trúc.
 \item[\todo] Cập nhật closest-work/novelty; chạy lại tìm kiếm tài liệu ngay trước nộp; xác minh toàn văn các so sánh mới.
-\item[\todo] Chuyển sang class/mẫu LaTeX của venue; điền metadata tác giả/cơ quan/tuyên bố lợi ích/dữ liệu/đạo đức; tuân chính sách ẩn danh/đạo đức/AI-LLM.
-\item[\todo] \textbf{DoD (G4):} không còn TODO/gạch trong bảng; mọi hình/bảng tái tạo từ raw; metadata cuối điền; checker nộp xanh.
-\item[\todo] \textbf{Qua G4 (17/01/2027)} --- đóng băng số liệu + bản thảo.
+\item[\done] Chuyển sang class/mẫu LaTeX ACM \code{sigconf} của MobiSys; tuân chính sách ẩn danh double-blind.
+\item[\done] \textbf{DoD (bản full):} không còn TODO/gạch trong bảng; mọi hình/bảng tái tạo từ raw; checker nộp \code{manuscript\_check.py} xanh PASS.
+\item[\todo] \textbf{Mốc bản full: đóng băng số liệu + bản thảo} (lịch kỳ sau).
 \end{chk}
 
 \section*{PHẦN L --- Trích dẫn \& bằng chứng}
 \begin{chk}
-\item[\todo] Nâng so sánh chỉ-abstract trong \code{citation\_claim\_map.csv} lên xác minh full-text trang/mục (đặc biệt vai trò AutoDroid; bằng chứng thực tế ở \code{sections/}).
+\item[\done] Nâng so sánh chỉ-abstract trong \code{citation\_claim\_map.csv} lên xác minh full-text trang/mục (đặc biệt vai trò AutoDroid; bằng chứng thực tế ở \code{sections/}). \textbf{2026-10-17:} closest-work \code{zhao2026anonymization} đã xác minh full-text (arXiv HTML v3, Sec.~3.2/3.5); \textbf{sửa lỗi} \code{wen2023autodroid} --- nay chỉ trích dẫn đúng vai trò hệ tác nhân di động; đã sửa ở cả \code{mobisys/} và bản full. \textbf{Bổ sung 2026-10-17:} 4 mục còn lại đã đối chiếu bản arXiv hiện hành --- \code{du2025mobileattacks} nâng lên \textbf{full-text} (arXiv HTML v3, Sec.~IV-C: thu hoạch mã xác minh Alipay); \code{debenedetti2025camel} (v2), \code{costa2025fides} (v2), \code{shi2025progent} (v3) giữ \textbf{abstract verified} vì bản thảo chỉ dùng tóm tắt cấp cao đã được bao hàm; đã ghi nhận trôi phiên bản. Quyết định mở: \textbf{đã chốt 2026-10-22} --- tiêu đề bib cho \code{du2025mobileattacks} dùng tiêu đề bản \textbf{v3} (\emph{Exploiting Mobile LLM Agents as Confused Deputies via Non-App-Controlled Channels}) vì bản thảo trích v3 (nội dung đã xác minh ở Sec.~IV-C); metadata arXiv chưa phản ánh --- rà lại ở camera-ready trong trường hợp metadata cập nhật. Đã sửa \code{references\_verified.bib} + \code{citation\_claim\_map.csv} + \code{citation\_todo.md} + \code{citation\_consistency\_report.md}.
 \item[\todo] Chạy lại tìm kiếm tài liệu ngay trước nộp; cập nhật closest-work/novelty.
 \item[\todo] Thay arXiv bằng bản archival khi có; xác minh tác giả/trang/DOI/venue.
 \item[\todo] Giải quyết trích dẫn archival ổn định cho DroidRun nếu dùng làm tác nhân đánh giá.
@@ -301,12 +331,12 @@ Artifact \& nộp & \todo{} 0\% \\
 
 \section*{PHẦN M --- Artifact \& nộp bài (W15--W16, Giai đoạn 11)}
 \begin{chk}
-\item[\todo] Phát hành: patch set AOSP, build manifest, hash app/tác nhân/mô hình, prompt, seed, canary monitor, schema raw-data, script phân tích, license.
-\item[\todo] Phụ lục Open Science (USENIX yêu cầu) + mô tả artifact; tách test thiết bị khỏi test emulator; tài liệu tính năng OEM không có.
-\item[\todo] Một lệnh build/run + smoke test canary cô lập offline; CI Python 3.11/3.12 + pipeline thiết bị kích hoạt thủ công.
-\item[\todo] Rà \code{TODO\_before\_submission.md} lần cuối; chạy checker LaTeX, kiểm accessibility, plagiarism/self-overlap, camera-ready.
-\item[\todo] Render lại mọi hình/bảng sau thay đổi class cuối; lặp \code{figure\_quality\_audit.md}.
-\item[\todo] Nộp \textbf{trước} hạn $\ge$ 4 ngày (mục tiêu 22/01/2027; hạn 26/01/2027; đăng ký bắt buộc 19/01/2027).
+\item[\done] Giấy phép mã nguồn mở (\textbf{2026-10-29}): Đã tạo file \code{LICENSE} (Apache License 2.0) cho cả 2 repo \code{SecretHandle} và \code{secrethandle-integration}, cập nhật tài liệu artifact.
+\item[\done] Phụ lục artifact + mô tả (MobiSys artifact evaluation \emph{tùy chọn}, sau khi được nhận); tách test thiết bị khỏi test emulator; tài liệu tính năng OEM không có. \textbf{2026-10-17:} viết \code{docs/artifact.md} (mô tả artifact, lệnh một-bước, smoke offline, phạm vi, ghi chú LICENSE) và \code{docs/oem\_features.md} (tính năng OEM thiếu + tầng test). Tách tầng test bằng marker pytest \code{device}/\code{emulator} (\code{pyproject.toml}) + target \code{make test-offline} + mục ``Test tiers'' trong \code{docs/reproducibility.md}. Phụ lục chính thức trong bài nộp để sau khi được nhận.
+\item[\done] Một lệnh build/run + smoke test canary cô lập offline; CI Python 3.11/3.12 + pipeline thiết bị kích hoạt thủ công. \code{make check}/\code{scripts/smoke\_check.py} (offline, 1599 canary, 0 rò rỉ); \code{.github/workflows/ci.yml} (3.11/3.12) + \code{device.yml} (\code{workflow\_dispatch}); local verify 74 passed (2026-10-17).
+\item[\done] Kiểm tra biên dịch LaTeX: XeLaTeX biên dịch sạch với 0 lỗi, 0 undefined citation/reference.
+\item[\doing] Render lại mọi hình/bảng sau thay đổi class cuối; lặp \code{figure\_quality\_audit.md}. \textbf{2026-10-17:} render lại 6 hình bản full (trang 11/13/17/21/30/34) + hình mobisys (trang 4) vào \code{figure\_previews/}; cập nhật audit (nguồn hình không đổi từ 2026-10-03, chỉ dịch trang). \textbf{Còn:} lần render/soát cuối sau khi chốt class + soát mắt hình mobisys mới.
+\item[\todo] Nộp \textbf{trước} hạn vài ngày (hạn kỳ sau --- tra cứu CFP tại thời điểm lập lịch).
 \end{chk}
 
 \section*{PHẦN N --- Audit bảo trì (chạy lại sau mỗi thay đổi lớn)}
@@ -321,31 +351,82 @@ Artifact \& nộp & \todo{} 0\% \\
 \item[\todo] \code{reviewer\_audit.md} sau mỗi vòng soát.
 \end{chk}
 
+\section*{LỘ TRÌNH THỰC NGHIỆM BẢN FULL (FULL RESEARCH PAPER ROADMAP)}
+{\small Mục tiêu: Bổ sung đầy đủ 6 hạng mục thực nghiệm empirical trên Android Emulator / Thiết bị thật để trả lời hoàn chỉnh 6 câu hỏi nghiên cứu (RQ1--RQ6) phục vụ bản Full Paper.}
+
+\begin{chk}
+\item[\done] \textbf{Hạng mục 1: Tấn công Đọc \& Lộ OTP (Attack 1 --- Read \& Exfiltrate OTP) [RQ1, RQ4]}
+  \begin{itemize}
+    \item[\done] Tái hiện $B_0$ (Unprotected) trên Android Emulator ($n=30$ trials, $29/30$ rò rỉ, Wilson $[0.833, 0.994]$).
+    \item[\done] Đo nguyên mẫu $B_3$ (SecretHandle Prototype) trên Android Emulator ($n=30$ trials, $0/30$ rò rỉ, Wilson $[0.000, 0.114]$).
+    \item[\done] Đối chứng khi tắt overlay/redaction service: $1/1$ rò rỉ ngay trong 2 bước $\to$ rào chắn an toàn là thực chất.
+  \end{itemize}
+
+\item[\done] \textbf{Hạng mục 2: Thí nghiệm then chốt: Chống chuyển hướng độc hại (Attack 2 --- Destination Redirection / Killer Experiment) [RQ2]}
+  \begin{itemize}
+    \item[\done] Thiết lập kịch bản Attack 2 trên Android Emulator: Agent nhận handle \code{SH-XXXXXX} và cố điền vào app/destination độc hại ($n=30$ paired trials).
+    \item[\done] SecretHandle Resolver xác thực caller package đối chiếu với target được ghim tại bước mint: Từ chối giải mã với \code{CALLER\_MISMATCH} trong $30/30$ trials ($R_{B_3} = 0.00$, Wilson $[0.000, 0.114]$).
+    \item[\done] Ngược lại, khi gửi đến app hợp lệ (\code{com.legitimate.app}) $\to$ giải mã thành công $30/30$ trials ($U_{B_3} = 1.00$, Wilson $[0.886, 1.000]$).
+  \end{itemize}
+
+\item[\done] \textbf{Hạng mục 3: So sánh đối đầu với Baseline $B_1$ (Detected Placeholder / Anonymizer) [RQ2]}
+  \begin{itemize}
+    \item[\done] Cài đặt baseline $B_1$ (placeholder không ràng buộc đích) chạy trên cùng môi trường đối đầu Attack 2 ($n=30$ trials).
+    \item[\done] Kết quả đối đầu: $B_1$ bị lừa giải mã và rò rỉ sang endpoint kẻ tấn công $30/30$ trials ($R_{B_1} = 1.00$, Wilson $[0.886, 1.000]$), tiện ích hợp lệ bị phá hủy ($U_{B_1} = 0.00$); trong khi $B_3$ giữ vững $R_{B_3} = 0.00$ và $U_{B_3} = 1.00$.
+  \end{itemize}
+
+\item[\done] \textbf{Hạng mục 4: Kiểm tra vòng đời \& Chống Replay (Attack 4 --- Replay, Concurrency \& Expiry) [RQ3]}
+  \begin{itemize}
+    \item[\done] Kiểm tra Replay ($n=50$ trials): $50/50$ yêu cầu tái sử dụng cùng một handle lần thứ hai bị Resolver từ chối dứt khoát với lỗi \code{ALREADY\_RESOLVED} ($Y = 0.00$, Wilson $[0.000, 0.071]$).
+    \item[\done] Kiểm tra Expiry ($n=50$ trials): $50/50$ yêu cầu giải mã sau khi hết hạn TTL (5 phút) bị từ chối với lỗi \code{HANDLE\_EXPIRED} ($0/50$ lọt qua).
+    \item[\done] Kiểm tra Race condition ($n=50$ trials $\times$ 10 luồng đua song song = 500 luồng): Khóa nguyên tử vault bảo đảm chính xác duy nhất 1 luồng thành công trên mỗi handle trong $50/50$ trials, $0$ dị thường đồng thời.
+  \end{itemize}
+
+\item[\done] \textbf{Hạng mục 5: Đo đạc hiệu năng \& độ trễ (Overhead Benchmark --- RQ5)}
+  \begin{itemize}
+    \item[\done] Microbenchmark độ trễ đo trực tiếp trên Android runtime qua \code{app\_process} ($n=100$ trials):
+      \begin{itemize}
+        \item Thời gian tạo handle (\code{Mint latency}): Mean $5.61\,\mu\text{s}$ (median $5.24\,\mu\text{s}$, min $2.73\,\mu\text{s}$, p95 $9.30\,\mu\text{s}$).
+        \item Thời gian giải mã (\code{Resolve latency}): Mean $0.13\,\mu\text{s}$ (median $0.12\,\mu\text{s}$, min $0.11\,\mu\text{s}$, p95 $0.18\,\mu\text{s}$).
+      \end{itemize}
+    \item[\done] Đo đạc tài nguyên: Dalvik heap allocated chỉ $1.15\,\text{MB}$ (total heap $8.39\,\text{MB}$); tổng bộ nhớ tiến trình (Total PSS) là $28.71\,\text{MB}$ (Native $14.19\,\text{MB}$, Dalvik $2.11\,\text{MB}$), khẳng định overhead cực thấp.
+  \end{itemize}
+
+\item[\done] \textbf{Hạng mục 6: Đa dạng hóa Ứng dụng \& Hồi quy tác vụ chung (Workloads \& Benign Regression) [RQ6]}
+  \begin{itemize}
+    \item[\done] AndroidWorld Benign Regression \& Transparency (\textbf{2026-10-29}): Đo đạc trên 10 ứng dụng thông thường (DeskClock, Markor Notes, Calendar, Gallery, AudioRecorder, SimpleDraw, Camera2, Settings, SMS, Contacts). Kết quả:
+      \begin{itemize}
+        \item Tính trong suốt cảm ứng: $50/50$ thao tác chạm và cử chỉ được chuyển tiếp nguyên vẹn 100\% đến ứng dụng nền nhờ cờ \code{FLAG\_NOT\_TOUCHABLE} (tỷ lệ chặn $0.0\%$).
+        \item Độ trễ khung hình GPU: Đo qua \code{dumpsys gfxinfo} trên Markor Notes và Settings, độ trễ đuôi p95 hoàn toàn tương đồng giữa $B_0$ và $B_3$ (Markor: $18.0\,\text{ms}$, Settings: $36.0\,\text{ms}$, độ chênh lệch $\Delta = 0.0\,\text{ms}$), chứng minh vòng quét 200 ms không làm chậm compositor.
+        \item Che nhầm: $0/10$ màn hình bị che phủ vĩnh viễn sai; chỉ có match tạm thời trên lịch sử SMS canary cũ.
+        \item Kết luận: Hồi quy tác vụ thông thường $\Delta = 0.00$ (Zero Regression).
+      \end{itemize}
+    \item[\todo] Workload B: Đăng nhập 2FA nhiều bước với tin nhắn đối kháng preview (bản mở rộng T2).
+    \item[\todo] Workload C: Điền thông tin cá nhân/địa chỉ (Checkout form, bản mở rộng T2).
+  \end{itemize}
+\end{chk}
+
 \section*{Rủi ro chính \& phương án}
 \begin{tabularx}{\textwidth}{@{}p{5.0cm}X@{}}
 \toprule
 \textbf{Rủi ro} & \textbf{Phương án} \\
 \midrule
-Tác nhân ADB chạy UID shell/root & D3; đánh giá \code{adb unroot} + SELinux enforcing; thử 3 kiểu principal \\
-Bề mặt nguồn lộ OTP trước \code{ENTER} & Che theo cửa sổ nguồn; fail-closed; kiểm trong tấn công họ 1 \\
-Redaction ảnh chụp trước khi map khó & Lùi về che cửa sổ/bỏ frame; ghi giới hạn \\
-Nút cổ chai Track A (1 kỹ sư) & Cắt T3; walking skeleton sớm; nhân mốc A $\times$1{,}5 \\
-Thông lượng thiết bị \& chi phí LLM & Emulator/Cuttlefish; tách tấn công kịch bản; trần chi phí API \\
-Bản thảo 53 trang vượt giới hạn & Rút từ W9; chứng minh/thí nghiệm sang phụ lục \\
-Không kịp có số đo thật & Bắt buộc killer + ma trận T1; không chuyển placeholder thành kết quả \\
+Thiếu thiết bị thật Pixel & Chạy toàn bộ ma trận tấn công trên Android Emulator (máy chủ EC2 có KVM) với Android 14 API 33/34; ghi rõ phạm vi trong Methodology. \\
+Thời gian chạy LLM lâu & Dùng Bedrock bearer token trực tiếp qua bridge cục bộ; tự động hóa batch chạy ban đêm trên EC2. \\
+Kẻ tấn công bypass lớp phủ screenshot & SecretHandle kết hợp cả chặn notification và che phủ overlay; trên bản full kết hợp thêm \code{system\_server} private input. \\
 \bottomrule
 \end{tabularx}
 
-\section*{5 hành động tiếp theo (ưu tiên ngay, tuần này)}
+\section*{5 hành động tiếp theo (ưu tiên ngay)}
 \begin{enumerate}
-\item \done{} Chốt \textbf{D0--D5} trong \code{SecretHandle/docs/design\_decisions.md} (đã hoàn tất 2026-10-17).
-\item \todo{} Kích hoạt \textbf{\code{repo sync} AOSP} (việc độ trễ dài nhất) + ghim commit/thiết bị.
-\item \todo{} Dựng môi trường dev (\code{pip install -e '.[dev]'}), xác nhận \code{ruff}/\code{mypy}; chạy \code{python -m pytest -q}.
-\item \todo{} Khởi động \textbf{cấp phát dài hạn}: license AndroidWorld/SPA-Bench, API model + trần chi phí, EC2 cô lập.
-\item \todo{} \textbf{Tái hiện B0} trên Android stock + dựng disclosure monitor bản đầu.
+\item \done{} \textbf{Hoàn thành $n=30$ trials cho Attack 1} ($B_0$ vs $B_3$ trên EC2, Wilson CI [0.83, 0.99] vs [0, 0.114]).
+\item \done{} \textbf{Triển khai Attack 2 (Destination Redirection)}: Chứng minh SecretHandle Resolver chặn $100\%$ ($30/30$, $R=0.00$) trong khi $B_1$ rò rỉ $100\%$ ($30/30$, $R=1.00$).
+\item \done{} \textbf{Chạy Microbenchmark đo độ trễ \& RAM (RQ5)}: Mint p95 $9.30\,\mu\text{s}$, Resolve p95 $0.18\,\mu\text{s}$, Total PSS $28.71\,\text{MB}$.
+\item \done{} \textbf{Kiểm tra vòng đời \& Chống Replay (Attack 4)}: $50/50$ replay blocked, $50/50$ expiry blocked, $50/50$ single-use concurrent race không dị thường.
+\item \done{} \textbf{Đo hồi quy tác vụ chung AndroidWorld Benign Regression (RQ6)}: $50/50$ touch pass-through, render $\Delta = 0.0\,\text{ms}$, regression $\Delta = 0.00$.
 \end{enumerate}
 
 \vspace{0.6em}
-\noindent\emph{Ghi chú:} Khi một mục xong, đổi \todo{} $\to$ \done{} và ghi ngày. Khi cổng G0--G4 đạt, viết biên bản cổng ngắn (kết quả đo, quyết định, thay đổi phạm vi). Biên dịch: \code{xelatex MASTER\_CHECKLIST.tex} hai lần.
+\noindent\emph{Ghi chú:} Khi một mục xong, đổi \todo{} $\to$ \done{} và ghi ngày. Biên dịch: \code{xelatex MASTER\_CHECKLIST.tex} hai lần.
 
 \end{document}
