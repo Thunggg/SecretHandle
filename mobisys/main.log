@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (preloaded format=xelatex 2026.10.10)  4 DEC 2026 19:54
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (preloaded format=xelatex 2026.10.10)  4 DEC 2026 20:00
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -3672,14 +3672,31 @@ Underfull \hbox (badness 2376) in paragraph at lines 36--37
  []
 
 ) (sections/discussion.tex
-Underfull \hbox (badness 3701) in paragraph at lines 38--1
-\TU/LinLibertine(1)/m/n/10 trust callers without intra-app/post-entry confineme
-nt;
+Underfull \hbox (badness 8000) in paragraph at lines 38--1
+\TU/LinLibertine(1)/m/n/10 Credential Manager [[]], and Protected Confirmation
  []
 
 
-Underfull \hbox (badness 7907) in paragraph at lines 38--1
-\TU/LinLibertine(1)/m/n/10 capabilities [[], [], []], provenance/MAC ecosystem
+Underfull \hbox (badness 5175) in paragraph at lines 38--1
+\TU/LinLibertine(1)/m/n/10 [[]] trust callers without intra-app/post-entry conf
+ine-
+ []
+
+
+Underfull \hbox (badness 4967) in paragraph at lines 38--1
+\TU/LinLibertine(1)/m/n/10 sensitive fields $[]$. Applying complete mediation [
+[]]
+ []
+
+
+Underfull \hbox (badness 1127) in paragraph at lines 38--1
+\TU/LinLibertine(1)/m/n/10 against Confused Deputies [[], [], []], \TU/LinLiber
+tine(0)/m/sc/10 SecretHandle
+ []
+
+
+Underfull \hbox (badness 6332) in paragraph at lines 38--1
+\TU/LinLibertine(1)/m/n/10 [[], [], []], and user-driven/TEE embedded-UI paths
  []
 
 
@@ -3882,21 +3899,21 @@ Underfull \hbox (badness 10000) in paragraph at lines 455--465
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-LaTeX Info: Redefining \tempurl on input line 764.
+LaTeX Info: Redefining \tempurl on input line 777.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [14.14]
-LaTeX Info: Redefining \tempurl on input line 923.
+LaTeX Info: Redefining \tempurl on input line 936.
 
-Underfull \hbox (badness 1895) in paragraph at lines 945--952
+Underfull \hbox (badness 1895) in paragraph at lines 958--965
 []\TU/LinLibertine(1)/m/n/8 Bradley Reaves, Nolen Scaife, Dave Tian, Logan Blue
 , Patrick
  []
 
-LaTeX Info: Redefining \tempurl on input line 999.
+LaTeX Info: Redefining \tempurl on input line 1012.
 
-Underfull \hbox (badness 1072) in paragraph at lines 993--1002
+Underfull \hbox (badness 1072) in paragraph at lines 1006--1015
 \TU/LinLibertine(1)/m/n/8 Control to Android Apps. In \TU/LinLibertine(1)/m/it/
 8 30th USENIX Security Symposium\TU/LinLibertine(1)/m/n/8 .
  []
@@ -3904,66 +3921,65 @@ Underfull \hbox (badness 1072) in paragraph at lines 993--1002
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-LaTeX Info: Redefining \tempurl on input line 1017.
-LaTeX Info: Redefining \tempurl on input line 1138.
-LaTeX Info: Redefining \tempurl on input line 1152.
-LaTeX Info: Redefining \tempurl on input line 1181.
-LaTeX Info: Redefining \tempurl on input line 1196.
+LaTeX Info: Redefining \tempurl on input line 1030.
+LaTeX Info: Redefining \tempurl on input line 1151.
+LaTeX Info: Redefining \tempurl on input line 1165.
+LaTeX Info: Redefining \tempurl on input line 1194.
+LaTeX Info: Redefining \tempurl on input line 1209.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [15.15]
-LaTeX Info: Redefining \tempurl on input line 1227.
-LaTeX Info: Redefining \tempurl on input line 1242.
+LaTeX Info: Redefining \tempurl on input line 1240.
+LaTeX Info: Redefining \tempurl on input line 1255.
 
-Underfull \hbox (badness 3449) in paragraph at lines 1236--1245
+Underfull \hbox (badness 3449) in paragraph at lines 1249--1258
 \TU/LinLibertine(1)/m/it/8 Security Symposium\TU/LinLibertine(1)/m/n/8 .   []$[
 ][][][][] [] [] [] [][][] [] [][][][] [][] [][][][][][][][][] [] [][][] [] [][]
 [][] [][]
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1236--1245
+Underfull \hbox (badness 10000) in paragraph at lines 1249--1258
 [][][][][] [] [][][][][][][][][][] [][] [][] [][] [][][][][][][][][] [][] [][][
 ][][][][][][] [][] [][][][][][][][][][][][] [][] [][][] [][] [][][] [][]
  []
 
-LaTeX Info: Redefining \tempurl on input line 1286.
+LaTeX Info: Redefining \tempurl on input line 1299.
 
-Underfull \hbox (badness 1521) in paragraph at lines 1279--1289
+Underfull \hbox (badness 1521) in paragraph at lines 1292--1302
 \TU/LinLibertine(1)/m/n/8 569–584.   []$[][][][][] [] [] [] [][][] [] [][][][][
 ][] [] [][][] [] [][][][][][][][][][] [] [][][][][][][][][][][][][][][][] []
  []
 
 
-Underfull \hbox (badness 1248) in paragraph at lines 1306--1314
+Underfull \hbox (badness 1248) in paragraph at lines 1319--1327
 \TU/LinLibertine(1)/m/it/8 arXiv preprint arXiv:2610.16778 \TU/LinLibertine(1)/
 m/n/8 (2026).  []doi:$[][] [] [][][][][] [] [][][][][] [] [][][][] []
  []
 
 
-Underfull \hbox (badness 2913) in paragraph at lines 1345--1353
+Underfull \hbox (badness 2913) in paragraph at lines 1358--1366
 \TU/LinLibertine(1)/m/n/8 InjecAgent: Benchmarking Indirect Prompt Injections i
 n Tool-
  []
 
 
-Underfull \hbox (badness 1803) in paragraph at lines 1387--1395
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \hbox (badness 1803) in paragraph at lines 1400--1408
 []\TU/LinLibertine(1)/m/n/8 Lepeng Zhao, Zhenhua Zou, Shuo Li, and Zhuotao Liu.
  2026.
  []
 
 
-Underfull \hbox (badness 7344) in paragraph at lines 1387--1395
+Underfull \hbox (badness 7344) in paragraph at lines 1400--1408
 \TU/LinLibertine(1)/m/n/8 Anonymization-Enhanced Privacy Protection for Mobile 
 GUI
  []
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-)
-(sections/artifact.tex
+) (sections/artifact.tex
 Underfull \hbox (badness 10000) in paragraph at lines 4--5
 \TU/LinLibertine(1)/m/n/10 itory ([]$[][][][][] [] [] [] [][][][][][] [] [][][]
  [] [][][][][][][][][][][][] [] [][][][][][][][][][][][]$[],
@@ -4139,10 +4155,10 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: D21822DF122E1B907EF148EE23A1E616;4714.
  ) 
 Here is how much of TeX's memory you used:
- 56338 strings out of 402987
- 1267911 string characters out of 5448730
- 1931052 words of memory out of 5000000
- 84078 multiletter control sequences out of 15000+600000
+ 56341 strings out of 402987
+ 1267998 string characters out of 5448730
+ 1931087 words of memory out of 5000000
+ 84081 multiletter control sequences out of 15000+600000
  635782 words of font info for 170 fonts, out of 8000000 for 9000
  1509 hyphenation exceptions out of 8191
  105i,17n,131p,2172b,32876s stack positions out of 10000i,1000n,20000p,200000b,200000s

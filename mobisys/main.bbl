@@ -2,7 +2,7 @@
 %%% Do NOT edit. File created by BibTeX with style
 %%% ACM-Reference-Format-Journals [18-Jan-2012].
 
-\begin{thebibliography}{101}
+\begin{thebibliography}{102}
 
 %%% ====================================================================
 %%% NOTE TO THE USER: you can override these defaults by providing
@@ -462,6 +462,19 @@
 \url{https://www.usenix.org/conference/osdi10/taintdroid-information-flow-tracking-system-realtime-privacy-monitoring}
 \showURL{%
 \tempurl}
+
+
+\bibitem[Enck et~al\mbox{.}(2009)]%
+        {enck2009understanding}
+\bibfield{author}{\bibinfo{person}{William Enck}, \bibinfo{person}{Machigar
+  Ongtang}, {and} \bibinfo{person}{Patrick McDaniel}.}
+  \bibinfo{year}{2009}\natexlab{}.
+\newblock \showarticletitle{Understanding {Android} Security}.
+\newblock \bibinfo{journal}{\emph{IEEE Security \& Privacy}}
+  \bibinfo{volume}{7}, \bibinfo{number}{1} (\bibinfo{year}{2009}),
+  \bibinfo{pages}{50--57}.
+\newblock
+\href{https://doi.org/10.1109/MSP.2009.26}{doi:\nolinkurl{10.1109/MSP.2009.26}}
 
 
 \bibitem[Felt et~al\mbox{.}(2011a)]%
