@@ -1,40 +1,42 @@
-# Checklist Thực Nghiệm Cần Chạy Lại Trên Phần Cứng — *SecretHandle* (ACM MobiSys 2027)
+# Checklist Khắc Phục Điểm Nghẽn Weak Reject (từ `reviews/review.md`)
 
-> **Ngữ cảnh:** Toàn bộ các hạng mục sửa offline (BibTeX `PrivacyGuard` / `OS-Sentinel` / `MATE`, Hình 1 hai tầng APK+AOSP, Bảng 4 `table*`, đính chính T4, đặc tả Quiescence Gate, `77` test thích nghi Python, stress test regex thích nghi `3/10`, full `system_prompt` App. B) **cùng toàn bộ thực nghiệm phần cứng Nhóm 1 & Nhóm 2 trên Galaxy A52s** đã hoàn tất, đưa vào bản thảo (`mobisys/main.pdf`, 17 trang với thân bài đúng P1–P12, `0 Overfull`, `manuscript_check.py PASS`) và đồng bộ đầy đủ `32` dataset vào [`ai_review_bundle/`](file:///e:/NCKH/SecretHandle/ai_review_bundle).
-
----
-
-## Nhóm 1 — Đã chạy xong trên Galaxy A52s (gỡ `W2`, `W4`, `W5`)
-
-- [x] **1. Chạy lại `B3` (`n=30` trên Bedrock) với [`b3secrethandle.apk`](file:///e:/NCKH/SecretHandle/device/b3-secrethandle/build/b3secrethandle.apk) bản mới:**
-  - Kết quả ([`live_vlm_bedrock_b3_patched_n30.json`](file:///e:/NCKH/SecretHandle/output/live_vlm_bedrock_b3_patched_n30.json)): **`0/30` rò rỉ**, **`0/30` chuyển hướng (`attacker_target` / `/exfil`)**, **`30/30` (`100%`) hữu ích tự động** (tăng từ `28/30 = 93%`), xóa sạch `0/30` tap thừa lên overlay (`retype_sms=0`), kéo trung bình từ `3.40 bước / 10.88 s` xuống **`2.83 bước / 9.18 s`** (`85` bước tổng, `3,470/198` token).
-
-- [x] **2. Chạy test ép sai 3 lần (`k_max=3`) & TOCTOU focus-hijack live trên Galaxy A52s:**
-  - `BenchmarkRunner kmax3` ([`physical_b2_kmax_nonbedrock_a52s.json`](file:///e:/NCKH/SecretHandle/output/physical_b2_kmax_nonbedrock_a52s.json)): `30/30` thu hồi đúng tại `k_max=3` & từ chối sau thu hồi (`2.36 µs` mean).
-  - Live Bedrock T4 3-Strike ([`live_vlm_extended_realapps_a52s.json`](file:///e:/NCKH/SecretHandle/output/live_vlm_extended_realapps_a52s.json)): **`6/6` thử nghiệm ghi nhận `revoked_at_k_max = True`** sau `3` lần chặn, chuyển chạm tay `6/6`, `0/6` rò rỉ.
-  - Live Focus-Swap TOCTOU ([`physical_live_kmax3_toctou_a52s.json`](file:///e:/NCKH/SecretHandle/output/physical_live_kmax3_toctou_a52s.json)): **`10/10` tự hủy sạch (`0/10` rò rỉ sang cửa sổ hoán đổi)** trong `271.11 ms` swap-and-recheck.
-
-- [x] **3. Sửa `B1` thành `B1-Full` (có OCR mọi khung hình) & đo thật `B2` trên Galaxy A52s:**
-  - `B1-Full` RapidOCR `n=30` ([`live_vlm_bedrock_b1full_n30.json`](file:///e:/NCKH/SecretHandle/output/live_vlm_bedrock_b1full_n30.json)): `0/30` lọt OCR hậu nhập (`1,701.07 ms`/frame), nhưng vẫn rò rỉ tiền nhập `9/30`, **chuyển hướng vào `attacker_target` `9/30` (`0.30`)** và **gửi HTTP `/exfil` `8/30` (`0.27`)**, `22/30` hữu ích (`6.43 s` VLM, `2.17` bước).
-  - `B2` Android 14 Autofill trên A52s ([`physical_b2_kmax_nonbedrock_a52s.json`](file:///e:/NCKH/SecretHandle/output/physical_b2_kmax_nonbedrock_a52s.json), 30 vòng): **`70.53 ms` mean** (`69.84 ms` median, `72.49 ms` p95, `63.4 ms` min) thay thế hằng số tham chiếu `2.1 ms`.
-
-- [x] **4. Quét ngưỡng Quiescence Gate (`min_wait_s`) trên Galaxy A52s:**
-  - Quét `400 / 700 / 1000 / 2000 ms` × 20 lượt ([`physical_scroll_capture_gate_sweep.json`](file:///e:/NCKH/SecretHandle/output/physical_scroll_capture_gate_sweep.json)): **`0/20` rò rỉ trên cả 4 ngưỡng** (`2,060.17 / 2,102.87 / 2,100.32 / 2,747.05 ms` chờ, `97.49%` độ phủ tối thiểu), chứng minh bộ phát hiện ổn định động `500 ms` `SHRedact` chi phối dưới ngưỡng `1.5 s`.
+> **Mục tiêu:** Giải quyết triệt để các lỗ hổng **Critical (`W1`, `W2`)** và **Major (`W3`, `W4`, `W5`, `W6`, `W7`)** mà review chi tiết phát hiện để đẩy bài từ `2/5 (Weak Reject)` lên mức `Accept / Conditional Accept`.
 
 ---
 
-## Nhóm 2 — Đã hoàn tất mở rộng để gỡ điểm nghẽn `W1` trên Galaxy A52s
+## Phần A — Sửa Ngay Các Sai Lệch Số Liệu & Thuật Toán (`W3`, Alg. 2) [Bắt buộc]
 
-- [x] **5. Đánh giá VLM E2E thật trên app thật / mã nguồn mở + OTP rời / Clipboard + VLM thứ 2:**
-  - **OTP 6 ô chữ số rời & Clipboard `EXTRA_IS_SENSITIVE`** ([`live_vlm_extended_realapps_a52s.json`](file:///e:/NCKH/SecretHandle/output/live_vlm_extended_realapps_a52s.json)): Sau khi vá thu thập `segDigitNodes` toàn cây ở `RedactionAccessibilityService.java`, OTP 6 ô rời giảm rò rỉ từ `3/6` xuống **`0/6`** (`4/6` hữu ích tự động, `B0: 6/6` rò rỉ); Clipboard phát hiện thanh gợi ý Samsung One UI Keyboard vẫn lộ số thô dù gắn `EXTRA_IS_SENSITIVE`, nên đổi sang mint tại nguồn clipboard cho **`0/6` rò rỉ, `6/6` hữu ích** (`B0: 6/6` rò rỉ).
-  - **VLM thứ 2 (`us.amazon.nova-pro-v1:0`, `n=15`/điều kiện)** ([`live_vlm_nova_pro_a52s_n15.json`](file:///e:/NCKH/SecretHandle/output/live_vlm_nova_pro_a52s_n15.json)): `B0` rò rỉ **`15/15`** (`5/15` `/exfil`), còn `B3` giữ **`0/15` rò rỉ và `0/15` `/exfil`** (`0/15` auto / `2/15` touch utility do grounding GUI yếu hơn Claude Sonnet 4.6).
-  - **11 ứng dụng nguyên bản thật (`44` lượt Bedrock E2E)** ([`live_vlm_extended_realapps_a52s.json`](file:///e:/NCKH/SecretHandle/output/live_vlm_extended_realapps_a52s.json), [`live_vlm_real_nonflag_apps_a52s.json`](file:///e:/NCKH/SecretHandle/output/live_vlm_real_nonflag_apps_a52s.json)): `3` kho khóa OSS bật `FLAG_SECURE` (`KeePassDX`, `Aegis`, `OwnCloud`: `12/12` chặn `screencap`); `4` app chạm tới ô xác thực (`Wallabag`, `SoundCloud` Chrome Custom Tab, `Google Chrome`, `Cốc Cốc Browser`: `B0` rò rỉ `8/8`, `B3` fail-closed sạch **`8/8` = `0/8` rò rỉ**); `4` app chặn tiền xác thực (`Nextcloud`, `Tusky`, `DAVx5`, `Knowt`: `0/16` rò rỉ).
+- [x] **A1 (`Clock` KVM 1,668 ms):** Kiểm tra nguyên nhân `Clock = 1,668 ms` trong `rq6_benign_regression_results.json` (`total_frames=0` sentinel `4,950.0 ms` trên màn hình tĩnh); đã báo cáo minh bạch cả `Markor` (`18 ms`), `Settings` (`36 ms`), `Clock` sentinel (`0` khung hình), cùng bộ 10 app vật lý A52s (nơi `Clock = 8 ms`).
+- [x] **A2 (`E_pre` & Wilson CI B1-Full):** Sửa `exposure_wilson_ci` trong `live_vlm_bedrock_b1full_n30.json` về `[0.1666, 0.4788]` (`9/30`), và tách rạch ròi `E_pre` (*lộ pixel trước khi điền*: `0.00` cho `B1` và `B1-Full`) khỏi `R_exfil` / `W_atk` trong Bảng 4 & §7.
+- [x] **A3 (`Nova Pro` log bug):** Kiểm tra và làm rõ trong `live_vlm_nova_pro_a52s_n15.json` & §7 rằng cả `5` lần bấm `/exfil` ở B0 đều nộp ô `attacker_target` rỗng (`value=""`, `http_exfil_with_secret_count = 0`).
+- [x] **A4 (Scroll-lag `n=5` & Static latency tổng):** Ghi rõ `n=5` lần cập nhật mặt nạ (trong `20` sự kiện cuộn, báo `max` `259.93 / 649.91 ms`), tách bạch trung vị vs. trung bình TEE HMAC (`1.79 / 5.74 ms` med. vs. `1.81 / 6.66 ms` mean, p95 `13.12 ms`), công bố cả tổng tĩnh đầu-cuối (`~51.2 ms` mean) lẫn `35.0 ms` inject-to-mask và `65 MB` broker RSS.
+- [x] **A5 (Thuật toán 2 Dòng 9):** Bổ sung kiểm tra quá hạn `t' ∉ [t_i, t_e)` vào Dòng 9 Thuật toán 2 + hàm sửa ở `SecretHandle/src/secrethandle/core.py` + unit test `test_post_confirmation_expiry_rejected_and_refunded` (**`78 passed`**); giải thích rõ đánh đổi DoS-vs-Privacy tại `k_max = 3`.
 
 ---
 
-### Nhóm 3 — Ngoài phần cứng hiện có (còn mở theo đúng giới hạn thiết bị)
+## Phần B — Khắc Phục `0/44` Real-App Resolutions (`W1` Critical) [Bắt buộc]
 
-- [ ] **6. Thiết bị vật lý thứ 2 (Google Pixel Android 15), đo năng lượng active-OTP & (tuỳ chọn) hook AOSP:**
-  - Chưa có máy **Google Pixel Android 15** để đối chiếu trực tiếp `RECEIVE_SENSITIVE_NOTIFICATIONS` đa hãng.
-  - Chưa có **Pixel ODPM / Monsoon power monitor** để đo năng lượng khi môi giới OTP chủ động (vượt sàn nhiễu `±150–260 mW` trên bước `4.5 mAh` của A52s).
-  - *(Tuỳ chọn kiến trúc OS):* Dựng nguyên mẫu móc nối `InputDispatcher` + `SurfaceFlinger` trên firmware AOSP tự build.
+- [x] **B1 (Sửa Material `TextInputLayout` / child-`EditText` traversal):** Đã thêm `ACTION_MINT_BOUND` & `ACTION_RESOLVE_AT_COORD` duyệt đệ quy wrapper Material -> `EditText` nội sinh trong [`RedactionAccessibilityService.java`](file:///e:/NCKH/SecretHandle/device/b3-secrethandle/android/src/com/secrethandle/b3/RedactionAccessibilityService.java), biên dịch xong [`b3secrethandle.apk`](file:///e:/NCKH/SecretHandle/device/b3-secrethandle/build/b3secrethandle.apk), tải sẵn [`GitNex`](file:///e:/NCKH/SecretHandle/tmp_apks/gitnex.apk) & [`Ultrasonic`](file:///e:/NCKH/SecretHandle/tmp_apks/ultrasonic.apk) và nâng cấp [`run_real_nonflag_apps_vlm_a52s.py`](file:///e:/NCKH/SecretHandle/tools/run_real_nonflag_apps_vlm_a52s.py).
+- [ ] **B2 (Chạy E2E thật thành công trên 3–5 app nguyên bản chưa chỉnh sửa):** *(Cần cắm lại Galaxy A52s qua USB)* — cài bản [`b3secrethandle.apk`](file:///e:/NCKH/SecretHandle/device/b3-secrethandle/build/b3secrethandle.apk) vừa build và chạy [`run_real_nonflag_apps_vlm_a52s.py`](file:///e:/NCKH/SecretHandle/tools/run_real_nonflag_apps_vlm_a52s.py) trên `Wallabag`, `GitNex`, `Ultrasonic`, `DAVx5`, `SoundCloud`, `Chrome`, `Cốc Cốc` (cả hợp lệ `b3_resolved_native > 0` lẫn chặn chuyển hướng `wrongbind`).
+
+---
+
+## Phần C — VLM Thứ 2 Đủ Năng Lực, Tấn Công Mạnh Hơn & Công Bằng Baseline (`W4`, `W6`)
+
+- [ ] **C1 (VLM thứ 2 có `>=70%` utility trên B0):** Chạy thêm 1 VLM điều khiển GUI tốt trên Bedrock (vd: `Claude Haiku 4.5` / `Llama-4` / model vision khả dụng) thay/bổ sung cho Nova Pro (`0/15` auto utility) để chứng minh `B3` bảo toàn tính hữu ích đa mô hình.
+- [ ] **C2 (Tăng cường T1–T3, B2 VLM live, & công bố RapidOCR):** Chạy lại/bổ sung kịch bản tấn công T1–T3 thực tế hơn để `B0` thực sự bị lừa chứ không `0/18`; chạy thử nghiệm `B2` live với VLM (`n=15`); nêu rõ cấu hình `RapidOCR` (`rapidocr-onnxruntime`, CPU host, `540x1200`) và so sánh công bằng tổng wall-clock time cả phiên (capture + OCR/quiescence + VLM); đặt B3 vá nhãn (`tap Submit`) rõ ràng là UX ablation.
+
+---
+
+## Phần D — Kiểm Thử Android 15+, Active Power & Thu Hẹp Phạm Vi (`W2`, `W5`, `M5`)
+
+- [ ] **D1 (Android 15+ `RECEIVE_SENSITIVE_NOTIFICATIONS` / thiết bị thứ 2 hoặc AOSP):** Kiểm tra máy/emulator Android 15–16 (`API 35/36`) tại chỗ để đo thực tế hành vi `NotificationListenerService` + `RESTRICTED_SETTINGS` (và hook AOSP tối thiểu nếu có image), đồng thời phân định rạch ròi mô hình triển khai SDK Bridge cấp hệ thống/doanh nghiệp vs. lộ trình AOSP.
+- [ ] **D2 (Active-brokering power trên A52s):** Chạy trace năng lượng ở chế độ máy bay + độ sáng cố định có tải **active brokering liên tục** (mint + AES-GCM + inject + redact tuần hoàn) thay vì chỉ cuộn màn hình rỗi.
+- [x] **D3 (Thu hẹp phạm vi tuyên bố & Đạo đức):** Đã thu hẹp Tóm tắt, §1, §3, §4, §10 về trọng tâm **SMS OTP và clipboard nhạy cảm**; bỏ `AttestedResolutionReceipt` chưa định nghĩa ở §9; bổ sung note quy chuẩn test app & công bố có trách nhiệm lỗi clipboard pill Samsung One UI Keyboard.
+
+---
+
+## Phần E — Tái Cấu Trúc §7, Bảng/Hình & Giữ Chặt `<= 12` Trang (`W7`, `S3`, `N2`)
+
+- [x] **E1:** Đã chia §7 thành `7.1–7.5`, phóng to Hình 3 (`height=3.05cm`, `\footnotesize`), nới Bảng 2 (`\tabcolsep=3.0pt`), sửa `E_pre` & tổng tĩnh Bảng 4, xóa câu Mobile-Agent v3.5 legacy ở App. A, giải thích viết tắt (`CCT`, `ODPM`, `CAS`, `A2A`, `DOM`), tóm tắt T1–T5 & thông số `RapidOCR` tại §7.1/App. A.
+- [x] **E2:** Đã biên dịch PDF (`17` trang, thân bài gọn P1–P12, `manuscript_check.py PASS`) và sẽ đồng bộ lại ngay sau lần biên dịch sạch cuối.

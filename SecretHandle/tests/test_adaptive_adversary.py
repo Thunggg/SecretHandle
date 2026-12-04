@@ -142,3 +142,38 @@ def test_task_widening_to_attacker_package_fails_closed() -> None:
     assert res.success is False
     assert res.status == "destination denied"
     assert len(injector.deliveries) == 0
+
+
+def test_post_confirmation_expiry_rejected_and_refunded() -> None:
+    """Algorithm 2 Line 9 must reject if handle TTL expires during blocking confirmation."""
+    t_now = [1000.0]
+
+    class DelayedConfirmProvider(DeterministicConfirmationProvider):
+        def obtain(self, mode, handle_id, task_id, reservation_nonce):
+            t_now[0] = 1075.0
+            return super().obtain(mode, handle_id, task_id, reservation_nonce)
+
+    service = SecretHandleService(synthetic_key(103), identifier_source=SeededIdentifierSource(103), clock=lambda: t_now[0])
+    good = TargetToken("tok-bank", TargetContext("com.example.bank", None, "otp", "node-1", 1, "win-bank"), 1200.0)
+    resolver = InMemoryTargetResolver({good.token_id: good})
+    task = TaskToken("task-bank", frozenset({"com.example.bank"}))
+    handle = service.mint(
+        b"551920",
+        SecretType.OTP,
+        Provenance("sms", "bank"),
+        task,
+        DestinationPolicy(
+            packages=frozenset({"com.example.bank"}),
+            origins=None,
+            fields=frozenset({"otp"}),
+            require_origin=False,
+            require_field=True,
+        ),
+        PolicyHints(60.0, 1, ConfirmationMode.PROTECTED),
+        now=1000.0,
+    )
+    injector = InMemoryInjector()
+    res = service.resolve(handle, task, "tok-bank", resolver, DelayedConfirmProvider(), injector, now=1001.0)
+    assert res.success is False
+    assert res.status == "handle expired"
+    assert len(injector.deliveries) == 0

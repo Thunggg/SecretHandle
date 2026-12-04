@@ -59,12 +59,11 @@ For equal-length $s_0,s_1$ with equal declared leakage, minting, policy decision
 Under Assumptions~\ref{ass:tcb} and~\ref{ass:identity}, if a \SH{} value is committed to target $x$ under task $\tau'$, then $\Match(d,x)=1$ and $\tau'=\tau$ for the record bound to the handle.
 \end{theorem}
 \begin{proof}
-Because every resolve mediates through CAS reservation and revalidation before commit (Assumptions~\ref{ass:tcb}, \ref{ass:identity}), Definition~\ref{def:elig} enforces $\Match(d,x)=1$ and $\tau'=\tau$.
+Every resolve mediates via CAS reservation and pre-commit revalidation (Assumptions~\ref{ass:tcb}, \ref{ass:identity}), enforcing Definition~\ref{def:elig}: $\Match(d,x)=1$ and $\tau'=\tau$.
 \end{proof}
-
 \begin{corollary}[Redirection resistance]
 \label{cor:redirection}
-Under Theorem~\ref{thm:confinement}, if an attacker target $x_A$ is outside $d$, an injected instruction requesting \Enter{} at $x_A$ cannot commit the secret there (committing requires $\Match(d,x_A)=1$, contradicting $x_A\notin d$).
+By Theorem~\ref{thm:confinement}, any injected \Enter{} at an attacker target $x_A\notin d$ fails to commit.
 \end{corollary}
 
 \begin{theorem}[Handle unforgeability]
@@ -105,8 +104,8 @@ Under Assumptions~\ref{ass:tcb}--\ref{ass:crypto} and~\ref{ass:redaction}--\ref{
 By a hybrid argument, handle identifiers, public labels, errors, and timing are value-oblivious (Assumptions~\ref{ass:crypto}, \ref{ass:oblivious}), injection traverses private buffers, and post-entry views are uniformly masked (Assumption~\ref{ass:redaction}).
 \end{proof}
 
-\begin{remark}[In-scope misuse \& Python model verification]
-Theorem~\ref{thm:confinement} does not cover semantic misuse inside an authorized package $d$. Our executable Python reference model (\texttt{SecretHandle/}) verifies these policy-intersection ($4{,}000$ random trials, seed \texttt{20261017}), schedule ($300$ trials), TOCTOU swap, and single-use canary invariants across $6{,}400$ deterministic synthetic runs with $0$ canary leaks (\S\ref{sec:evidence}, App.~\ref{sec:artifact}).
+\begin{remark}[In-scope misuse \& Python verification]
+Theorem~\ref{thm:confinement} excludes semantic misuse inside an authorized package $d$. Our Python reference model (\texttt{SecretHandle/}) verifies policy, schedule, TOCTOU swap, post-confirmation expiry, and canary invariants across $6{,}400$ seeded runs ($0$ leaks; $78$ unit tests; \S\ref{sec:evidence}).
 \end{remark}
 
 \paragraph{Residual gap mapping (AOSP vs.\ broker APK).} In \texttt{b3secrethandle.apk}, Propositions~\ref{prop:singleuse}--\ref{prop:expiry} (single-use reservation/TTL) and native \texttt{EditText} destination confinement (Theorem~\ref{thm:confinement} / Corollary~\ref{cor:redirection}) hold modulo cross-process \texttt{ACTION\_SET\_TEXT} TOCTOU. Rather than passing full $(n,q,a)$ MAC capabilities to the VLM, the broker emits a session-local \textbf{24-bit visual UI alias} (\texttt{SH-XXXXXX}) rate-limited at $k_{\max}=3$ (\texttt{Vault.reveal}) that resolves strictly inside the isolated broker/SDK boundary to an internal \texttt{AndroidKeyStore} AES-256-GCM record (replacing Theorem~\ref{thm:unforgeability}'s $Q/2^\lambda$ bound with online $k_{\max}=3$ revocation). Conditionally, Assumption~\ref{ass:source} uses EN/VI regex, Assumption~\ref{ass:identity} fails closed on WebViews, and Theorem~\ref{thm:nd} requires $+2.14\,\text{s}$ quiescence gating for scrolled captures.

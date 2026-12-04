@@ -1,7 +1,7 @@
 \section{Threat Model}
 \label{sec:threat}
 
-\paragraph{Assets.} OTPs; account credentials; phone numbers, email addresses, and postal addresses; payment and account identifiers; and any secret whose value is usable if disclosed.
+\paragraph{Assets.} Primary evaluation targets SMS OTPs and sensitive clipboard credentials; passwords, addresses, phone numbers, and payment identifiers follow the same handle abstraction architecturally.
 
 \paragraph{Trusted.} In our evaluated zero-root Android~14 deployment (Fig.~\ref{fig:architecture}(a)), the trusted computing base (TCB) comprises the isolated broker APK (\texttt{SecretBrokerService}, \texttt{Vault}, \texttt{RedactionAccessibilityService}), \texttt{AndroidKeyStore} TEE storage, and the mediating SDK Bridge. In our upstream AOSP target blueprint (Fig.~\ref{fig:architecture}(b)), the TCB shifts inside \texttt{system\_server}, OS source pipelines (SMS/CredMgr/wallet), and StrongBox.
 

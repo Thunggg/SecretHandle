@@ -69,6 +69,8 @@ public class RedactionAccessibilityService extends AccessibilityService {
     private static final String ACTION_BENCH_SCROLL_RESET = "com.secrethandle.b3.BENCH_SCROLL_RESET";
     private static final String ACTION_BENCH_SCROLL_DUMP = "com.secrethandle.b3.BENCH_SCROLL_DUMP";
     private static final String ACTION_BENCH_KEYSTORE = "com.secrethandle.b3.BENCH_KEYSTORE";
+    private static final String ACTION_MINT_BOUND = "com.secrethandle.b3.MINT_BOUND";
+    private static final String ACTION_RESOLVE_AT_COORD = "com.secrethandle.b3.RESOLVE_AT_COORD";
 
     private final List<Double> scrollScanLagMs = new ArrayList<Double>();
     private final List<Double> scrollCommitLagMs = new ArrayList<Double>();
@@ -111,6 +113,19 @@ public class RedactionAccessibilityService extends AccessibilityService {
                 }
             } else if (ACTION_BENCH_KEYSTORE.equals(act)) {
                 runKeystoreBenchmark();
+            } else if (ACTION_MINT_BOUND.equals(act)) {
+                String sec = intent.getStringExtra("secret");
+                String tgt = intent.getStringExtra("target");
+                String src = intent.getStringExtra("source");
+                if (sec != null) {
+                    String h = Vault.mint(sec, src != null ? src : "com.android.shell", tgt);
+                    Log.i(TAG, "MINT_BOUND:" + h + ":target=" + tgt);
+                }
+            } else if (ACTION_RESOLVE_AT_COORD.equals(act)) {
+                String h = intent.getStringExtra("handle");
+                int x = intent.getIntExtra("x", -1);
+                int y = intent.getIntExtra("y", -1);
+                resolveAtCoord(h, x, y);
             }
         }
     };
@@ -151,6 +166,8 @@ public class RedactionAccessibilityService extends AccessibilityService {
         filter.addAction(ACTION_BENCH_SCROLL_RESET);
         filter.addAction(ACTION_BENCH_SCROLL_DUMP);
         filter.addAction(ACTION_BENCH_KEYSTORE);
+        filter.addAction(ACTION_MINT_BOUND);
+        filter.addAction(ACTION_RESOLVE_AT_COORD);
         if (Build.VERSION.SDK_INT >= 33) {
             registerReceiver(benchReceiver, filter, Context.RECEIVER_EXPORTED);
         } else {
@@ -622,6 +639,105 @@ public class RedactionAccessibilityService extends AccessibilityService {
                 statsJson(mintUs), statsJson(revealUs));
         Log.i(TAG, "BENCH_KEYSTORE_JSON:" + json);
         writePrivateJson("keystore_benchmark.json", json);
+    }
+
+    private static class NodeHit {
+        AccessibilityNodeInfo node;
+        String pkg;
+        String cls;
+        String field;
+        boolean inWebView;
+        int area = Integer.MAX_VALUE;
+    }
+
+    private static boolean isOpaqueBrowserPkg(String pkg) {
+        return "com.android.chrome".equals(pkg)
+                || "com.coccoc.trinhduyet".equals(pkg)
+                || "com.sec.android.app.sbrowser".equals(pkg)
+                || "org.mozilla.firefox".equals(pkg);
+    }
+
+    private void findEditableAtCoord(AccessibilityNodeInfo n, int x, int y, boolean ancestorWebView, NodeHit best) {
+        if (n == null) return;
+        CharSequence pSeq = n.getPackageName();
+        String pkg = pSeq != null ? pSeq.toString() : "";
+        CharSequence cSeq = n.getClassName();
+        String cls = cSeq != null ? cSeq.toString() : "";
+        boolean web = ancestorWebView || cls.contains("WebView") || isOpaqueBrowserPkg(pkg);
+        Rect r = new Rect();
+        n.getBoundsInScreen(r);
+        boolean containsPt = (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom);
+        boolean isInput = n.isEditable() || cls.endsWith("EditText") || cls.endsWith("AutoCompleteTextView");
+        if (containsPt) {
+            if (web && isInput) {
+                best.inWebView = true;
+                best.pkg = pkg;
+                best.cls = cls;
+                best.node = n;
+                best.area = 0;
+                return;
+            }
+            if (isInput) {
+                int area = Math.max(1, r.width() * r.height());
+                if (best.node == null || area <= best.area) {
+                    best.node = n;
+                    best.pkg = pkg;
+                    best.cls = cls;
+                    best.inWebView = web;
+                    CharSequence res = n.getViewIdResourceName();
+                    best.field = res != null ? res.toString() : null;
+                    best.area = area;
+                }
+            }
+        }
+        // Always descend inside Material TextInputLayout / FrameLayout containers wrapping (x, y)
+        if (containsPt || r.isEmpty()) {
+            for (int i = 0; i < n.getChildCount(); i++) {
+                findEditableAtCoord(n.getChild(i), x, y, web, best);
+            }
+        }
+    }
+
+    private void resolveAtCoord(String handle, int x, int y) {
+        if (handle == null || x < 0 || y < 0) {
+            Log.i(TAG, "REAL_RESOLVE:FAIL_CLOSED:BAD_ARGS");
+            return;
+        }
+        NodeHit hit = new NodeHit();
+        List<AccessibilityWindowInfo> windows = getWindows();
+        if (windows != null) {
+            for (AccessibilityWindowInfo w : windows) {
+                if (w.getType() == AccessibilityWindowInfo.TYPE_INPUT_METHOD) continue;
+                AccessibilityNodeInfo root = w.getRoot();
+                if (root == null || getPackageName().contentEquals(root.getPackageName())) continue;
+                findEditableAtCoord(root, x, y, false, hit);
+            }
+        }
+        if (hit.inWebView) {
+            Log.i(TAG, "REAL_RESOLVE:FAIL_CLOSED:OPAQUE_WEB_DOM:" + hit.pkg);
+            return;
+        }
+        if (hit.node == null) {
+            Log.i(TAG, "REAL_RESOLVE:FAIL_CLOSED:NO_EDITTEXT:" + x + "," + y);
+            return;
+        }
+        String secret = Vault.reveal(handle, hit.pkg, null);
+        if (secret == null) {
+            Log.i(TAG, "REAL_RESOLVE:FAIL_CLOSED:DESTINATION_MISMATCH:" + hit.pkg);
+            return;
+        }
+        Bundle b = new Bundle();
+        b.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, secret);
+        boolean ok = hit.node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, b);
+        Log.i(TAG, (ok ? "REAL_RESOLVE:OK:" : "REAL_RESOLVE:FAIL_CLOSED:SET_TEXT_FAILED:") + hit.pkg + ":" + hit.cls);
+        if (ok) {
+            handler.post(new Runnable() {
+                @Override
+                public void run() {
+                    scan();
+                }
+            });
+        }
     }
 
     private void writePrivateJson(String name, String json) {
