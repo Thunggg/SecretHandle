@@ -111,3 +111,5 @@ In a hybrid argument, visible identifiers are uniform and independent of $s$, pu
 \begin{remark}[In-scope misuse]
 Theorem~\ref{thm:confinement} does not cover a target inside $d$. An injection may still induce an unwanted action within the same authorized package or origin, such as logging into an attacker's account. Task semantics, transaction confirmation, and richer form binding are complementary defenses; quantifying such in-scope semantic misuse remains outside our evaluation scope.
 \end{remark}
+
+\paragraph{Residual gap mapping (AOSP vs.\ broker APK).} In \texttt{b3secrethandle.apk}, Theorem~\ref{thm:unforgeability} (HMAC + Keystore key isolation), Propositions~\ref{prop:singleuse}--\ref{prop:expiry} (atomic CAS/TTL), and Theorem~\ref{thm:confinement} / Corollary~\ref{cor:redirection} for native \texttt{EditText} nodes hold identically; conditionally, Assumption~\ref{ass:source} uses EN/VI regex ($1.00$ recall / $0.00$ FPR), Assumption~\ref{ass:identity} fails closed on unattested \texttt{WebView}s ($5/20$ apps), and Theorem~\ref{thm:nd} relies on $+2.14\,\text{s}$ SDK scroll-quiescence gating to bridge the $402.76\,\text{ms}$ stock overlay lag.

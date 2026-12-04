@@ -3,7 +3,7 @@
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[x=1cm,y=1cm]
 % ---- Row 0: attacker input (top right) ----
-\path (13.2, 7.45); % extra top margin for tight viewers
+\path (-1.6, -3.4) rectangle (15.4, 7.6); % explicit whitespace around diamond & legend
 \node[sh/attack]   (inj)   at (13.2, 6.3) {Injected content};
 % ---- Row 1: untrusted agent (wide bar) ----
 \node[sh/component, text width=13.6cm, minimum height=1.0cm] (agent) at (6.6, 4.3)

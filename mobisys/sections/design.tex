@@ -10,19 +10,20 @@ Table~\ref{tab:aosp_vs_stock} distinguishes up front between our upstream AOSP \
 
 \begin{table}[t]
 \centering
-\caption{Upstream AOSP architecture vs.\ evaluated stock Android~14 prototype (\texttt{b3secrethandle.apk}).}
+\caption{Upstream AOSP architecture vs.\ evaluated stock Android~14 prototype (\texttt{b3secrethandle.apk}) and formal validity mapping.}
 \label{tab:aosp_vs_stock}
-\footnotesize
-\renewcommand{\arraystretch}{1.05}
-\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X@{}}
+\scriptsize
+\renewcommand{\arraystretch}{1.02}
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{1.05cm}>{\raggedright\arraybackslash}p{2.05cm}>{\raggedright\arraybackslash}p{2.65cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
-Mechanism & Upstream AOSP Design & Stock Android~14 Prototype \\
+Mech. & Upstream AOSP & Stock Android~14 APK & Broker Validity \\
 \midrule
-Source Mint & System OTP classifier, CredMgr, Wallet in \texttt{system\_server} & \texttt{Notification\allowbreak ListenerService} regex extraction + clipboard listener; CredMgr/Wallet architectural \\
-Target Context & \texttt{Window\allowbreak ManagerService} / \texttt{ViewRootImpl} & \texttt{AccessibilityNodeInfo} window/node metadata via SDK bridge \\
-Injection & Private C++ \texttt{InputDispatcher} buffer & \texttt{ACTION\_SET\_TEXT} with bridge-level \texttt{TYPE\_VIEW\_TEXT\_CHANGED} suppression \\
-Redaction & Compositor frame + system node masking & Event-gated \texttt{TYPE\_\allowbreak ACCESSIBILITY\_\allowbreak OVERLAY}; \texttt{FLAG\_SECURE} reveal UI; bridge filters agent tree \\
-Memory / Key & Native C++ \texttt{mlock()}/\allowbreak\texttt{explicit\_bzero} + KeyMint TEE & Isolated \texttt{Vault} sealed under hardware-backed \texttt{AndroidKeyStore} AES-256-GCM \\
+Mint & System OTP classifier, CredMgr, Wallet & Notification regex + clipboard; CredMgr/Wallet arch. & Ass.~\ref{ass:source}: 1.00 rec./0.00 FPR regex \\
+Target & \texttt{WMS}/\texttt{ViewRootImpl} & \texttt{AccessibilityNodeInfo} via bridge & Ass.~\ref{ass:identity}: native exact; WebView closed \\
+Inject & Private \texttt{InputDispatcher} & \texttt{ACTION\_SET\_TEXT} + event filter & Thm.~\ref{thm:confinement}, Prop.~\ref{prop:singleuse}--\ref{prop:expiry} exact \\
+Redact & Compositor + system node & \texttt{ACCESSIBILITY\_OVERLAY}; \texttt{FLAG\_SECURE} & Thm.~\ref{thm:nd}: $+2.14\,\text{s}$ scroll gate \\
+Key/Mem & \texttt{mlock()}/\texttt{bzero} + KeyMint & \texttt{Vault} + KeyStore AES-256-GCM & Thm.~\ref{thm:unforgeability} exact (JVM GC noted) \\
 \bottomrule
 \end{tabularx}
 \end{table}
