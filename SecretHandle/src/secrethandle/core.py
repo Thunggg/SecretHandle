@@ -179,8 +179,13 @@ class SecretHandleService:
         if not evidence.approved or evidence.reservation_nonce != reservation:
             self._finalize_pre_delivery(handle.identifier, reservation, reserved.metadata.secret_type)
             return self._reject(handle.identifier, "confirmation not granted", reserved)
+        post_confirm_now = self.clock()
+        if post_confirm_now < reserved.metadata.issued_at or post_confirm_now >= reserved.metadata.expires_at:
+            self.store.rollback(handle.identifier, reservation, delivery_impossible=True)
+            self.store.expire(post_confirm_now)
+            return self._reject(handle.identifier, "handle expired", reserved)
         try:
-            second = target_resolver.resolve(target_token_id, current)
+            second = target_resolver.resolve(target_token_id, post_confirm_now)
         except ValueError:
             self._finalize_pre_delivery(handle.identifier, reservation, reserved.metadata.secret_type)
             return self._reject(handle.identifier, "target changed", reserved)

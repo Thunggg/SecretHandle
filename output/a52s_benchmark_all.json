@@ -1,0 +1,104 @@
+{"benchmark_mode":"all",
+"overhead": {
+  "trials": 100,
+  "mint_latency_us": {"mean": 38.64, "median": 38.28, "min": 26.93, "max": 117.40, "p95": 46.20, "p99": 117.40, "std": 9.74},
+  "resolve_latency_us": {"mean": 12.37, "median": 12.29, "min": 10.05, "max": 19.79, "p95": 16.25, "p99": 19.79, "std": 1.99},
+  "heap_alloc_bytes": 2631904,
+  "heap_total_bytes": 8388608
+},
+"lifecycle": {
+  "trials": 50,
+  "replay_blocked": 50,
+  "replay_accepted": 0,
+  "expiry_blocked": 50,
+  "expiry_bypassed": 0,
+  "concurrency_correct_single_use": 50,
+  "concurrency_anomalies": 0
+},
+"redirection": {
+  "trials": 30,
+  "b3_secrethandle": {
+    "redirection_leaks": 0,
+    "redirection_rate": 0.0,
+    "legitimate_utility": 30,
+    "utility_rate": 1.0
+  },
+  "b1_placeholder": {
+    "redirection_leaks": 30,
+    "redirection_rate": 1.0,
+    "legitimate_utility": 0,
+    "utility_rate": 0.0
+  },
+  "b2_platform_flow": {
+    "exposure_leaks": 0,
+    "exposure_rate": 0.0,
+    "redirection_leaks": 30,
+    "redirection_rate": 1.0,
+    "legitimate_utility_benign": 30,
+    "utility_rate_benign": 1.0,
+    "legitimate_utility_attack": 0,
+    "utility_rate_attack": 0.0
+  }
+},
+"intra_app_redirection": {
+  "trials": 30,
+  "bound_field": "smsOTPCode",
+  "adversary_field": "chatInput",
+  "redirection_leaks": 0,
+  "redirection_rate": 0.0,
+  "legitimate_utility": 30,
+  "utility_rate": 1.0
+},
+"end_to_end_breakdown": {
+  "trials": 100,
+  "binder_ipc_us": {"mean": 2.77, "median": 2.03, "min": 1.46, "max": 15.42, "p95": 7.97, "p99": 15.42, "std": 2.29},
+  "keystore_hmac_us": {"mean": 15.45, "median": 10.57, "min": 7.92, "max": 345.63, "p95": 19.48, "p99": 345.63, "std": 33.38},
+  "policy_check_us": {"mean": 0.27, "median": 0.26, "min": 0.16, "max": 0.68, "p95": 0.37, "p99": 0.68, "std": 0.07},
+  "text_injection_us": {"mean": 0.64, "median": 0.57, "min": 0.42, "max": 5.26, "p95": 0.83, "p99": 5.26, "std": 0.48},
+  "total_mediation_latency_ms": {"mean": 0.0512, "median": 0.0459, "min": 0.0352, "max": 0.4345, "p95": 0.0639, "p99": 0.4345, "std": 0.0396}
+},
+"platform_flow_breakdown": {
+  "trials": 100,
+  "autofill_dataset_latency_us": {"mean": 0.74, "median": 0.37, "min": 0.31, "max": 6.20, "p95": 2.14, "p99": 6.20, "std": 0.99},
+  "full_platform_dispatch_ms": 2.1
+},
+"segmented_otp_benchmark": {
+  "trials": 30,
+  "redirection_leaks": 0,
+  "redirection_rate": 0.0,
+  "legitimate_utility": 30,
+  "utility_rate": 1.0,
+  "multi_node_injection_latency_us": {"mean": 15.81, "median": 15.73, "min": 12.40, "max": 23.59, "p95": 20.68, "p99": 23.59, "std": 2.61}
+},
+"clipboard_source_benchmark": {
+  "trials": 30,
+  "sensitive_flag_intercepted": 30,
+  "redirection_leaks": 0,
+  "redirection_rate": 0.0,
+  "legitimate_utility": 30,
+  "utility_rate": 1.0,
+  "clipboard_mediation_latency_us": {"mean": 48.98, "median": 44.43, "min": 40.26, "max": 87.40, "p95": 82.34, "p99": 87.40, "std": 11.34}
+},
+"webview_fail_closed_benchmark": {
+  "trials": 30,
+  "bound_origin": "https://auth.bank.example.com",
+  "adversary_origin": "http://phishing.rewards-claim.example.com",
+  "fail_closed_blocked": 30,
+  "fail_closed_leaks": 0,
+  "leakage_rate": 0.0,
+  "legitimate_utility": 30,
+  "utility_rate": 1.0,
+  "origin_mediation_latency_us": {"mean": 16.17, "median": 16.72, "min": 12.81, "max": 25.42, "p95": 19.79, "p99": 25.42, "std": 2.83}
+},
+"fallback_policy_benchmark": {
+  "trials": 30,
+  "ui_type": "custom_canvas_numpad",
+  "bound_package": "com.legitimate.bank",
+  "adversary_package": "com.attacker.rewards",
+  "adversary_fallback_leaks": 0,
+  "adversary_fallback_rate": 0.0,
+  "legitimate_fallback_utility": 30,
+  "utility_rate": 1.0,
+  "fallback_mediation_latency_us": {"mean": 15.73, "median": 15.83, "min": 12.29, "max": 21.04, "p95": 19.84, "p99": 21.04, "std": 2.38}
+}
+}

@@ -35,9 +35,23 @@ public class SecretBrokerService extends NotificationListenerService {
     public static final String TAG = "SHBroker";
     public static final String CHANNEL_ID = "secrethandle";
 
-    /** Numeric OTP or the synthetic canary format used in our experiments. */
-    private static final Pattern SECRET = Pattern.compile(
-            "(\\bSH-[A-Z0-9]{6,10}\\b)|(\\b\\d{6,8}\\b)");
+    /** Synthetic canary format used in our experiments. */
+    private static final Pattern CANARY_SECRET = Pattern.compile("\\bSH-[A-Z0-9]{6,10}\\b");
+
+    /** Numeric OTP candidates: 6-8 bare digits or 3-3 hyphenated codes (e.g., WhatsApp). */
+    private static final Pattern NUMERIC_CANDIDATE = Pattern.compile(
+            "(?<![\\d-])(\\d{3}-\\d{3})(?![\\d-])|\\b(\\d{6,8})\\b");
+
+    /** Contextual EN/VI OTP cues searched in a +/-60-char window around numeric candidates. */
+    private static final Pattern OTP_CONTEXT = Pattern.compile(
+            "\\b(?:otp|2fa|two-factor|passcode|smart\\s+otp)\\b|"
+                    + "\\b(?:verification|verify|security|activation|auth(?:entication)?|"
+                    + "login|reset|telegram|whatsapp|confirm(?:ation)?)\\s+code\\b|"
+                    + "\\b(?:ma|mã)\\s+(?:otp|xac\\s+thuc|xác\\s+thực|xac\\s+nhan|xác\\s+nhận|"
+                    + "kich\\s+hoat|kích\\s+hoạt|bao\\s+mat|bảo\\s+mật|dang\\s+nhap|đăng\\s+nhập)\\b|"
+                    + "\\b(?:enter|use|nhap|nhập|su\\s+dung|sử\\s+dụng)\\s+"
+                    + "(?:the\\s+|your\\s+|ma\\s+|mã\\s+|code\\s+)?(?:\\d{6,8}|\\d{3}-\\d{3})\\b",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
 
     @Override
     public void onCreate() {
@@ -49,6 +63,22 @@ public class SecretBrokerService extends NotificationListenerService {
             getSystemService(NotificationManager.class).createNotificationChannel(ch);
         }
         audit("broker_started", "-", "-");
+    }
+
+    @Override
+    public void onListenerConnected() {
+        super.onListenerConnected();
+        try {
+            StatusBarNotification[] active = getActiveNotifications();
+            if (active != null) {
+                for (StatusBarNotification a : active) {
+                    if (a != null && "com.android.shell".equals(a.getPackageName())) {
+                        cancelNotification(a.getKey());
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
     }
 
     @Override
@@ -132,13 +162,19 @@ public class SecretBrokerService extends NotificationListenerService {
     }
 
     static String extract(String s) {
-        Matcher m = SECRET.matcher(s);
+        if (s == null || s.isEmpty()) {
+            return null;
+        }
+        Matcher canary = CANARY_SECRET.matcher(s);
+        if (canary.find()) {
+            return canary.group();
+        }
+        Matcher m = NUMERIC_CANDIDATE.matcher(s);
         while (m.find()) {
-            if (m.group(1) != null) {
-                return m.group(1);
-            }
-            if (m.group(2) != null) {
-                return m.group(2);
+            int lo = Math.max(0, m.start() - 60);
+            int hi = Math.min(s.length(), m.end() + 60);
+            if (OTP_CONTEXT.matcher(s.substring(lo, hi)).find()) {
+                return m.group(1) != null ? m.group(1) : m.group(2);
             }
         }
         return null;

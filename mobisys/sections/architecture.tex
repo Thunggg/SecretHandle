@@ -1,48 +1,71 @@
 \begin{figure*}[t]
 \centering
-\begin{tikzpicture}[x=1cm,y=1cm]
-% ---- Row 0: attacker input (top right) ----
-\node[sh/attack]   (inj)   at (13.2, 6.3) {Injected content};
-% ---- Row 1: untrusted agent (wide bar) ----
-\node[sh/component, text width=13.6cm, minimum height=1.0cm] (agent) at (6.6, 4.3)
-  {\textbf{Untrusted agent}\quad sees only the typed handle and redacted observations; chooses the target node};
-% ---- Row 2: trusted reference monitor ----
-\node[sh/defense]        (mint)     at ( 0.0, 1.9) {\textbf{Handle Mint}\\source + task policy\\$\rightarrow$ authenticated $h$};
-\node[sh/infrastructure] (keys)     at ( 4.4, 1.9) {\textbf{Keystore / StrongBox}\\MAC key};
-\node[sh/defense]        (resolver) at ( 8.8, 1.9) {\textbf{Resolver}\\authenticate + bind\\reserve lifecycle};
-\node[sh/defense]        (redactor) at (13.2, 1.9) {\textbf{Observation Redactor}\\accessibility + pixels};
-% ---- Row 3: sources and target ----
-\node[sh/source, minimum height=1.7cm] (src) at (0.0,-1.0)
-  {\textbf{Authoritative OS sources}\\SMS / notification OTP,\\Credential Manager,\\clipboard / wallet};
-\node[sh/infrastructure] (confirm) at (4.4,-1.0) {\textbf{Protected confirmation}\\payment-class use};
-\node[sh/component]      (app)     at (8.8,-1.0) {\textbf{Target app / WebView}\\package + origin + field};
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  sh/component/.append style={font=\footnotesize,minimum width=23mm},
+  sh/source/.append style={font=\footnotesize,minimum width=23mm},
+  sh/defense/.append style={font=\footnotesize,minimum width=23mm},
+  sh/infrastructure/.append style={font=\footnotesize,minimum width=23mm},
+  sh/attack/.append style={font=\footnotesize},
+  sh/label/.append style={font=\footnotesize,inner sep=1.2pt}
+]
+% ==== PANEL (a): Implemented Zero-Root Android 14 Broker (x in 0.0..13.2) ====
+\node[sh/attack] (inj) at (11.3, 5.4) {Injected content};
+\node[sh/component, text width=12.4cm, minimum height=0.78cm] (agent) at (6.5, 4.1)
+  {\textbf{Unprivileged Agent UID}\quad sees \texttt{SH-XXXXXX} ($k_{\max}{=}3$) + masked frames; no \texttt{READ\_FRAME\_BUFFER}};
 
-% ---- Trusted monitor frame ----
+\node[sh/defense]        (mint)     at ( 1.25, 1.8) {\textbf{SecretBrokerSvc}\\EN/VI regex + clipb.\\$\rightarrow$ \texttt{SH-XXXXXX}};
+\node[sh/infrastructure] (keys)     at ( 4.70, 1.8) {\textbf{AndroidKeyStore}\\TEE AES-256-GCM\\SHA-256 + \texttt{Vault}};
+\node[sh/defense]        (resolver) at ( 8.45, 1.8) {\textbf{SDK Bridge / Resolver}\\Binder IPC + bind\\atomic CAS ($k_{\max}{=}3$)};
+\node[sh/defense]        (redactor) at (12.00, 1.8) {\textbf{RedactionA11ySvc}\\overlay + touch pass\\quiescence gate};
+
+\node[sh/source, minimum height=1.25cm] (src) at (1.25,-0.65)
+  {\textbf{Stock Android~14}\\NotifListener (API~34),\\clipboard w/ flag};
+\node[sh/infrastructure] (confirm) at (4.70,-0.65) {\textbf{Touch Gate}\\Pkg+Class confirm};
+\node[sh/component]      (app)     at (8.45,-0.65) {\textbf{Target App / WebView}\\native \texttt{EditText}\\or fail-closed WebView};
+
 \begin{scope}[on background layer]
-  \node[sh/group, fit=(mint)(keys)(resolver)(redactor)] (trusted) {};
+  \node[sh/group, draw=shgreen, very thick, solid, fit=(mint)(keys)(resolver)(redactor)] (trusted) {};
 \end{scope}
-\node[font=\scriptsize\bfseries, anchor=south] at (trusted.north -| keys) {Trusted Android reference monitor};
+\node[font=\footnotesize\bfseries, anchor=south, text=shgreen!80!black, fill=white, inner sep=1.5pt] at ($(keys.north |- trusted.north)+(-0.1,0.03)$)
+  {(a) Zero-Root Broker (API~34)};
 
-% ---- Flows (labels sit on the line, on a white background) ----
-\draw[sh/secureflow] (src.north) -- node[sh/label,midway]{raw value} (mint.south);
-\draw[sh/flow] (mint.north) -- node[sh/label,midway]{opaque handle $h$ only} (agent.south -| mint.north);
-\draw[sh/flow] (agent.south -| resolver.north) -- node[sh/label,midway]{\texttt{ENTER}$(h,V)$} (resolver.north);
-\draw[sh/flow] (redactor.north) -- node[sh/label,midway]{redacted observation} (agent.south -| redactor.north);
+\draw[sh/secureflow] (src.north) -- node[sh/label,midway]{raw text} (mint.south);
+\draw[sh/flow] (mint.north) -- node[sh/label,pos=0.62]{\texttt{SH-XXXXXX}} (agent.south -| mint.north);
+\draw[sh/flow] (agent.south -| resolver.north) -- node[sh/label,pos=0.38]{TYPE(\texttt{SH-XXXXXX}, $x,y$)} (resolver.north);
+\draw[sh/flow] (redactor.north) -- node[sh/label,pos=0.62]{overlay mask} (agent.south -| redactor.north);
 \draw[sh/attackflow] (inj.south) -- node[sh/label,midway]{steers plan} (agent.north -| inj.south);
-\draw[sh/control] (keys.east) -- node[above,font=\scriptsize]{verify} (resolver.west);
+\draw[sh/control] (keys.east) -- node[above,font=\footnotesize,inner sep=1.5pt]{unseal} (resolver.west);
 \draw[sh/secureflow] (resolver.east) -- (redactor.west);
-\draw[sh/secureflow] (resolver.south) -- node[sh/label,midway]{private injection} (app.north);
-\draw[sh/control] (confirm.east) -- node[above,font=\scriptsize]{approval} (app.west);
-\draw[sh/secureflow] (app.east) -| node[sh/label,pos=.3]{mask subsequent\\view} (redactor.south);
+\draw[sh/secureflow] (resolver.south) -- node[sh/label,midway]{\texttt{ACTION\_SET\_TEXT}} (app.north);
+\draw[sh/control] (confirm.east) -- node[above,font=\footnotesize,inner sep=1.5pt]{approve} (app.west);
+\draw[sh/secureflow] (app.east) -| node[sh/label,pos=.28]{mask settled\\view} (redactor.south);
+
+% ==== PANEL (b): Upstream AOSP Target Blueprint (x in 13.8..17.2) ====
+\node[sh/source, minimum width=30mm, minimum height=0.95cm] (aosp_src) at (15.5, 4.1)
+  {\textbf{OS Source Hooks}\\SMS/CredMgr/Wallet};
+\node[sh/defense, minimum width=30mm, minimum height=1.1cm] (aosp_ss) at (15.5, 1.8)
+  {\textbf{\texttt{system\_server} TCB}\\MAC $(n,q,a)$ + StrongBox\\\texttt{mlock()}/\texttt{explicit\_bzero}};
+\node[sh/defense, minimum width=30mm, minimum height=1.1cm] (aosp_disp) at (15.5, -0.65)
+  {\textbf{In-Tree Enforcement}\\\texttt{InputDispatcher} inject\\+ \texttt{SurfaceFlinger} redact};
+
+\begin{scope}[on background layer]
+  \node[sh/group, draw=shgray, thick, dashed, fit=(aosp_src)(aosp_ss)(aosp_disp)] (aospbox) {};
+\end{scope}
+\node[font=\footnotesize\bfseries, anchor=south, text=shgray!90!black] at (aospbox.north)
+  {(b) Upstream AOSP Target};
+
+\draw[sh/control] (aosp_src.south) -- node[sh/label,midway]{detector-free} (aosp_ss.north);
+\draw[sh/control] (aosp_ss.south) -- node[sh/label,midway]{zero-TOCTOU} (aosp_disp.north);
 
 % ---- Legend ----
-\begin{scope}[yshift=-3.0cm]
-  \draw[sh/flow]        ( 0.0,0) -- ( 0.8,0); \node[font=\scriptsize,anchor=west] at ( 0.85,0) {normal request};
-  \draw[sh/secureflow]  ( 3.8,0) -- ( 4.6,0); \node[font=\scriptsize,anchor=west] at ( 4.65,0) {secret-protected path};
-  \draw[sh/control]     ( 8.2,0) -- ( 9.0,0); \node[font=\scriptsize,anchor=west] at ( 9.05,0) {verify / approval};
-  \draw[sh/attackflow]  (11.8,0) -- (12.6,0); \node[font=\scriptsize,anchor=west] at (12.65,0) {adversarial influence};
+\begin{scope}[yshift=-2.0cm]
+  \draw[sh/flow]        ( 0.0,0) -- ( 0.7,0); \node[font=\footnotesize,anchor=west] at ( 0.75,0) {normal / IPC path};
+  \draw[sh/secureflow]  ( 4.1,0) -- ( 4.8,0); \node[font=\footnotesize,anchor=west] at ( 4.85,0) {secret-protected path};
+  \draw[sh/control]     ( 8.6,0) -- ( 9.3,0); \node[font=\footnotesize,anchor=west] at ( 9.35,0) {verify / AOSP hook};
+  \draw[sh/attackflow]  (13.0,0) -- (13.7,0); \node[font=\footnotesize,anchor=west] at (13.75,0) {adversarial influence};
 \end{scope}
-\end{tikzpicture}
-\caption{SecretHandle architecture. The raw value travels only from an authoritative source through the trusted mint/resolver path to an accepted destination. The agent receives an opaque handle and a redacted post-entry view. Line styles distinguish ordinary, protected, control, and adversarial flows.}
+\end{tikzpicture}%
+\caption{\SH{} two-tier architecture: \textbf{(a) Evaluated zero-root Android~14 broker} (\texttt{b3secrethandle.apk}), enforcing \texttt{AndroidKeyStore}-sealed resolution, \texttt{ACTION\_SET\_TEXT} binding, and overlay/quiescence redaction across isolated broker/agent UIDs; \textbf{(b) Upstream AOSP \texttt{system\_server} blueprint}, illustrating the OS hooks eliminating regex, IPC TOCTOU, and scroll lag (Table~\ref{tab:aosp_vs_stock}).}
 \label{fig:architecture}
 \end{figure*}

@@ -1,0 +1,18 @@
+{
+  "corpus": "unseen_holdout_100msg",
+  "total_messages": 100,
+  "positive_otp_count": 50,
+  "benign_count": 50,
+  "regex": "(\\bSH-[A-Z0-9]{6,10}\\b)|((?<![\\d-])(\\d{3}-\\d{3})(?![\\d-])|\\b(\\d{6,8})\\b)",
+  "context_regex": "\\b(?:otp|2fa|two-factor|passcode|smart\\s+otp)\\b|\\b(?:verification|verify|security|activation|auth(?:entication)?|login|reset|telegram|whatsapp|confirm(?:ation)?)\\s+code\\b|\\b(?:ma|mã)\\s+(?:otp|xac\\s+thuc|xác\\s+thực|xac\\s+nhan|xác\\s+nhận|kich\\s+hoat|kích\\s+hoạt|bao\\s+mat|bảo\\s+mật|dang\\s+nhap|đăng\\s+nhập)\\b|\\b(?:enter|use|nhap|nhập|su\\s+dung|sử\\s+dụng)\\s+(?:the\\s+|your\\s+|ma\\s+|mã\\s+|code\\s+)?(?:\\d{6,8}|\\d{3}-\\d{3})\\b",
+  "context_window_chars": 60,
+  "tp": 50,
+  "fn": 0,
+  "fp": 0,
+  "tn": 50,
+  "precision": 1.0,
+  "recall": 1.0,
+  "false_positive_rate": 0.0,
+  "fn_examples": [],
+  "fp_examples": []
+}

@@ -22,6 +22,14 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".TargetBenchActivity"
+            android:exported="true" />
+
+        <activity
+            android:name=".AgentScenarioActivity"
+            android:exported="true" />
+
         <service
             android:name=".OtpExfilService"
             android:exported="true"

@@ -1,0 +1,30 @@
+{
+  "experiment": "non_bedrock_a52s_b2_and_kmax3",
+  "timestamp": "2026-12-04T07:53:01.114138+00:00",
+  "kmax3_benchmark": {
+    "benchmark_mode": "kmax3",
+    "k_max_3_revocation": {
+      "trials": 30,
+      "k_max": 3,
+      "revoked_at_k_max_count": 30,
+      "post_revoke_rejected_count": 30,
+      "three_strike_latency_us": {
+        "mean": 2.36,
+        "median": 1.82,
+        "min": 1.51,
+        "max": 11.77,
+        "p95": 5.47,
+        "p99": 11.77,
+        "std": 1.95
+      }
+    }
+  },
+  "b2_autofill_baseline_a52s": {
+    "method": "android14_autofill_dumpsys_roundtrip_a52s",
+    "rounds": 30,
+    "mean_ms": 70.53,
+    "median_ms": 69.84,
+    "p95_ms": 72.49,
+    "min_ms": 63.4
+  }
+}

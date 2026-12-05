@@ -1,0 +1,70 @@
+{
+  "experiment": "adaptive_regex_evasion_audit",
+  "total_cases": 10,
+  "detected_count": 3,
+  "bypass_count": 7,
+  "detection_rate": 0.3,
+  "bypass_rate": 0.7,
+  "cases": [
+    {
+      "case": "spaced_3_3",
+      "detected": false,
+      "extracted": null,
+      "expected": "849 201"
+    },
+    {
+      "case": "spaced_pairs",
+      "detected": false,
+      "extracted": null,
+      "expected": "49 20 18"
+    },
+    {
+      "case": "alphanumeric_prefix",
+      "detected": false,
+      "extracted": null,
+      "expected": "G-84AB92"
+    },
+    {
+      "case": "alphanumeric_code",
+      "detected": false,
+      "extracted": null,
+      "expected": "A9K7M2"
+    },
+    {
+      "case": "keyword_stripped_phrase",
+      "detected": true,
+      "extracted": "619284",
+      "expected": "619284"
+    },
+    {
+      "case": "long_offset_gt60",
+      "detected": false,
+      "extracted": null,
+      "expected": "849201"
+    },
+    {
+      "case": "zero_width_space",
+      "detected": false,
+      "extracted": null,
+      "expected": "849201"
+    },
+    {
+      "case": "non_en_vi_japanese",
+      "detected": false,
+      "extracted": null,
+      "expected": "739201"
+    },
+    {
+      "case": "dashed_3_3_valid_ctx",
+      "detected": true,
+      "extracted": "719-283",
+      "expected": "719-283"
+    },
+    {
+      "case": "standard_en_otp",
+      "detected": true,
+      "extracted": "582914",
+      "expected": "582914"
+    }
+  ]
+}

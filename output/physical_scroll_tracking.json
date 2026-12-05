@@ -1,0 +1,23 @@
+{
+  "device": "SM-A528B",
+  "sdk": 34,
+  "scroll_events": 20,
+  "scroll_mask_updates": 5,
+  "periodic_mask_updates": 13,
+  "scroll_scan_lag_ms": {
+    "n": 5,
+    "mean": 140.77,
+    "median": 129.41,
+    "p95": 259.93,
+    "min": 47.26,
+    "max": 259.93
+  },
+  "scroll_commit_lag_ms": {
+    "n": 5,
+    "mean": 402.76,
+    "median": 351.34,
+    "p95": 649.91,
+    "min": 130.47,
+    "max": 649.91
+  }
+}
