@@ -135,6 +135,7 @@ On a physical Galaxy~A52s (\texttt{SM-A528B}), \SH{} eliminates OTP exposure ($0
 \keywords{mobile AI agents, Android security, opaque capabilities, destination binding, one-time passwords, prompt injection, observation redaction}
 
 \maketitle
+\pagestyle{plain}
 
 % === BEGIN sections/introduction.tex ===
 \section{Introduction}
@@ -224,25 +225,25 @@ G4 forge & \textbf{S2} unforgeability & authenticated metadata $a=F_K(\enc(H))$ 
   sh/attack/.append style={font=\footnotesize},
   sh/label/.append style={font=\footnotesize,inner sep=1.2pt}
 ]
-% ==== PANEL (a): Implemented Zero-Root Android 14 Broker (x in 0.0..13.2) ====
-\node[sh/attack] (inj) at (11.3, 5.4) {Injected content};
-\node[sh/component, text width=12.4cm, minimum height=0.78cm] (agent) at (6.5, 4.1)
+% ==== PANEL (a): Implemented Zero-Root Android 14 Broker (x in 0.0..13.3) ====
+\node[sh/attack] (inj) at (11.3, 5.95) {Injected content};
+\node[sh/component, text width=12.6cm, minimum height=0.78cm] (agent) at (6.65, 4.1)
   {\textbf{Unprivileged Agent UID}\quad sees \texttt{SH-XXXXXX} ($k_{\max}{=}3$) + masked frames; no \texttt{READ\_FRAME\_BUFFER}};
 
-\node[sh/defense]        (mint)     at ( 1.25, 1.8) {\textbf{SecretBrokerSvc}\\EN/VI regex + clipb.\\$\rightarrow$ \texttt{SH-XXXXXX}};
-\node[sh/infrastructure] (keys)     at ( 4.70, 1.8) {\textbf{AndroidKeyStore}\\TEE AES-256-GCM\\SHA-256 + \texttt{Vault}};
-\node[sh/defense]        (resolver) at ( 8.45, 1.8) {\textbf{SDK Bridge / Resolver}\\Binder IPC + bind\\atomic CAS ($k_{\max}{=}3$)};
-\node[sh/defense]        (redactor) at (12.00, 1.8) {\textbf{RedactionA11ySvc}\\overlay + touch pass\\quiescence gate};
+\node[sh/defense]        (mint)     at ( 1.15, 1.8) {\textbf{SecretBrokerSvc}\\EN/VI regex + clipb.\\$\rightarrow$ \texttt{SH-XXXXXX}};
+\node[sh/infrastructure] (keys)     at ( 4.55, 1.8) {\textbf{AndroidKeyStore}\\TEE AES-256-GCM\\SHA-256 + \texttt{Vault}};
+\node[sh/defense]        (resolver) at ( 8.55, 1.8) {\textbf{SDK Bridge / Resolver}\\Binder IPC + bind\\atomic CAS ($k_{\max}{=}3$)};
+\node[sh/defense]        (redactor) at (12.10, 1.8) {\textbf{RedactionA11ySvc}\\overlay + touch pass\\quiescence gate};
 
-\node[sh/source, minimum height=1.25cm] (src) at (1.25,-0.65)
+\node[sh/source, minimum height=1.25cm] (src) at (1.15,-0.65)
   {\textbf{Stock Android~14}\\NotifListener (API~34),\\clipboard w/ flag};
-\node[sh/infrastructure] (confirm) at (4.70,-0.65) {\textbf{Touch Gate}\\Pkg+Class confirm};
-\node[sh/component]      (app)     at (8.45,-0.65) {\textbf{Target App / WebView}\\native \texttt{EditText}\\or fail-closed WebView};
+\node[sh/infrastructure] (confirm) at (4.55,-0.65) {\textbf{Touch Gate}\\Pkg+Class confirm};
+\node[sh/component]      (app)     at (8.55,-0.65) {\textbf{Target App / WebView}\\native \texttt{EditText}\\or fail-closed WebView};
 
 \begin{scope}[on background layer]
   \node[sh/group, draw=shgreen, very thick, solid, fit=(mint)(keys)(resolver)(redactor)] (trusted) {};
 \end{scope}
-\node[font=\footnotesize\bfseries, anchor=south, text=shgreen!80!black, fill=white, inner sep=1.5pt] at ($(keys.north |- trusted.north)+(-0.1,0.03)$)
+\node[font=\footnotesize\bfseries, anchor=south, text=shgreen!80!black, fill=white, inner sep=1.5pt] at ($(keys.north |- trusted.north)+(0.0,0.03)$)
   {(a) Zero-Root Broker (API~34)};
 
 \draw[sh/secureflow] (src.north) -- node[sh/label,midway]{raw text} (mint.south);
